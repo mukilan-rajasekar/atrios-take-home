@@ -1,0 +1,10 @@
+# Raw AI history. Shared with the company directly, never through this repo.
+ai-history/
+
+# Environment files and secrets
+.env
+.env.*
+*.env
+
+# macOS
+.DS_Store
