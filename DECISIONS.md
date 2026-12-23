@@ -15,7 +15,7 @@ What we chose, what we rejected and why, what broke, and what we changed. Newest
 - **Rejected:** having the AI retype or summarize the conversation, because that isn't a true copy.
 - **What broke:** the first tries saved nothing. One stopped at a startup prompt, and another was closed before it wrote the file.
 - **What we changed:** start without extra tool servers so there is no prompt, then exit cleanly so the file is saved.
-- **Known gaps:** the copy doesn't include the step-by-step transcripts of helper agents, only what they were asked and what they reported back. The model's private reasoning is blank. If a long conversation is compacted, the earlier messages are missing from later copies, so we export at the end of each phase.
+- **Known gaps:** the copy doesn't include the step-by-step transcripts of helper agents, only what they were asked and what they reported back. For the first research thread, we recovered those steps from the cloud session's event log instead. The model's private reasoning is blank. If a long conversation is compacted, the earlier messages are missing from later copies, so we export at the end of each phase.
 
 ## Product
 
