@@ -37,7 +37,7 @@ function readChoice(form: FormData): Choice | null {
     case "yes":
       return { kind: "yes", confirmedIds: form.getAll("confirmed").map(String) };
     case "not_now":
-      return { kind: "not_now", triggerId: String(form.get("trigger")) };
+      return { kind: "not_now", triggerId: String(form.get("trigger")), date: String(form.get("date") ?? "") };
     case "not_for_me":
       return { kind: "not_for_me", reasonId: String(form.get("reason")) };
     default:

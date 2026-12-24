@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getIntro, passReasons } from "@/lib/data";
-import { HOLD_MONTHS, statusOf } from "@/lib/rules";
+import { DAYS_AFTER_DATE, HOLD_MONTHS, MAX_HOLD_MONTHS, optionsFor, statusOf } from "@/lib/rules";
+import { formatDate, lowerFirst } from "@/lib/format";
 import { load } from "@/lib/store";
 import { resetIntro } from "@/app/actions";
 import { Choices } from "./choices";
@@ -14,8 +15,9 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
 
   const { intro, lead, vendor } = found;
   const saved = load(id);
-  const status = statusOf(saved, new Date());
-  const canAnswer = status === "open" || status === "held";
+  const now = new Date();
+  const status = statusOf(saved, now);
+  const options = optionsFor(saved, now);
   const reward = `$${vendor.reward}`;
 
   return (
@@ -26,13 +28,19 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         </p>
         <h1>{vendor.name}</h1>
         <p className="lead">{vendor.oneLiner}</p>
+        <p>
+          Atrios sets up calls between companies and vendors through people who know both. Vendors pay to meet companies
+          that might need them, so you get {reward} for your time, whether or not you buy.
+        </p>
+        <p>{intro.tastemaker} introduced you, and gets paid if the call happens.</p>
       </header>
 
       {saved.answer?.kind === "yes" && (
         <section id="answer" className="result yes" role="status">
           <h2>You&apos;re taking the call</h2>
           <p>
-            You get {reward} after the call. {intro.tastemaker} gets credit for the intro.
+            After the call, you get {reward} and {intro.tastemaker} gets paid for the intro. You can change your answer any
+            time before then.
           </p>
           <h3>What {vendor.name} sees</h3>
           <p>{lead.name} confirmed:</p>
@@ -47,10 +55,13 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
       {saved.hold && status === "held" && (
         <section id="answer" className="result held" role="status">
           <h2>On hold until {formatDate(saved.hold.until)}</h2>
-          <p>You&apos;re waiting for: {lowerFirst(saved.hold.trigger)}.</p>
+          <p>
+            You&apos;re waiting for: {lowerFirst(saved.hold.trigger)}
+            {saved.hold.date && ` on ${formatDate(saved.hold.date)}`}.
+          </p>
           <ul>
             <li>Your {reward} is held. You get it after the call, not before.</li>
-            <li>{intro.tastemaker} keeps credit for the intro while you wait.</li>
+            <li>{intro.tastemaker} keeps credit while you wait, and gets paid if the call happens.</li>
             <li>
               If you don&apos;t come back by {formatDate(saved.hold.until)}, the offer and the credit both end.
             </li>
@@ -62,7 +73,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <section id="answer" className="result" role="status">
           <h2>This hold expired on {formatDate(saved.hold.until)}</h2>
           <p>
-            Holds last {HOLD_MONTHS} months. The {reward} is no longer available, and {intro.tastemaker}&apos;s credit
+            The {reward} is no longer available, and {intro.tastemaker}&apos;s credit
             has ended.
           </p>
         </section>
@@ -89,7 +100,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <p>{vendor.price}</p>
       </section>
 
-      {canAnswer && (
+      {options.length > 0 && (
         <section>
           <h2>Don&apos;t take this call if...</h2>
           <ul className="crosses">
@@ -110,23 +121,27 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
           <footer className="muted">{intro.tastemaker}, who introduced you</footer>
         </blockquote>
         {status === "open" && (
-          <p>{intro.tastemaker} keeps credit if you wait or swap, so you won&apos;t cost them anything by doing that.</p>
+          <p>{intro.tastemaker} keeps credit if you wait or swap, and gets paid if that later call happens.</p>
         )}
       </section>
 
-      {canAnswer && (
+      {options.length > 0 && (
         <section>
-          <h2>{status === "held" ? "Ready to decide?" : "Your answer"}</h2>
-          <p>
-            {reward} for a {vendor.callMinutes}-minute call, paid after it happens.
-          </p>
+          <h2>{{ open: "Your answer", held: "Ready to decide?", yes: "Need to change your answer?" }[status as string]}</h2>
+          {status !== "yes" && (
+            <p>
+              {reward} for a {vendor.callMinutes}-minute call, paid after it happens.
+            </p>
+          )}
           <Choices
+            key={status} // Close any open form once an answer is saved.
             introId={id}
             held={status === "held"}
             facts={vendor.dealBreakers.map((d) => ({ id: d.id, label: d.confirms }))}
             triggers={vendor.triggers}
             reasons={passReasons(vendor)}
-            holdMonths={HOLD_MONTHS}
+            options={options}
+            holdRules={{ months: HOLD_MONTHS, daysAfter: DAYS_AFTER_DATE, maxMonths: MAX_HOLD_MONTHS }}
             vendorName={vendor.name}
           />
         </section>
@@ -142,12 +157,4 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
       </footer>
     </main>
   );
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
-
-function lowerFirst(text: string) {
-  return text[0].toLowerCase() + text.slice(1);
 }

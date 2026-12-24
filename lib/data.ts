@@ -11,6 +11,14 @@ export type DealBreaker = {
   confirms: string;
 };
 
+/** An event a lead can wait for. */
+export type Trigger = {
+  id: string;
+  label: string;
+  /** The event has a known date, so ask for it and hold until just after it. */
+  hasDate?: boolean;
+};
+
 export type Vendor = {
   id: string;
   name: string;
@@ -21,8 +29,7 @@ export type Vendor = {
   callMinutes: number;
   reward: number;
   dealBreakers: DealBreaker[];
-  /** Events a lead can wait for. */
-  triggers: { id: string; label: string }[];
+  triggers: Trigger[];
 };
 
 export type Lead = { id: string; name: string; company: string; about: string };
@@ -70,13 +77,13 @@ export const vendors: Vendor[] = [
       },
       {
         id: "cannot-sign",
-        dontTakeIf: "You aren't authorized to sign contracts for the company",
-        howToCheck: "Check your bylaws. Founders and officers usually are",
-        confirms: "The person on the call can sign contracts for the company",
+        dontTakeIf: "Nobody who can sign contracts will be on the call",
+        howToCheck: "Check who's joining. Founders and officers can usually sign",
+        confirms: "Someone who can sign contracts will be on the call",
       },
     ],
     triggers: [
-      { id: "renewal", label: "Our current payroll contract comes up for renewal" },
+      { id: "renewal", label: "Our current payroll contract comes up for renewal", hasDate: true },
       { id: "first-hire", label: "Our first US employee signs an offer" },
       { id: "funding", label: "We close our next funding round" },
     ],

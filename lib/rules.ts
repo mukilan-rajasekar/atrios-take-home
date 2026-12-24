@@ -3,13 +3,18 @@
 
 import { passReasons, type Vendor } from "./data";
 
+/** How long a hold lasts when the event has no known date. */
 export const HOLD_MONTHS = 6;
+/** When it does have a date, the hold ends this many days after it... */
+export const DAYS_AFTER_DATE = 30;
+/** ...but never later than this. */
+export const MAX_HOLD_MONTHS = 12;
 
 /** What we save for one intro. Dates are ISO strings. */
 export type Saved = {
-  /** Set the first time the lead says "not now", and kept if they answer later. */
-  hold?: { trigger: string; since: string; until: string };
-  /** The final answer. */
+  /** Set when the lead says "not now", and kept if they answer later. "date" is a day, like 2027-09-23. */
+  hold?: { trigger: string; date?: string; since: string; until: string };
+  /** Yes or not for me. A yes can still change before the call. */
   answer?:
     | { kind: "yes"; confirmed: string[]; at: string }
     | { kind: "not_for_me"; reason: string; at: string };
@@ -19,7 +24,7 @@ export type Status = "open" | "held" | "expired" | "yes" | "not_for_me";
 
 export type Choice =
   | { kind: "yes"; confirmedIds: string[] }
-  | { kind: "not_now"; triggerId: string }
+  | { kind: "not_now"; triggerId: string; date?: string }
   | { kind: "not_for_me"; reasonId: string };
 
 export type Result = { ok: true; saved: Saved } | { ok: false; error: string };
@@ -28,6 +33,21 @@ export function statusOf(saved: Saved, now: Date): Status {
   if (saved.answer) return saved.answer.kind;
   if (!saved.hold) return "open";
   return now < new Date(saved.hold.until) ? "held" : "expired";
+}
+
+/** What the lead can pick right now. */
+export function optionsFor(saved: Saved, now: Date): Choice["kind"][] {
+  switch (statusOf(saved, now)) {
+    case "open":
+      return ["yes", "not_now", "not_for_me"];
+    case "held":
+      return ["yes", "not_for_me"];
+    case "yes":
+      // Until the call happens they can back out, but each intro only gets one hold.
+      return saved.hold ? ["not_for_me"] : ["not_now", "not_for_me"];
+    default:
+      return [];
+  }
 }
 
 /** Same day of the month, or the last day if that month is shorter (Aug 31 becomes Feb 28). */
@@ -43,7 +63,10 @@ export function addMonths(date: Date, months: number): Date {
 export function choose(vendor: Vendor, saved: Saved, choice: Choice, now: Date): Result {
   const status = statusOf(saved, now);
   if (status === "expired") return no("This hold has expired, so the offer is closed.");
-  if (status === "yes" || status === "not_for_me") return no("You already answered this intro.");
+  if (status === "not_for_me") return no("You already passed on this intro.");
+  if (!optionsFor(saved, now).includes(choice.kind)) {
+    return no(choice.kind === "not_now" ? "You can only hold an intro once." : "You already said yes.");
+  }
 
   const at = now.toISOString();
 
@@ -58,17 +81,45 @@ export function choose(vendor: Vendor, saved: Saved, choice: Choice, now: Date):
   }
 
   if (choice.kind === "not_now") {
-    // One hold per intro. Otherwise a lead could renew it forever.
-    if (saved.hold) return no("You can only hold an intro once.");
     const trigger = vendor.triggers.find((t) => t.id === choice.triggerId);
     if (!trigger) return no("Pick what you're waiting for.");
-    const until = addMonths(now, HOLD_MONTHS).toISOString();
-    return { ok: true, saved: { hold: { trigger: trigger.label, since: at, until } } };
+    const hold = { trigger: trigger.label, since: at };
+    // Saving only the hold drops an earlier yes, along with the facts it confirmed.
+    if (!trigger.hasDate) {
+      return { ok: true, saved: { hold: { ...hold, until: endOfDay(addMonths(now, HOLD_MONTHS)).toISOString() } } };
+    }
+
+    const date = parseDay(choice.date);
+    const latest = endOfDay(addMonths(now, MAX_HOLD_MONTHS));
+    if (!date) return no("Enter the date.");
+    if (endOfDay(date) < now) return no("That date has passed. Pick a date from today on.");
+    if (date > latest) return no(`That's more than ${MAX_HOLD_MONTHS} months away, which is the longest we can hold.`);
+
+    const after = new Date(date);
+    after.setDate(after.getDate() + DAYS_AFTER_DATE);
+    const until = endOfDay(after) < latest ? endOfDay(after) : latest;
+    return { ok: true, saved: { hold: { ...hold, date: choice.date, until: until.toISOString() } } };
   }
 
   const reason = passReasons(vendor).find((r) => r.id === choice.reasonId);
   if (!reason) return no("Pick a reason.");
   return { ok: true, saved: { ...saved, answer: { kind: "not_for_me", reason: reason.label, at } } };
+}
+
+/** Reads a day like 2027-09-23, or returns null if it isn't a real one. */
+export function parseDay(text = ""): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!match) return null;
+  const [year, month, day] = match.slice(1).map(Number);
+  const date = new Date(year, month - 1, day);
+  return date.getMonth() === month - 1 && date.getDate() === day ? date : null;
+}
+
+/** So "until June 23" includes all of June 23. */
+function endOfDay(date: Date): Date {
+  const end = new Date(date);
+  end.setHours(23, 59, 59, 999);
+  return end;
 }
 
 function no(error: string): Result {
