@@ -81,7 +81,8 @@ The lead assumptions will be added here in their own commit, before the simulati
 - **Chose:** the vendor sees a lead's name, company and tastemaker only after a yes. Before that they see a short description like "Founder, 4 people", plus what the lead is waiting for or why they passed. The lead page says so, which may also make people more honest.
 - **If a lead takes back a yes:** we hide the name again, but the vendor may already have seen it. The lead page says that instead of claiming it was never shown.
 - **How this differs from Atrios today:** the [vendor agreement](https://www.atrios.com/legal/msa) (section 2, last updated September 2026) has Atrios share the lead's intake survey, including the brand and operator, before a meeting is booked, so the vendor can turn the lead down. Here the vendor learns that only after the lead's yes. That can still happen before booking, but it's later than a vendor might get it now, and this demo has no way for the vendor to decline.
-- **Rejected:** relying on the contract alone. Section 14 already bars vendors from doing business with introduced companies outside Atrios during the agreement and for 12 months after, but it names no set fee, and Atrios would have to notice first.
+- **Rejected:** relying on the contract alone. Section 14 bars vendors from doing business outside Atrios with an "Introduced Party", during the agreement and for 12 months after. But section 1 defines that as a lead the vendor has already had a meeting with. So a lead who is on hold, has passed, or has said yes but not had the call yet may not be covered. It also names no set fee, and Atrios would have to notice first.
+- **Corrected:** this entry first said section 14 covered every introduced company. It's narrower than that, which makes hiding the name matter more.
 - **Known limit:** a small vendor could still guess who someone is from their role, company size and renewal date.
 
 ### 9. How the swap decides what fits (2026-12-23)
@@ -101,3 +102,13 @@ The lead assumptions will be added here in their own commit, before the simulati
 
 - **Chose:** Node's built-in test runner, started with `npm test`. It runs the TypeScript files directly, so there's nothing extra to install.
 - **Covers:** holds, rewards, swaps and name hiding. The screens are checked by hand in a browser.
+
+### 11. Check a yes against the sign-up answers (2026-12-23)
+
+- **What broke:** lying still paid better. A lead who said at sign-up that they had no US employees could say yes, check every box and earn $200, while an honest pass earned nothing. Someone who listed no needs at all looked the same to the vendor as a real buyer. We already had the sign-up answers and weren't using them.
+- **What we changed:** when a lead says yes, we compare it with their sign-up answers.
+  - If a confirmed fact is the opposite of what they said, we show them the earlier answer and ask what changed.
+  - If the vendor isn't something they said they need, we ask what they'd use it for.
+  - They can still say yes. The vendor sees the earlier answer, the new one and the explanation.
+- **Rejected:** blocking a yes that doesn't match. Things really do change, like hiring a first employee, and blocking would punish the people who tell us.
+- **What this doesn't fix:** a lead can make up an explanation and still be paid, because the vendor can't decline here. A lead who lies at sign-up too has nothing to be compared with. The README lists these and other ways to game it.
