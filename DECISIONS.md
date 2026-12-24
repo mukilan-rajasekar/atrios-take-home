@@ -112,3 +112,89 @@ The lead assumptions will be added here in their own commit, before the simulati
   - They can still say yes. The vendor sees the earlier answer, the new one and the explanation.
 - **Rejected:** blocking a yes that doesn't match. Things really do change, like hiring a first employee, and blocking would punish the people who tell us.
 - **What this doesn't fix:** a lead can make up an explanation and still be paid, because the vendor can't decline here. A lead who lies at sign-up too has nothing to be compared with. The README lists these and other ways to game it.
+
+### 12. What the simulation will assume (2026-12-23)
+
+Written before any simulation code, and before running any numbers. The five cutoffs in entry 5 don't change. If we have to change something here later, we'll log what and why.
+
+**How it works**
+
+- We make 1,000 leads and introduce each one to one of the app's five vendors, picked at random. We repeat this 200 times with new leads and report the average and the spread.
+- The same leads, with the same luck, go through three sets of rules:
+  - **Today:** yes, or an unpaid "Not for me", after reading a short brief about the vendor.
+  - **New rules:** the app as it is now, using its real code for holds, swaps and the sign-up check.
+  - **List only:** today, plus the "don't take this call if" list. No holds, swaps or sign-up check.
+- Every lead picks whatever is worth the most to them. Nobody is honest because we told them to be. A call is worth the reward, plus the value of a useful call times the chance it's useful, minus their time.
+- Leads know if they need the product. They only find out that a "don't take this call if" line applies if they read the page, or if the sign-up check points it out. A lead who doesn't read acts as they would today.
+- On hold, a lead who comes back can still take the call if their event never happened, and gets paid. The app allows that, so some wasted calls will only move to later.
+- When deciding to pass, leads don't count on getting a swap, because we don't promise one. When they pass, they give the true reason.
+
+**Kinds of leads**
+
+| Kind | What it means | Share | Range to test | Source |
+|---|---|---|---|---|
+| Buying now | Needs this product now | 25% | 10-40% | Guess |
+| Buying later | Will need it after some event | 30% | 15-45% | Guess |
+| No need | Doesn't need this one, may need another | 25% | 10-40% | Guess |
+| Reward-only | Needs nothing, wants the money | 20% | 5-50% | Guess |
+
+When we change one share, the others shrink or grow to match.
+
+**What leads do**
+
+| Assumption | Value | Range to test | Source |
+|---|---|---|---|
+| Reward for a call | $100-$250, as in the app | Half to double | Made up, but close to the $100-$500 on [Atrios's homepage](https://www.atrios.com) |
+| Time a call takes, with prep | 45 minutes | 30-90 | Guess |
+| What an hour is worth to a lead | $50-$400, spread evenly | Half to double | Guess |
+| The same for reward-only leads | $25-$100, spread evenly | Half to double | Guess |
+| Value of a useful call to a buyer | $300 | $100-$1,000 | Guess |
+| Leads who read the page | 80% | 50-100% | Guess. 50% is cutoff 4 |
+| Each "don't take this call if" line applies | 10% of leads | 5-20% | Guess |
+| Lead needs each of the other four products now | 20% | 0-40% | Guess |
+| The event happens before the hold ends | 50% | 33-80% | Guess. 33% is cutoff 4 |
+| Lead comes back after a hold | 70% | 30-100% | Guess |
+| What a later payoff is worth today | 90% | 70-100% | Guess |
+
+**How calls go**
+
+| Assumption | Value | Range to test | Source |
+|---|---|---|---|
+| Right lead, right time, no line applies: both sides are glad | 70% | 50-90% | Guess |
+| Buying later, but the call happens too early | 10% | 0-30% | Guess |
+| No need, reward-only, or a line applies | 5% | 0-15% | Guess |
+| Vendor pays, per call that happens | 2.5 times the reward | 1.5-5 times | Guess. It makes a $200 reward a $500 bounty, the average one [similar marketplace](https://www.ycombinator.com/launches/Kee-partnerhq-buy-warm-intros-to-your-prospects) claimed in 2024 |
+| Vendor's own time per call | $150 | $75-$300 | Guess |
+
+A line that applies keeps applying, even after the event a lead was waiting for. That works against the new rules, because some of those lines would clear up in real life.
+
+**People who lie at sign-up**
+
+| Assumption | Value | Range to test | Source |
+|---|---|---|---|
+| Leads who lie at sign-up | 20%, picked at random | 0-100%, in steps of 5 | Guess |
+| Sign-up answers left blank | 20% | 0-50% | Guess |
+| Time to explain a mismatch | 3 minutes | 1-15 | Guess |
+| A lie costs them the reward | Never | 0-50% of the time | The app doesn't do this. [Atrios's terms](https://www.atrios.com/terms) say false information forfeits the reward, but not how often it's caught |
+
+- A liar says no line applies to them and that they need all five products. That gets past the sign-up check, and can get them a swap that doesn't fit.
+- We'll also run it with reward-only leads lying first, since they have the most reason to.
+- **"Stops working"** means the smallest share of liars where any of the five cutoffs is missed. If one is already missed with no liars, we'll say that instead.
+
+**What a mismatch changes**
+
+- In the main result, very little, because that's how the app works. The lead spends a few minutes explaining, and may notice a line that applies to them. The vendor sees it but can't turn the call down, and the lead is still paid.
+- So the share of liars may barely change the main result. That wouldn't mean the check is hard to beat. It would mean the check has little power.
+- **Separate case, not in the app:** vendors turn down half of the leads with a mismatch (0-100%), and nobody is paid. We'll run it with only the new rules allowing this, and again with today's rules allowing it too, since the vendor agreement lets vendors decline a lead before booking.
+
+**How we'll measure the cutoffs**
+
+Entry 5 left some words open, so this settles them now:
+
+- **Cost per good call:** everything vendors pay, plus their time, divided by good calls.
+- **Cutoff 3, "earn more":** the average reward paid to a reward-only lead is higher than today, by any amount.
+- **Cutoff 4, "the benefit disappears":** cutoff 1 or 2 is missed when only 50% of leads read, or when only 33% of events happen.
+- **Cutoff 5, "80% of the benefit":** the list alone gets at least 80% of the drop in cost per good call. If the new rules don't lower that cost at all, this cutoff is missed too.
+- **Which assumptions matter most:** we move each one to the low and high end of its range, one at a time, and rank them by how much wasted calls and cost per good call change. We'll mark any that flip a cutoff.
+
+**What it leaves out:** no-shows, vendor screening before the intro, tastemakers changing who they introduce, vendors going around Atrios, and people taking many calls. Almost every number is a guess, so a good result only shows the rules work under these assumptions.
