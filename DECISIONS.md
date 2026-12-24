@@ -83,3 +83,21 @@ The lead assumptions will be added here in their own commit, before the simulati
 - **How this differs from Atrios today:** the [vendor agreement](https://www.atrios.com/legal/msa) (section 2, last updated September 2026) has Atrios share the lead's intake survey, including the brand and operator, before a meeting is booked, so the vendor can turn the lead down. Here the vendor learns that only after the lead's yes. That can still happen before booking, but it's later than a vendor might get it now, and this demo has no way for the vendor to decline.
 - **Rejected:** relying on the contract alone. Section 14 already bars vendors from doing business with introduced companies outside Atrios during the agreement and for 12 months after, but it names no set fee, and Atrios would have to notice first.
 - **Known limit:** a small vendor could still guess who someone is from their role, company size and renewal date.
+
+### 9. How the swap decides what fits (2026-12-23)
+
+- **Chose:** a plain checklist, no scores and no AI. A vendor fits only if all of these are true:
+  1. The lead listed the need it covers when they signed up.
+  2. None of its "don't take this call if" lines apply to them. If we don't know, it isn't a fit.
+  3. Its reward is the same as the original or lower.
+  4. It isn't the vendor they passed on. If they passed because they're happy with what they have, or don't have that problem, we skip every vendor of that kind.
+- **If several fit:** pick the need the lead listed as most urgent. If two cover the same need, take the lower reward. If none fit, there's no swap.
+- **When the lead's answers disagree:** the reason they just gave for passing beats what they said when they signed up.
+- **What the lead sees:** the need it matched, that none of the lines apply as far as we know, and the reward compared with the original. They can also see why every other vendor was or wasn't picked.
+- **Rejected:** a match score. Nobody could check it, and there's no data here to set the weights.
+- **Known limit:** the rule is only as good as the sign-up answers. A missing answer means no swap, even when the vendor would have been a fit.
+
+### 10. Tests without a test library (2026-12-23)
+
+- **Chose:** Node's built-in test runner, started with `npm test`. It runs the TypeScript files directly, so there's nothing extra to install.
+- **Covers:** holds, rewards, swaps and name hiding. The screens are checked by hand in a browser.
