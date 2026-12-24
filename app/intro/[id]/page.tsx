@@ -1,25 +1,29 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { getIntro, passReasons } from "@/lib/data";
-import { DAYS_AFTER_DATE, HOLD_MONTHS, MAX_HOLD_MONTHS, optionsFor, statusOf } from "@/lib/rules";
+import { needs, passReasons, type Lead, type Vendor } from "@/lib/data";
+import { DAYS_AFTER_DATE, HOLD_MONTHS, MAX_HOLD_MONTHS, optionsFor, payout, statusOf } from "@/lib/rules";
 import { formatDate, lowerFirst } from "@/lib/format";
-import { load } from "@/lib/store";
+import { loadAll } from "@/lib/store";
+import { checkVendors, findIntro, findSwap, rankOf, swapId } from "@/lib/swap";
 import { resetIntro } from "@/app/actions";
 import { Choices } from "./choices";
 
 export default async function IntroPage({ params }: { params: Promise<{ id: string }> }) {
   await connection(); // Always read the latest saved answer.
   const { id } = await params;
-  const found = getIntro(id);
+  const answers = loadAll();
+  const found = findIntro(id, answers);
   if (!found) notFound();
 
   const { intro, lead, vendor } = found;
-  const saved = load(id);
+  const saved = answers[id] ?? {};
   const now = new Date();
   const status = statusOf(saved, now);
   const options = optionsFor(saved, now);
   const reward = `$${vendor.reward}`;
+  const paid = payout(intro, vendor, saved, now);
+  const swap = findSwap(intro, lead, vendor, saved);
   // Don't claim a vendor never saw a name that was shown during an earlier yes.
   const hidden = saved.nameWasShown
     ? `${vendor.name} may have seen your name when you said yes. It's hidden from them again now.`
@@ -37,14 +41,18 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
           Atrios sets up calls between companies and vendors through people who know both. Vendors pay to meet companies
           that might need them, so you get {reward} for your time, whether or not you buy.
         </p>
-        <p>{intro.tastemaker} introduced you, and gets paid if the call happens.</p>
+        <p>
+          {intro.swappedFrom
+            ? `This is your swap for ${intro.swappedFrom}. ${intro.tastemaker} introduced you to them, so they still get paid if this call happens.`
+            : `${intro.tastemaker} introduced you, and gets paid if the call happens.`}
+        </p>
       </header>
 
-      {saved.answer?.kind === "yes" && (
+      {saved.answer?.kind === "yes" && paid && (
         <section id="answer" className="result yes" role="status">
           <h2>You&apos;re taking the call</h2>
           <p>
-            After the call, you get {reward} and {intro.tastemaker} gets paid for the intro. You can change your answer any
+            After the call, you get ${paid.leadGets} and {paid.paidForIntro} gets paid for the intro. You can change your answer any
             time before then.
           </p>
           <h3>What {vendor.name} sees</h3>
@@ -97,10 +105,43 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
             {vendor.name} sees &quot;{lead.about}&quot; and that reason. {hidden}
           </p>
           <p>
-            There&apos;s no better-fit vendor to offer you, so this intro ends here. Nobody is paid, because there was
-            no call.
+            Nobody is paid, because there was no call.
+            {!swap &&
+              (intro.swappedFrom
+                ? " This was your one swap, so there won't be another offer."
+                : " None of the other vendors fit you, so there's no swap.")}
           </p>
         </section>
+      )}
+
+      {swap && (
+        <section className="result yes">
+          <h2>A better fit: {swap.name}</h2>
+          <p>{swap.oneLiner}</p>
+          <h3>Why we picked it</h3>
+          <Why lead={lead} vendor={swap} maxReward={vendor.reward} />
+          <p>
+            You get ${swap.reward} only if you take their call, and {intro.tastemaker} still gets paid for it. You get one
+            swap.
+          </p>
+          <Link href={`/intro/${swapId(id)}`} className="submit">
+            See the {swap.name} offer
+          </Link>
+        </section>
+      )}
+
+      {saved.answer?.kind === "not_for_me" && !intro.swappedFrom && (
+        <details>
+          <summary>How we checked the other vendors</summary>
+          <ul>
+            {checkVendors(lead, vendor, saved.answer.reasonId).map((c) => (
+              <li key={c.vendor.id}>
+                <strong>{c.vendor.name}:</strong> {c.why}
+                {c.fits && c.vendor.id !== swap?.id && " It's lower on your list than the one we picked."}
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
 
       <section>
@@ -128,12 +169,16 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
       )}
 
       <section>
-        <h2>Why you got this intro</h2>
-        <blockquote>
-          <p>{intro.note}</p>
-          <footer className="muted">{intro.tastemaker}, who introduced you</footer>
-        </blockquote>
-        {status === "open" && (
+        <h2>{intro.swappedFrom ? "Why we picked this one" : "Why you got this intro"}</h2>
+        {intro.swappedFrom ? (
+          <Why lead={lead} vendor={vendor} />
+        ) : (
+          <blockquote>
+            <p>{intro.note}</p>
+            <footer className="muted">{intro.tastemaker}, who introduced you</footer>
+          </blockquote>
+        )}
+        {status === "open" && !intro.swappedFrom && (
           <p>{intro.tastemaker} keeps credit if you wait or swap, and gets paid if that later call happens.</p>
         )}
       </section>
@@ -185,5 +230,23 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         )}
       </footer>
     </main>
+  );
+}
+
+/** Why this vendor was picked as the swap. */
+function Why({ lead, vendor, maxReward }: { lead: Lead; vendor: Vendor; maxReward?: number }) {
+  return (
+    <ul className="checks">
+      <li>
+        You told us you need {needs[vendor.covers]}. It&apos;s {rankOf(lead, vendor)} on your list
+        {rankOf(lead, vendor) !== "first" && ", and we couldn't offer anything above it"}.
+      </li>
+      <li>From what you told us, none of its &quot;don&apos;t take this call if&quot; lines apply to you.</li>
+      {maxReward && (
+        <li>
+          Its reward is ${vendor.reward}. A swap never pays more than the original, which was ${maxReward}.
+        </li>
+      )}
+    </ul>
   );
 }

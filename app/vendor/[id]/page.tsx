@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { getIntro, intros, vendors } from "@/lib/data";
+import { vendors } from "@/lib/data";
 import { formatDate } from "@/lib/format";
-import { load } from "@/lib/store";
+import { loadAll } from "@/lib/store";
+import { allIntros } from "@/lib/swap";
 import { vendorView } from "@/lib/vendor-view";
 
 export const metadata: Metadata = { title: "Your intros" };
@@ -15,7 +16,10 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
   const vendor = vendors.find((v) => v.id === id);
   if (!vendor) notFound();
 
-  const rows = intros.filter((i) => i.vendorId === id).map((i) => ({ ...getIntro(i.id)!, saved: load(i.id) }));
+  const answers = loadAll();
+  const rows = allIntros(answers)
+    .filter((i) => i.vendor.id === id)
+    .map((i) => ({ ...i, saved: answers[i.intro.id] ?? {} }));
   const { calls, parked, passed, deciding, expired } = vendorView(rows, new Date());
 
   // Lists use the position as the key. An intro id has the lead's name in it, and keys are sent to the browser.

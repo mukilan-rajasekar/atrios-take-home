@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { getIntro, intros, vendors } from "@/lib/data";
+import { intros, vendors } from "@/lib/data";
 import { statusOf, type Status } from "@/lib/rules";
-import { load } from "@/lib/store";
+import { loadAll } from "@/lib/store";
+import { findIntro, swapId } from "@/lib/swap";
 import { resetAll } from "./actions";
 
 export const metadata: Metadata = { title: "Pick a lead" };
@@ -20,7 +21,9 @@ const statusText: Record<Status, string> = {
 export default async function Home() {
   await connection();
   const now = new Date();
-  const rows = intros.map((i) => ({ ...getIntro(i.id)!, status: statusOf(load(i.id), now) }));
+  const answers = loadAll();
+  const statusFor = (id: string) => statusText[statusOf(answers[id] ?? {}, now)];
+  const rows = intros.map((i) => ({ ...findIntro(i.id, answers)!, swap: findIntro(swapId(i.id), answers) }));
 
   return (
     <main>
@@ -33,16 +36,21 @@ export default async function Home() {
 
       <section>
         <h2>Leads</h2>
-        {rows.map(({ intro, lead, vendor, status }) => (
+        {rows.map(({ intro, lead, vendor, swap }) => (
           <article key={intro.id} className="result">
             <h3>{lead.demo.title}</h3>
             <p className="muted">
-              {lead.name}, {lead.company}. Introduced to {vendor.name}. {statusText[status]}.
+              {lead.name}, {lead.company}. Introduced to {vendor.name}. {statusFor(intro.id)}.
             </p>
             <p>{lead.demo.tryThis}</p>
             <Link href={`/intro/${intro.id}`} className="link">
               Open {lead.name}&apos;s page
             </Link>
+            {swap && (
+              <p>
+                <Link href={`/intro/${swap.intro.id}`}>Swap to {swap.vendor.name}</Link>. {statusFor(swap.intro.id)}.
+              </p>
+            )}
           </article>
         ))}
       </section>

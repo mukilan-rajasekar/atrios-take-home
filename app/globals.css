@@ -72,6 +72,9 @@ label.date input { display: block; width: 100%; height: auto; margin-top: 0.25re
 label input:not([type="date"]) { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0; accent-color: var(--accent); }
 
 .submit { width: 100%; margin-top: 0.5rem; padding: 0.8rem 1rem; background: var(--accent); color: #fff; border: 0; border-radius: 0.5rem; font-weight: 600; }
+a.submit { display: block; text-align: center; text-decoration: none; }
+details { margin-top: 1rem; }
+summary { padding: 0.5rem 0; color: var(--accent); cursor: pointer; }
 .submit:disabled { opacity: 0.6; cursor: default; }
 .error { color: var(--no); }
 

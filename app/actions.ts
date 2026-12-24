@@ -2,15 +2,15 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getIntro } from "@/lib/data";
 import { choose, type Choice } from "@/lib/rules";
-import { clear, clearAll, load, save } from "@/lib/store";
+import { clear, clearAll, load, loadAll, save } from "@/lib/store";
+import { findIntro } from "@/lib/swap";
 
 export type FormState = { error?: string };
 
 /** Runs when the lead submits any of the three answers. */
 export async function answerIntro(introId: string, _: FormState, form: FormData): Promise<FormState> {
-  const found = getIntro(introId);
+  const found = findIntro(introId, loadAll());
   if (!found) return { error: "This intro doesn't exist." };
 
   const choice = readChoice(form);

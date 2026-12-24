@@ -4,10 +4,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Saved } from "./rules.ts";
+import { swapId } from "./swap.ts";
 
 const file = path.join(process.cwd(), "data", "answers.json");
 
-function readAll(): Record<string, Saved> {
+export function loadAll(): Record<string, Saved> {
   if (!fs.existsSync(file)) return {};
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
@@ -20,15 +21,16 @@ function writeAll(all: Record<string, Saved>) {
 }
 
 export function load(introId: string): Saved {
-  return readAll()[introId] ?? {};
+  return loadAll()[introId] ?? {};
 }
 
 export function save(introId: string, saved: Saved) {
-  writeAll({ ...readAll(), [introId]: saved });
+  writeAll({ ...loadAll(), [introId]: saved });
 }
 
+/** Clearing an intro clears its swap too. */
 export function clear(introId: string) {
-  const { [introId]: _, ...rest } = readAll();
+  const { [introId]: _, [swapId(introId)]: __, ...rest } = loadAll();
   writeAll(rest);
 }
 

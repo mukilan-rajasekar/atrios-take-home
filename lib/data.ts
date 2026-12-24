@@ -70,6 +70,8 @@ export type Intro = {
   tastemaker: string;
   /** Why the tastemaker made this intro. */
   note: string;
+  /** Set when this intro is a swap: the vendor they passed on. */
+  swappedFrom?: string;
 };
 
 // Facts that more than one vendor asks about.
