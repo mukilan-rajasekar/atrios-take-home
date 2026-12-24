@@ -74,3 +74,12 @@ The lead assumptions will be added here in their own commit, before the simulati
 - **What we changed:** a lead can switch from yes to "not now" or "not for me" any time before the call. If they already used their one hold, only "not for me" is left.
 - **What broke:** every hold ended after 6 months, so a lead whose contract renews in 9 months lost the offer before they could use it.
 - **What we changed:** for renewals, we ask for the date and hold until 30 days after it, 12 months at most. A renewal more than 12 months away can't be held, because the hold would end first. Everything else still expires after 6 months.
+
+### 8. Hide who the lead is until they say yes (2026-12-23)
+
+- **What broke:** the vendor saw the name and company of leads who were waiting or had passed. A vendor could email them directly when their contract ended, skip Atrios, and the tastemaker would never be paid.
+- **Chose:** the vendor sees a lead's name, company and tastemaker only after a yes. Before that they see a short description like "Founder, 4 people", plus what the lead is waiting for or why they passed. The lead page says so, which may also make people more honest.
+- **If a lead takes back a yes:** we hide the name again, but the vendor may already have seen it. The lead page says that instead of claiming it was never shown.
+- **How this differs from Atrios today:** the [vendor agreement](https://www.atrios.com/legal/msa) (section 2, last updated September 2026) has Atrios share the lead's intake survey, including the brand and operator, before a meeting is booked, so the vendor can turn the lead down. Here the vendor learns that only after the lead's yes. That can still happen before booking, but it's later than a vendor might get it now, and this demo has no way for the vendor to decline.
+- **Rejected:** relying on the contract alone. Section 14 already bars vendors from doing business with introduced companies outside Atrios during the agreement and for 12 months after, but it names no set fee, and Atrios would have to notice first.
+- **Known limit:** a small vendor could still guess who someone is from their role, company size and renewal date.
