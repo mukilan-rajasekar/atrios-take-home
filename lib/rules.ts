@@ -18,6 +18,8 @@ export type Saved = {
   answer?:
     | { kind: "yes"; confirmed: string[]; at: string }
     | { kind: "not_for_me"; reason: string; at: string };
+  /** The lead took back a yes, so the vendor may already have seen their name. */
+  nameWasShown?: true;
 };
 
 export type Status = "open" | "held" | "expired" | "yes" | "not_for_me";
@@ -69,6 +71,7 @@ export function choose(vendor: Vendor, saved: Saved, choice: Choice, now: Date):
   }
 
   const at = now.toISOString();
+  const nameWasShown = saved.nameWasShown || status === "yes" ? { nameWasShown: true as const } : {};
 
   if (choice.kind === "yes") {
     // A yes only counts if every fact is confirmed.
@@ -86,7 +89,8 @@ export function choose(vendor: Vendor, saved: Saved, choice: Choice, now: Date):
     const hold = { trigger: trigger.label, since: at };
     // Saving only the hold drops an earlier yes, along with the facts it confirmed.
     if (!trigger.hasDate) {
-      return { ok: true, saved: { hold: { ...hold, until: endOfDay(addMonths(now, HOLD_MONTHS)).toISOString() } } };
+      const until = endOfDay(addMonths(now, HOLD_MONTHS)).toISOString();
+      return { ok: true, saved: { hold: { ...hold, until }, ...nameWasShown } };
     }
 
     const date = parseDay(choice.date);
@@ -98,12 +102,12 @@ export function choose(vendor: Vendor, saved: Saved, choice: Choice, now: Date):
     const after = new Date(date);
     after.setDate(after.getDate() + DAYS_AFTER_DATE);
     const until = endOfDay(after) < latest ? endOfDay(after) : latest;
-    return { ok: true, saved: { hold: { ...hold, date: choice.date, until: until.toISOString() } } };
+    return { ok: true, saved: { hold: { ...hold, date: choice.date, until: until.toISOString() }, ...nameWasShown } };
   }
 
   const reason = passReasons(vendor).find((r) => r.id === choice.reasonId);
   if (!reason) return no("Pick a reason.");
-  return { ok: true, saved: { ...saved, answer: { kind: "not_for_me", reason: reason.label, at } } };
+  return { ok: true, saved: { ...saved, ...nameWasShown, answer: { kind: "not_for_me", reason: reason.label, at } } };
 }
 
 /** Reads a day like 2027-09-23, or returns null if it isn't a real one. */

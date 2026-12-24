@@ -17,6 +17,8 @@ type Props = {
   reasons: Option[];
   holdRules: { months: number; daysAfter: number; maxMonths: number };
   vendorName: string;
+  /** Who sees what if they hold or pass. */
+  privacy: string;
 };
 
 export function Choices(props: Props) {
@@ -71,7 +73,8 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
 
       {kind === "yes" && (
         <fieldset>
-          <legend>Check each line that&apos;s true. {props.vendorName} will see these.</legend>
+          <legend>Check each line that&apos;s true. {props.vendorName} will see these, plus your
+            name, company and who introduced you.</legend>
           {props.facts.map((fact) => (
             <label key={fact.id}>
               <input type="checkbox" name="confirmed" value={fact.id} required />
@@ -86,7 +89,7 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
 
       {kind === "not_now" && (
         <fieldset>
-          <legend>What are you waiting for? {props.vendorName} will see this.</legend>
+          <legend>What are you waiting for? {props.privacy}</legend>
           {props.triggers.map((trigger) => (
             <div key={trigger.id}>
               <label>
@@ -118,7 +121,7 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
 
       {kind === "not_for_me" && (
         <fieldset>
-          <legend>What&apos;s the main reason? {props.vendorName} will see this.</legend>
+          <legend>What&apos;s the main reason? {props.privacy}</legend>
           {props.reasons.map((reason) => (
             <label key={reason.id}>
               <input type="radio" name="reason" value={reason.id} required />

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { getIntro, intros, vendors, type Lead } from "@/lib/data";
+import { getIntro, intros, vendors } from "@/lib/data";
 import { formatDate } from "@/lib/format";
-import { statusOf } from "@/lib/rules";
 import { load } from "@/lib/store";
+import { vendorView } from "@/lib/vendor-view";
 
 export const metadata: Metadata = { title: "Your intros" };
 
@@ -15,38 +15,35 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
   const vendor = vendors.find((v) => v.id === id);
   if (!vendor) notFound();
 
-  // The same saved answers and the same rules as the lead page, so the two can't disagree.
-  const now = new Date();
-  const rows = intros
-    .filter((i) => i.vendorId === id)
-    .map((i) => {
-      const saved = load(i.id);
-      return { ...getIntro(i.id)!, saved, status: statusOf(saved, now) };
-    });
+  const rows = intros.filter((i) => i.vendorId === id).map((i) => ({ ...getIntro(i.id)!, saved: load(i.id) }));
+  const { calls, parked, passed, deciding, expired } = vendorView(rows, new Date());
 
-  const calls = rows.filter((r) => r.status === "yes");
-  const parked = rows.filter((r) => r.status === "held");
-  const passed = rows.filter((r) => r.status === "not_for_me");
-  const waiting = rows.filter((r) => r.status === "open").length;
-  const expired = rows.filter((r) => r.status === "expired").length;
-
+  // Lists use the position as the key. An intro id has the lead's name in it, and keys are sent to the browser.
   return (
     <main>
       <header>
         <p className="muted">Intros for</p>
         <h1>{vendor.name}</h1>
+        <p>You see a lead&apos;s name, company and who introduced them once they say yes to a call.</p>
       </header>
 
       <section>
         <h2>Calls to take now ({calls.length})</h2>
         {calls.length === 0 && <p className="muted">Nobody has said yes yet.</p>}
-        {calls.map(({ intro, lead, saved }) => (
-          <article key={intro.id} className="result yes">
-            <Who lead={lead} tastemaker={intro.tastemaker} />
-            {saved.hold && <p>Came back after waiting for: &quot;{saved.hold.trigger}&quot;</p>}
-            <p>{lead.name} confirmed:</p>
+        {calls.map((call, i) => (
+          <article key={i} className="result yes">
+            <h3>
+              {call.name}, {call.company}
+            </h3>
+            <p className="muted">
+              {call.about}. Introduced by {call.tastemaker}.
+            </p>
+            {call.waitedFor && <p>Came back after waiting for: &quot;{call.waitedFor}&quot;</p>}
+            <p>{call.name} confirmed:</p>
             <ul className="checks">
-              {saved.answer?.kind === "yes" && saved.answer.confirmed.map((fact) => <li key={fact}>{fact}</li>)}
+              {call.confirmed.map((fact) => (
+                <li key={fact}>{fact}</li>
+              ))}
             </ul>
           </article>
         ))}
@@ -55,16 +52,16 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
       <section>
         <h2>Parked ({parked.length})</h2>
         {parked.length === 0 && <p className="muted">Nobody is waiting for a better time.</p>}
-        {parked.map(({ intro, lead, saved }) => (
-          <article key={intro.id} className="result held">
-            <Who lead={lead} tastemaker={intro.tastemaker} />
+        {parked.map((lead, i) => (
+          <article key={i} className="result held">
+            <h3>{lead.about}</h3>
             <dl>
               <dt>Waiting for</dt>
-              <dd>{saved.hold!.trigger}</dd>
+              <dd>{lead.trigger}</dd>
               <dt>Date</dt>
-              <dd>{saved.hold!.date ? formatDate(saved.hold!.date) : "Not known yet"}</dd>
+              <dd>{lead.date ? formatDate(lead.date) : "Not known yet"}</dd>
               <dt>Hold ends</dt>
-              <dd>{formatDate(saved.hold!.until)}</dd>
+              <dd>{formatDate(lead.until)}</dd>
             </dl>
           </article>
         ))}
@@ -73,40 +70,23 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
       <section>
         <h2>Why people passed ({passed.length})</h2>
         {passed.length === 0 && <p className="muted">Nobody has passed.</p>}
-        {passed.map(({ intro, lead, saved }) => (
-          <article key={intro.id} className="result">
-            <Who lead={lead} tastemaker={intro.tastemaker} />
-            <p>&quot;{saved.answer?.kind === "not_for_me" && saved.answer.reason}&quot;</p>
+        {passed.map((lead, i) => (
+          <article key={i} className="result">
+            <h3>{lead.about}</h3>
+            <p>&quot;{lead.reason}&quot;</p>
           </article>
         ))}
       </section>
 
       <footer className="demo">
         <p>
-          Not listed: {waiting} still deciding, {expired} with an expired hold.
+          Not listed: {deciding} still deciding, {expired} with an expired hold.
         </p>
         <p>Demo with made-up people, companies and amounts.</p>
-        <nav>
-          {rows.map(({ intro, lead }) => (
-            <Link key={intro.id} href={`/intro/${intro.id}`} className="link">
-              See {lead.name}&apos;s page
-            </Link>
-          ))}
-        </nav>
+        <Link href="/" className="link">
+          Back to the lead&apos;s side
+        </Link>
       </footer>
     </main>
-  );
-}
-
-function Who({ lead, tastemaker }: { lead: Lead; tastemaker: string }) {
-  return (
-    <>
-      <h3>
-        {lead.name}, {lead.company}
-      </h3>
-      <p className="muted">
-        {lead.about}. Introduced by {tastemaker}.
-      </p>
-    </>
   );
 }

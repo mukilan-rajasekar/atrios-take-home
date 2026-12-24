@@ -20,6 +20,10 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
   const status = statusOf(saved, now);
   const options = optionsFor(saved, now);
   const reward = `$${vendor.reward}`;
+  // Don't claim a vendor never saw a name that was shown during an earlier yes.
+  const hidden = saved.nameWasShown
+    ? `${vendor.name} may have seen your name when you said yes. It's hidden from them again now.`
+    : `They can't see your name, company or who introduced you.`;
 
   return (
     <main>
@@ -44,7 +48,9 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
             time before then.
           </p>
           <h3>What {vendor.name} sees</h3>
-          <p>{lead.name} confirmed:</p>
+          <p>
+            Your name, your company, that {intro.tastemaker} introduced you, and that you confirmed:
+          </p>
           <ul className="checks">
             {saved.answer.confirmed.map((fact) => (
               <li key={fact}>{fact}</li>
@@ -61,6 +67,9 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
             {saved.hold.date && ` on ${formatDate(saved.hold.date)}`}.
           </p>
           <ul>
+            <li>
+              {vendor.name} sees &quot;{lead.about}&quot; and what you&apos;re waiting for. {hidden}
+            </li>
             <li>Your {reward} is held. You get it after the call, not before.</li>
             <li>{intro.tastemaker} keeps credit while you wait, and gets paid if the call happens.</li>
             <li>
@@ -84,6 +93,9 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <section id="answer" className="result" role="status">
           <h2>You passed on this one</h2>
           <p>Your reason: {lowerFirst(saved.answer.reason)}.</p>
+          <p>
+            {vendor.name} sees &quot;{lead.about}&quot; and that reason. {hidden}
+          </p>
           <p>
             There&apos;s no better-fit vendor to offer you, so this intro ends here. Nobody is paid, because there was
             no call.
@@ -134,6 +146,11 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
               {reward} for a {vendor.callMinutes}-minute call, paid after it happens.
             </p>
           )}
+          <p>
+            {status === "yes"
+              ? `${vendor.name} can see your name now. If you change your answer we'll hide it again, but they may have already seen it.`
+              : `${vendor.name} sees your name, company and who introduced you only if you say yes. Until then they see "${lead.about}".`}
+          </p>
           <Choices
             key={status} // Close any open form once an answer is saved.
             introId={id}
@@ -144,6 +161,11 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
             options={options}
             holdRules={{ months: HOLD_MONTHS, daysAfter: DAYS_AFTER_DATE, maxMonths: MAX_HOLD_MONTHS }}
             vendorName={vendor.name}
+            privacy={
+              status === "yes" || saved.nameWasShown
+                ? `${vendor.name} will see this. They may already know who you are from your yes.`
+                : `${vendor.name} will see this, but not who you are, so you can be honest.`
+            }
           />
         </section>
       )}
