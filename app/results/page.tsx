@@ -6,7 +6,7 @@ import { LiarChart } from "./liar-chart";
 
 export const metadata: Metadata = { title: "Simulation results" };
 
-const { headline, liars, sensitivity, leads, runs } = saved;
+const { headline, kinds, liars, sensitivity, leads, runs } = saved;
 const { main, halfRead, fewEvents, missed, totals, spread } = headline;
 const { random: breaks, rewardOnlyFirst: breaksFirst } = liars.breaksAt;
 
@@ -16,6 +16,18 @@ const dollars = (x: number) => `$${Math.round(x).toLocaleString("en-US")}`;
 const count = (x: number) => Math.round(x).toLocaleString("en-US");
 /** 0 to 100 as a share of liars, or never. */
 const share = (x: number | null) => (x === null ? "Never" : `${Math.round(x * 100)}%`);
+
+const kindNames = [
+  ["later", "Would buy later"],
+  ["now", "Buying now"],
+  ["noNeed", "No need for this one"],
+  ["rewardOnly", "Only here for the reward"],
+] as const;
+const all = Object.values(kinds);
+const total = (pick: (k: (typeof all)[number]) => number) => all.reduce((sum, k) => sum + pick(k), 0);
+const fewerWasted = total((k) => k.today.wasted - k.new.wasted);
+const moreGood = total((k) => k.new.good - k.today.good);
+const secondTry = total((k) => k.new.goodAfterHold + k.new.goodAfterSwap);
 
 const cutoffs = [
   {
@@ -81,6 +93,52 @@ export default function ResultsPage() {
             </p>
           )}
         </article>
+      </section>
+
+      <section>
+        <h2>Who it helps</h2>
+        <p className="lead">
+          <strong>
+            Mostly people who would buy later. The new rules do nothing about people who are only here for the reward.
+          </strong>
+        </p>
+        <p>
+          Leads who would buy later account for{" "}
+          {percent((kinds.later.today.wasted - kinds.later.new.wasted) / fewerWasted, 0)} of the drop in wasted calls and{" "}
+          {percent((kinds.later.new.good - kinds.later.today.good) / moreGood, 0)} of the extra good calls. Reward-only leads
+          take the same calls as before.
+        </p>
+        <table className="numbers">
+          <thead>
+            <tr>
+              <th>For every {leads.toLocaleString("en-US")} leads</th>
+              <th>Wasted calls, today to new</th>
+              <th>Good calls, today to new</th>
+            </tr>
+          </thead>
+          <tbody>
+            {kindNames.map(([key, name]) => (
+              <tr key={key}>
+                <td>
+                  {name}
+                  <span className="muted">{count(kinds[key].leads)} leads</span>
+                </td>
+                <td>
+                  {count(kinds[key].today.wasted)} to {count(kinds[key].new.wasted)}
+                </td>
+                <td>
+                  {count(kinds[key].today.good)} to {count(kinds[key].new.good)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          <strong>The comparison isn&apos;t quite even.</strong> Our version of today&apos;s rules never gives anyone a second
+          intro. The new rules give people another shot through holds and swaps, and {count(secondTry)} good calls came that
+          way. Good calls on the first try went from {count(total((k) => k.today.goodFirstTry))} to{" "}
+          {count(total((k) => k.new.goodFirstTry))}, so the whole rise comes from those second chances.
+        </p>
       </section>
 
       <p>

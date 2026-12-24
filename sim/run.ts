@@ -6,7 +6,7 @@ import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
 import { assumptions, defaults, withValue, type Key, type Values } from "./assumptions.ts";
-import { average, check, LEADS, measure, RUNS, type Missed } from "./measure.ts";
+import { average, byKind, check, LEADS, measure, RUNS, type Missed } from "./measure.ts";
 import type { LiarOrder } from "./people.ts";
 
 type Job = { v: Values; order: LiarOrder; spread?: boolean };
@@ -109,6 +109,7 @@ async function main() {
     leads: LEADS,
     runs: RUNS,
     headline,
+    kinds: byKind(defaults),
     liars: { ...liars, breaksAt: { random: firstMiss(liars.random), rewardOnlyFirst: firstMiss(liars.rewardOnlyFirst) } },
     sensitivity,
   };

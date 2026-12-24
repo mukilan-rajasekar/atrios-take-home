@@ -2,7 +2,7 @@
 
 import { vendors as appVendors } from "../lib/data.ts";
 import { withValue, defaults, type Values } from "./assumptions.ts";
-import { makePerson, randomFrom, type LiarOrder } from "./people.ts";
+import { makePerson, randomFrom, type Kind, type LiarOrder } from "./people.ts";
 import { play, type Rules } from "./play.ts";
 
 export const LEADS = 1000;
@@ -68,6 +68,38 @@ export function oneRun(seed: number, v: Values, order: LiarOrder = "random", lea
         if (c.how === "swap") {
           t.callsAfterSwap++;
           if (c.good) t.goodAfterSwap++;
+        }
+      }
+    }
+  }
+  return result;
+}
+
+const kinds: Kind[] = ["now", "later", "noNeed", "rewardOnly"];
+
+/** The same runs, split by kind of lead. Averages per run. */
+export function byKind(v: Values, runs = RUNS, leads = LEADS) {
+  const vendors = appVendors.map((x) => ({ ...x, reward: x.reward * v.reward }));
+  const none = () => ({ good: 0, wasted: 0, goodFirstTry: 0, goodAfterHold: 0, goodAfterSwap: 0, rewards: 0 });
+  const result = Object.fromEntries(kinds.map((k) => [k, { leads: 0, today: none(), new: none() }])) as Record<
+    Kind,
+    { leads: number; today: ReturnType<typeof none>; new: ReturnType<typeof none> }
+  >;
+  for (let seed = 1; seed <= runs; seed++) {
+    const random = randomFrom(seed);
+    for (let i = 0; i < leads; i++) {
+      const person = makePerson(random, v, vendors, "random");
+      const row = result[person.kind];
+      row.leads += 1 / runs;
+      for (const rules of ["today", "new"] as const) {
+        for (const c of play(person, rules, v, vendors).calls) {
+          const t = row[rules];
+          t.rewards += c.reward / runs;
+          if (!c.good) t.wasted += 1 / runs;
+          else {
+            t.good += 1 / runs;
+            t[({ yes: "goodFirstTry", hold: "goodAfterHold", swap: "goodAfterSwap" } as const)[c.how]] += 1 / runs;
+          }
         }
       }
     }

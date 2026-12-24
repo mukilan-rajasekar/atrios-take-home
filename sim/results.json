@@ -124,6 +124,84 @@
    ]
   }
  },
+ "kinds": {
+  "now": {
+   "leads": 249.9349999998452,
+   "today": {
+    "good": 124.47499999995928,
+    "wasted": 101.04999999998059,
+    "goodFirstTry": 124.47499999995928,
+    "goodAfterHold": 0,
+    "goodAfterSwap": 0,
+    "rewards": 39529.125
+   },
+   "new": {
+    "good": 125.9849999999579,
+    "wasted": 73.45000000000569,
+    "goodFirstTry": 123.11999999996051,
+    "goodAfterHold": 0,
+    "goodAfterSwap": 2.864999999999961,
+    "rewards": 35070.75
+   }
+  },
+  "later": {
+   "leads": 299.70999999979995,
+   "today": {
+    "good": 15.300000000000992,
+    "wasted": 156.93499999992977,
+    "goodFirstTry": 15.300000000000992,
+    "goodAfterHold": 0,
+    "goodAfterSwap": 0,
+    "rewards": 32737.125
+   },
+   "new": {
+    "good": 50.660000000007464,
+    "wasted": 98.76999999998266,
+    "goodFirstTry": 5.3799999999999075,
+    "goodAfterHold": 38.59500000000129,
+    "goodAfterSwap": 6.68499999999988,
+    "rewards": 27403.125
+   }
+  },
+  "noNeed": {
+   "leads": 248.8149999998462,
+   "today": {
+    "good": 4.4449999999999275,
+    "wasted": 81.27499999999857,
+    "goodFirstTry": 4.4449999999999275,
+    "goodAfterHold": 0,
+    "goodAfterSwap": 0,
+    "rewards": 16366.25
+   },
+   "new": {
+    "good": 18.195000000000665,
+    "wasted": 51.3200000000078,
+    "goodFirstTry": 2.404999999999971,
+    "goodAfterHold": 0,
+    "goodAfterSwap": 15.790000000001069,
+    "rewards": 12098.875
+   }
+  },
+  "rewardOnly": {
+   "leads": 201.5399999998892,
+   "today": {
+    "good": 6.009999999999894,
+    "wasted": 115.30999999996762,
+    "goodFirstTry": 6.009999999999894,
+    "goodAfterHold": 0,
+    "goodAfterSwap": 0,
+    "rewards": 21247.375
+   },
+   "new": {
+    "good": 6.009999999999894,
+    "wasted": 115.30999999996762,
+    "goodFirstTry": 6.009999999999894,
+    "goodAfterHold": 0,
+    "goodAfterSwap": 0,
+    "rewards": 21247.375
+   }
+  }
+ },
  "liars": {
   "random": [
    {

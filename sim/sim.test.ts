@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { vendors, type Need } from "../lib/data.ts";
 import { assumptions, defaults, withValue, type Values } from "./assumptions.ts";
-import { average, manyRuns, measure, oneRun } from "./measure.ts";
+import { average, byKind, manyRuns, measure, oneRun } from "./measure.ts";
 import { makePerson, randomFrom, type Kind, type Person } from "./people.ts";
 import { play } from "./play.ts";
 import saved from "./results.json" with { type: "json" };
@@ -133,4 +133,15 @@ test("changing the share of liars doesn't change who the leads are", () => {
 test("the saved results are what this code gives", () => {
   // If this fails, the rules changed. Run: npm run simulate
   assert.deepEqual(measure(average(manyRuns(defaults))), saved.headline.main);
+});
+
+test("the split by kind of lead adds up to the totals", () => {
+  const split = Object.values(byKind(defaults, 5));
+  const totals = average(manyRuns(defaults, "random", 5));
+  for (const rules of ["today", "new"] as const) {
+    for (const key of ["good", "wasted"] as const) {
+      const sum = split.reduce((s, k) => s + k[rules][key], 0);
+      assert.ok(Math.abs(sum - totals[rules][key]) < 1e-6);
+    }
+  }
 });
