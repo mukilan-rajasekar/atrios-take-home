@@ -29,7 +29,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
       </header>
 
       {saved.answer?.kind === "yes" && (
-        <section className="result yes" role="status">
+        <section id="answer" className="result yes" role="status">
           <h2>You&apos;re taking the call</h2>
           <p>
             You get {reward} after the call. {intro.tastemaker} gets credit for the intro.
@@ -45,7 +45,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
       )}
 
       {saved.hold && status === "held" && (
-        <section className="result held" role="status">
+        <section id="answer" className="result held" role="status">
           <h2>On hold until {formatDate(saved.hold.until)}</h2>
           <p>You&apos;re waiting for: {lowerFirst(saved.hold.trigger)}.</p>
           <ul>
@@ -59,7 +59,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
       )}
 
       {saved.hold && status === "expired" && (
-        <section className="result" role="status">
+        <section id="answer" className="result" role="status">
           <h2>This hold expired on {formatDate(saved.hold.until)}</h2>
           <p>
             Holds last {HOLD_MONTHS} months. The {reward} is no longer available, and {intro.tastemaker}&apos;s credit
@@ -69,7 +69,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
       )}
 
       {saved.answer?.kind === "not_for_me" && (
-        <section className="result" role="status">
+        <section id="answer" className="result" role="status">
           <h2>You passed on this one</h2>
           <p>Your reason: {lowerFirst(saved.answer.reason)}.</p>
           <p>

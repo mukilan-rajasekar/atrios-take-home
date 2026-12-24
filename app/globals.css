@@ -42,7 +42,7 @@ li { margin-bottom: 0.4rem; }
 blockquote { margin: 0 0 0.75rem; }
 blockquote p { margin: 0; }
 
-.result { padding: 1rem; background: var(--card); border: 2px solid var(--muted); border-radius: 0.75rem; }
+.result { scroll-margin-top: 1rem; padding: 1rem; background: var(--card); border: 2px solid var(--muted); border-radius: 0.75rem; }
 .result.yes { border-color: var(--yes); }
 .result.held { border-color: var(--held); }
 .result > :last-child { margin-bottom: 0; }

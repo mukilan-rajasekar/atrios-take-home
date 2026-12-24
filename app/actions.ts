@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { getIntro } from "@/lib/data";
 import { choose, type Choice } from "@/lib/rules";
 import { clear, load, save } from "@/lib/store";
@@ -21,13 +22,14 @@ export async function answerIntro(introId: string, _: FormState, form: FormData)
 
   save(introId, result.saved);
   revalidatePath("/", "layout");
-  return {};
+  redirect(`/intro/${introId}#answer`); // Jump to the result, which is above the buttons.
 }
 
 /** Demo only: forget the answer so you can try another one. */
 export async function resetIntro(introId: string) {
   clear(introId);
   revalidatePath("/", "layout");
+  redirect(`/intro/${introId}`);
 }
 
 function readChoice(form: FormData): Choice | null {
