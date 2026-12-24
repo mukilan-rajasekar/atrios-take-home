@@ -117,6 +117,8 @@ The lead assumptions will be added here in their own commit, before the simulati
 
 Written before any simulation code, and before running any numbers. The five cutoffs in entry 5 don't change. If we have to change something here later, we'll log what and why.
 
+**Changed before running anything (2026-12-23):** vendors can now decline a yes that doesn't match sign-up, and leads hear about the swap before they pass (entry 13). So all three sets of rules let vendors decline at the same rate, since today's vendor agreement already allows it. Leads also count on a possible swap. Every other number stays the same.
+
 **How it works**
 
 - We make 1,000 leads and introduce each one to one of the app's five vendors, picked at random. We repeat this 200 times with new leads and report the average and the spread.
@@ -127,7 +129,9 @@ Written before any simulation code, and before running any numbers. The five cut
 - Every lead picks whatever is worth the most to them. Nobody is honest because we told them to be. A call is worth the reward, plus the value of a useful call times the chance it's useful, minus their time.
 - Leads know if they need the product. They only find out that a "don't take this call if" line applies if they read the page, or if the sign-up check points it out. A lead who doesn't read acts as they would today.
 - On hold, a lead who comes back can still take the call if their event never happened, and gets paid. The app allows that, so some wasted calls will only move to later.
-- When deciding to pass, leads don't count on getting a swap, because we don't promise one. When they pass, they give the true reason.
+- Before passing, leads weigh the chance of a swap, because the page now says they might get one. They think of it as a call at the same reward, with a product they need if there's another one they need. A lead who listed no other needs at sign-up doesn't expect one. When they pass, they give the true reason.
+- Vendors can decline a yes when the lead's sign-up answers say a line applies, or don't list that need. The rate is the same in all three sets of rules, and so is the luck. Leads know the rate and weigh it. A declined lead isn't paid and doesn't get a swap.
+- Nobody's situation changes between sign-up and the intro, so in the simulation a mismatch is never an honest change.
 
 **Kinds of leads**
 
@@ -155,6 +159,7 @@ When we change one share, the others shrink or grow to match.
 | The event happens before the hold ends | 50% | 33-80% | Guess. 33% is cutoff 4 |
 | Lead comes back after a hold | 70% | 30-100% | Guess |
 | What a later payoff is worth today | 90% | 70-100% | Guess |
+| Chance a lead expects of getting a swap | 30% | 0-100% | Guess. The page says "might" |
 
 **How calls go**
 
@@ -165,6 +170,7 @@ When we change one share, the others shrink or grow to match.
 | No need, reward-only, or a line applies | 5% | 0-15% | Guess |
 | Vendor pays, per call that happens | 2.5 times the reward | 1.5-5 times | Guess. It makes a $200 reward a $500 bounty, the average one [similar marketplace](https://www.ycombinator.com/launches/Kee-partnerhq-buy-warm-intros-to-your-prospects) claimed in 2024 |
 | Vendor's own time per call | $150 | $75-$300 | Guess |
+| Mismatched leads a vendor declines, under every set of rules | 50% | 0-100% | Guess. The [agreement](https://www.atrios.com/legal/msa) allows it, but doesn't say how often it happens |
 
 A line that applies keeps applying, even after the event a lead was waiting for. That works against the new rules, because some of those lines would clear up in real life.
 
@@ -183,9 +189,9 @@ A line that applies keeps applying, even after the event a lead was waiting for.
 
 **What a mismatch changes**
 
-- In the main result, very little, because that's how the app works. The lead spends a few minutes explaining, and may notice a line that applies to them. The vendor sees it but can't turn the call down, and the lead is still paid.
-- So the share of liars may barely change the main result. That wouldn't mean the check is hard to beat. It would mean the check has little power.
-- **Separate case, not in the app:** vendors turn down half of the leads with a mismatch (0-100%), and nobody is paid. We'll run it with only the new rules allowing this, and again with today's rules allowing it too, since the vendor agreement lets vendors decline a lead before booking.
+- **Under the new rules:** the lead spends a few minutes explaining, and may notice a line that applies to them. Then the vendor declines half of them.
+- **Today, and with the list only:** the vendor sees the same sign-up answers and declines the same share, but the lead isn't asked to explain.
+- A liar at sign-up has no mismatch, so they're never declined under any of the rules.
 
 **How we'll measure the cutoffs**
 
@@ -197,7 +203,7 @@ Entry 5 left some words open, so this settles them now:
 - **Cutoff 5, "80% of the benefit":** the list alone gets at least 80% of the drop in cost per good call. If the new rules don't lower that cost at all, this cutoff is missed too.
 - **Which assumptions matter most:** we move each one to the low and high end of its range, one at a time, and rank them by how much wasted calls and cost per good call change. We'll mark any that flip a cutoff.
 
-**What it leaves out:** no-shows, vendor screening before the intro, tastemakers changing who they introduce, vendors going around Atrios, and people taking many calls. Almost every number is a guess, so a good result only shows the rules work under these assumptions.
+**What it leaves out:** no-shows, Atrios's own screening before the intro, tastemakers changing who they introduce, vendors going around Atrios, and people taking many calls. Almost every number is a guess, so a good result only shows the rules work under these assumptions.
 
 ### 13. Let vendors decline a mismatch, and mention the swap (2026-12-23)
 
