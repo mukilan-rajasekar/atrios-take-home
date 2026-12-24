@@ -24,3 +24,20 @@ What we chose, what we rejected and why, what broke, and what we changed. Newest
 - **Chose:** leads have no good reason to say "not now" or "not for me" before a call, so everyone finds out during it. Under Atrios's [public terms](https://www.atrios.com/terms) (effective December 16, 2026), a cancelled call pays the lead no reward, so honesty costs them. Leads also need to understand what the vendor does before they can say no early.
 - **Rejected:** a pre-call brief with a readiness score. The public terms already include vendor briefs, reward holds, and post-call feedback, so it would mostly repeat what exists.
 - **Open risk:** if honesty is rewarded, people could farm that too.
+
+### 4. What we're building (2026-12-23)
+
+- **Chose:** three ideas as one feature. Before the call, the lead sees what the vendor does and a "don't take this call if..." list, then picks one of three answers:
+  - **Yes:** the lead confirms that none of the "don't take this call if" lines apply.
+  - **Not now:** the lead picks the event they're waiting for. The same reward is held, and paid only after that later call.
+  - **Not for me:** the lead gives a reason and is offered at most one swap to a better-fit vendor, or none if nothing fits. A swap pays only if they take that call, and never more than the original offer.
+- **Rules that keep it honest:**
+  - Every "don't take this call if" line is a checkable fact about the lead or their company, and the vendor sees what the lead confirmed.
+  - The original tastemaker keeps credit if the lead waits or swaps, so they have no reason to push for a yes.
+  - "Not now" expires after 6 months and can be used once per intro, so people can't park everything.
+  - Passing is never paid.
+- **Rejected:**
+  - Paying leads to pass. It's easy to farm.
+  - Having leads predict how likely they are to buy, and scoring them on it. It takes too many calls to work.
+- **Left out on purpose:** logins, payments, real messages, calendars, a tastemaker screen, a vendor editor, and automatic trigger detection.
+- **Known limit:** a reward-only lead can still click yes. The confirmation catches false facts, not fake interest.
