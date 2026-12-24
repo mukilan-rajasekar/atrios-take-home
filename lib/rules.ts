@@ -1,7 +1,7 @@
 // The rules for the three answers. No saving, no screens and no clock in here,
 // so each rule can be tested by passing in a date.
 
-import { passReasons, type Vendor } from "./data";
+import { passReasons, type Intro, type Vendor } from "./data.ts";
 
 /** How long a hold lasts when the event has no known date. */
 export const HOLD_MONTHS = 6;
@@ -17,7 +17,7 @@ export type Saved = {
   /** Yes or not for me. A yes can still change before the call. */
   answer?:
     | { kind: "yes"; confirmed: string[]; at: string }
-    | { kind: "not_for_me"; reason: string; at: string };
+    | { kind: "not_for_me"; reasonId: string; reason: string; at: string };
   /** The lead took back a yes, so the vendor may already have seen their name. */
   nameWasShown?: true;
 };
@@ -50,6 +50,11 @@ export function optionsFor(saved: Saved, now: Date): Choice["kind"][] {
     default:
       return [];
   }
+}
+
+/** What gets paid once the call happens. Without a yes there's no call, so nobody is paid. */
+export function payout(intro: Intro, vendor: Vendor, saved: Saved, now: Date) {
+  return statusOf(saved, now) === "yes" ? { leadGets: vendor.reward, paidForIntro: intro.tastemaker } : null;
 }
 
 /** Same day of the month, or the last day if that month is shorter (Aug 31 becomes Feb 28). */
@@ -97,7 +102,7 @@ export function choose(vendor: Vendor, saved: Saved, choice: Choice, now: Date):
     const latest = endOfDay(addMonths(now, MAX_HOLD_MONTHS));
     if (!date) return no("Enter the date.");
     if (endOfDay(date) < now) return no("That date has passed. Pick a date from today on.");
-    if (date > latest) return no(`That's more than ${MAX_HOLD_MONTHS} months away, which is the longest we can hold.`);
+    if (date > latest) return no(`That's more than ${MAX_HOLD_MONTHS} months away, which is the longest we can hold. Choose "Not for me" instead.`);
 
     const after = new Date(date);
     after.setDate(after.getDate() + DAYS_AFTER_DATE);
@@ -107,7 +112,7 @@ export function choose(vendor: Vendor, saved: Saved, choice: Choice, now: Date):
 
   const reason = passReasons(vendor).find((r) => r.id === choice.reasonId);
   if (!reason) return no("Pick a reason.");
-  return { ok: true, saved: { ...saved, ...nameWasShown, answer: { kind: "not_for_me", reason: reason.label, at } } };
+  return { ok: true, saved: { ...saved, ...nameWasShown, answer: { kind: "not_for_me", reasonId: reason.id, reason: reason.label, at } } };
 }
 
 /** Reads a day like 2027-09-23, or returns null if it isn't a real one. */

@@ -2,9 +2,11 @@
   "name": "atrios-take-home",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "npm install --no-audit --no-fund && next build && next start",
     "dev": "next dev",
+    "test": "node --test",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
