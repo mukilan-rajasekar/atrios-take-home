@@ -1,0 +1,44 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { getIntro } from "@/lib/data";
+import { choose, type Choice } from "@/lib/rules";
+import { clear, load, save } from "@/lib/store";
+
+export type FormState = { error?: string };
+
+/** Runs when the lead submits any of the three answers. */
+export async function answerIntro(introId: string, _: FormState, form: FormData): Promise<FormState> {
+  const found = getIntro(introId);
+  if (!found) return { error: "This intro doesn't exist." };
+
+  const choice = readChoice(form);
+  if (!choice) return { error: "Pick one of the three answers." };
+
+  // The page checks the form too, but the rules here are the ones that count.
+  const result = choose(found.vendor, load(introId), choice, new Date());
+  if (!result.ok) return { error: result.error };
+
+  save(introId, result.saved);
+  revalidatePath("/", "layout");
+  return {};
+}
+
+/** Demo only: forget the answer so you can try another one. */
+export async function resetIntro(introId: string) {
+  clear(introId);
+  revalidatePath("/", "layout");
+}
+
+function readChoice(form: FormData): Choice | null {
+  switch (form.get("choice")) {
+    case "yes":
+      return { kind: "yes", confirmedIds: form.getAll("confirmed").map(String) };
+    case "not_now":
+      return { kind: "not_now", triggerId: String(form.get("trigger")) };
+    case "not_for_me":
+      return { kind: "not_for_me", reasonId: String(form.get("reason")) };
+    default:
+      return null;
+  }
+}

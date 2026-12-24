@@ -8,3 +8,12 @@ ai-history/
 
 # macOS
 .DS_Store
+
+# App
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Saved demo answers
+data/
