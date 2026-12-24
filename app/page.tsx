@@ -11,7 +11,9 @@ export const metadata: Metadata = { title: "Pick a lead" };
 
 const statusText: Record<Status, string> = {
   open: "No answer yet",
+  checking: "Said yes, waiting for the vendor",
   yes: "Said yes",
+  declined: "Said yes, vendor declined",
   held: "On hold",
   expired: "Hold expired",
   not_for_me: "Passed",

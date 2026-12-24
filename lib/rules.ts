@@ -17,7 +17,7 @@ export type Saved = {
   hold?: { trigger: string; date?: string; since: string; until: string };
   /** Yes or not for me. A yes can still change before the call. */
   answer?:
-    | { kind: "yes"; confirmed: string[]; explained?: Explained[]; at: string }
+    | { kind: "yes"; confirmed: string[]; explained?: Explained[]; check?: Check; at: string }
     | { kind: "not_for_me"; reasonId: string; reason: string; at: string };
   /** The lead took back a yes, so the vendor may already have seen their name. */
   nameWasShown?: true;
@@ -25,10 +25,16 @@ export type Saved = {
 
 /** Something in a yes that didn't match sign-up, with the lead's explanation. */
 export type Explained = { id: string; said: string; now?: string; why: string };
+/**
+ * A yes that doesn't match sign-up waits here until the vendor accepts or declines it.
+ * The ref is random, so the vendor's page can point to it without giving away who it is.
+ */
+export type Check = { ref: string; decision?: "accepted" | "declined" };
 /** Long enough to explain, short enough for a vendor to read. */
 export const MAX_EXPLANATION = 300;
 
-export type Status = "open" | "held" | "expired" | "yes" | "not_for_me";
+/** "checking" is a yes the vendor hasn't accepted yet. "yes" means the call is on. */
+export type Status = "open" | "held" | "expired" | "checking" | "yes" | "declined" | "not_for_me";
 
 export type Choice =
   | { kind: "yes"; confirmedIds: string[]; explanations?: Record<string, string> }
@@ -38,6 +44,10 @@ export type Choice =
 export type Result = { ok: true; saved: Saved } | { ok: false; error: string; questions?: Question[] };
 
 export function statusOf(saved: Saved, now: Date): Status {
+  if (saved.answer?.kind === "yes" && saved.answer.check) {
+    const { decision } = saved.answer.check;
+    return decision === "accepted" ? "yes" : (decision ?? "checking");
+  }
   if (saved.answer) return saved.answer.kind;
   if (!saved.hold) return "open";
   return now < new Date(saved.hold.until) ? "held" : "expired";
@@ -50,6 +60,7 @@ export function optionsFor(saved: Saved, now: Date): Choice["kind"][] {
       return ["yes", "not_now", "not_for_me"];
     case "held":
       return ["yes", "not_for_me"];
+    case "checking":
     case "yes":
       // Until the call happens they can back out, but each intro only gets one hold.
       return saved.hold ? ["not_for_me"] : ["not_now", "not_for_me"];
@@ -58,7 +69,7 @@ export function optionsFor(saved: Saved, now: Date): Choice["kind"][] {
   }
 }
 
-/** What gets paid once the call happens. Without a yes there's no call, so nobody is paid. */
+/** What gets paid once the call happens. No call, no pay, including when the vendor declines. */
 export function payout(intro: Intro, vendor: Vendor, saved: Saved, now: Date) {
   return statusOf(saved, now) === "yes" ? { leadGets: vendor.reward, paidForIntro: intro.tastemaker } : null;
 }
@@ -77,6 +88,7 @@ export function choose(lead: Lead, vendor: Vendor, saved: Saved, choice: Choice,
   const status = statusOf(saved, now);
   if (status === "expired") return no("This hold has expired, so the offer is closed.");
   if (status === "not_for_me") return no("You already passed on this intro.");
+  if (status === "declined") return no("The vendor turned this call down, so the offer is closed.");
   if (!optionsFor(saved, now).includes(choice.kind)) {
     return no(choice.kind === "not_now" ? "You can only hold an intro once." : "You already said yes.");
   }
@@ -100,9 +112,10 @@ export function choose(lead: Lead, vendor: Vendor, saved: Saved, choice: Choice,
     if (explained.some((e) => !e.why)) {
       return { ...no("This doesn't match what you told us when you signed up. Answer below to continue."), questions };
     }
+    const check = explained.length ? { ref: crypto.randomUUID() } : undefined;
     // Save the wording itself, so the vendor always sees exactly what the lead agreed to.
     const confirmed = vendor.dealBreakers.map((d) => d.confirms);
-    return { ok: true, saved: { ...saved, answer: { kind: "yes", confirmed, explained, at } } };
+    return { ok: true, saved: { ...saved, answer: { kind: "yes", confirmed, explained, check, at } } };
   }
 
   if (choice.kind === "not_now") {
@@ -130,6 +143,14 @@ export function choose(lead: Lead, vendor: Vendor, saved: Saved, choice: Choice,
   const reason = passReasons(vendor).find((r) => r.id === choice.reasonId);
   if (!reason) return no("Pick a reason.");
   return { ok: true, saved: { ...saved, ...nameWasShown, answer: { kind: "not_for_me", reasonId: reason.id, reason: reason.label, at } } };
+}
+
+/** The vendor accepts or declines a yes that doesn't match sign-up. They can't decline any other yes. */
+export function decide(saved: Saved, decision: "accepted" | "declined", now: Date): Result {
+  if (statusOf(saved, now) !== "checking" || saved.answer?.kind !== "yes") {
+    return no("This one isn't waiting for an answer from you.");
+  }
+  return { ok: true, saved: { ...saved, answer: { ...saved.answer, check: { ...saved.answer.check!, decision } } } };
 }
 
 /** Reads a day like 2027-09-23, or returns null if it isn't a real one. */

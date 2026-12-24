@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { vendors } from "@/lib/data";
+import { decideYes } from "@/app/actions";
 import { Mismatches } from "@/app/mismatches";
 import { formatDate } from "@/lib/format";
 import { loadAll } from "@/lib/store";
@@ -21,7 +22,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
   const rows = allIntros(answers)
     .filter((i) => i.vendor.id === id)
     .map((i) => ({ ...i, saved: answers[i.intro.id] ?? {} }));
-  const { calls, parked, passed, deciding, expired } = vendorView(rows, new Date());
+  const { calls, toCheck, parked, passed, deciding, expired, declined } = vendorView(rows, new Date());
 
   // Lists use the position as the key. An intro id has the lead's name in it, and keys are sent to the browser.
   return (
@@ -29,7 +30,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
       <header>
         <p className="muted">Intros for</p>
         <h1>{vendor.name}</h1>
-        <p>You see a lead&apos;s name, company and who introduced them once they say yes to a call.</p>
+        <p>You see a lead&apos;s name, company and who introduced them once a call is on.</p>
       </header>
 
       <section>
@@ -54,6 +55,28 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
           </article>
         ))}
       </section>
+
+      {toCheck.length > 0 && (
+        <section>
+          <h2>Yes, but it doesn&apos;t match sign-up ({toCheck.length})</h2>
+          <p>Accept to see who it is and take the call. If you decline, nobody is paid.</p>
+          {toCheck.map((lead) => (
+            <article key={lead.ref} className="result held">
+              <h3>{lead.about}</h3>
+              <Mismatches explained={lead.explained} />
+              <form action={decideYes.bind(null, vendor.id)} className="decide">
+                <input type="hidden" name="ref" value={lead.ref} />
+                <button name="decision" value="accepted" className="submit">
+                  Accept the call
+                </button>
+                <button name="decision" value="declined" className="submit second">
+                  Decline
+                </button>
+              </form>
+            </article>
+          ))}
+        </section>
+      )}
 
       <section>
         <h2>Parked ({parked.length})</h2>
@@ -86,7 +109,8 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
 
       <footer className="demo">
         <p>
-          Not listed: {deciding} still deciding, {expired} with an expired hold.
+          Not listed: {deciding} still deciding, {expired} with an expired hold, {declined} you
+          declined.
         </p>
         <p>Demo with made-up people, companies and amounts.</p>
         <Link href="/" className="link">

@@ -2,10 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { choose, type Choice } from "@/lib/rules";
+import { choose, decide, type Choice } from "@/lib/rules";
 import type { Question } from "@/lib/signup-check";
 import { clear, clearAll, load, loadAll, save } from "@/lib/store";
-import { findIntro } from "@/lib/swap";
+import { allIntros, findIntro } from "@/lib/swap";
 
 export type FormState = { error?: string; questions?: Question[] };
 
@@ -24,6 +24,23 @@ export async function answerIntro(introId: string, _: FormState, form: FormData)
   save(introId, result.saved);
   revalidatePath("/", "layout");
   redirect(`/intro/${introId}#answer`); // Jump to the result, which is above the buttons.
+}
+
+/** Runs when a vendor accepts or declines a yes that doesn't match sign-up. */
+export async function decideYes(vendorId: string, form: FormData) {
+  const answers = loadAll();
+  const waiting = allIntros(answers).find(({ intro, vendor }) => {
+    const answer = answers[intro.id]?.answer;
+    return vendor.id === vendorId && answer?.kind === "yes" && answer.check?.ref === form.get("ref");
+  });
+  if (waiting) {
+    const decision = form.get("decision") === "accepted" ? "accepted" : "declined";
+    // If the lead already changed their answer, this is refused and the page just refreshes.
+    const result = decide(answers[waiting.intro.id], decision, new Date());
+    if (result.ok) save(waiting.intro.id, result.saved);
+  }
+  revalidatePath("/", "layout");
+  redirect(`/vendor/${vendorId}`);
 }
 
 /** Demo only: forget the answer so you can try another one. */

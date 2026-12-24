@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getIntro } from "./data.ts";
-import { choose, payout, type Choice, type Saved } from "./rules.ts";
+import { choose, decide, optionsFor, payout, statusOf, type Choice, type Saved } from "./rules.ts";
 import { questionsFor } from "./signup-check.ts";
 import { findIntro } from "./swap.ts";
 import { vendorView } from "./vendor-view.ts";
@@ -22,17 +22,27 @@ function assertAsked(found: Found, ids: string[]) {
   assert.deepEqual(result.questions?.map((q) => q.id), ids);
   return result.questions!;
 }
-function vendorSees(found: Found, saved: Saved) {
-  return vendorView([{ ...found, saved }], now).calls[0];
+const see = (found: Found, saved: Saved) => vendorView([{ ...found, saved }], now);
+/** The mismatch the vendor has to accept or decline. */
+const vendorSees = (found: Found, saved: Saved) => see(found, saved).toCheck[0];
+function assertHidden(found: Found, saved: Saved) {
+  const everything = JSON.stringify(see(found, saved));
+  const { lead, intro } = found;
+  for (const secret of [lead.name, lead.company, lead.id, intro.id, intro.tastemaker]) {
+    assert.ok(!everything.includes(secret), `vendor can see "${secret}"`);
+  }
 }
-function saved(result: ReturnType<typeof sayYes>) {
+function saved(result: ReturnType<typeof choose>) {
   assert.ok(result.ok);
   return result.saved;
 }
 
 test("Dana's yes matches sign-up, so nothing is asked", () => {
   const dana = getIntro("dana-marlow")!;
-  assert.deepEqual(vendorSees(dana, saved(sayYes(dana))).explained, []);
+  const yes = saved(sayYes(dana));
+  assert.equal(statusOf(yes, now), "yes");
+  assert.deepEqual(see(dana, yes).calls[0].explained, []);
+  assert.equal(see(dana, yes).toCheck.length, 0);
 });
 
 test("Priya said no US employees, so a yes asks what changed", () => {
@@ -111,9 +121,49 @@ test("a swap always matches sign-up", () => {
   assert.deepEqual(questionsFor(swap.lead, swap.vendor), []);
 });
 
-test("known gap: a made-up explanation still gets paid", () => {
-  // The vendor sees the mismatch, but nothing here stops the call or the payment.
+const demoLeads = { priya: "no-employees", marcus: "payroll-contract", theo: "use", jules: "use" };
+
+test("the vendor sees the mismatch and the reason, but not who it is", () => {
+  for (const [name, question] of Object.entries(demoLeads)) {
+    const found = getIntro(`${name}-marlow`)!;
+    const yes = saved(sayYes(found, { [question]: "Made up" }));
+    assert.equal(statusOf(yes, now), "checking");
+    assertHidden(found, yes);
+    assert.equal(see(found, yes).calls.length, 0);
+    assert.deepEqual(Object.keys(vendorSees(found, yes)), ["ref", "about", "explained"]);
+    assert.equal(payout(found.intro, found.vendor, yes, now), null);
+  }
+});
+
+test("accepting shows who it is, and the call gets paid", () => {
   const priya = getIntro("priya-marlow")!;
-  const yes = saved(sayYes(priya, { "no-employees": "Not true" }));
-  assert.equal(payout(priya.intro, priya.vendor, yes, now)?.leadGets, 200);
+  const accepted = saved(decide(saved(sayYes(priya, { "no-employees": "Hired" })), "accepted", now));
+  const [call] = see(priya, accepted).calls;
+  assert.equal(call.name, "Priya Raman");
+  assert.equal(call.explained[0].why, "Hired");
+  assert.equal(payout(priya.intro, priya.vendor, accepted, now)?.leadGets, 200);
+});
+
+test("declining pays nobody, never shows who it was, and is final", () => {
+  const priya = getIntro("priya-marlow")!;
+  const declined = saved(decide(saved(sayYes(priya, { "no-employees": "Hired" })), "declined", now));
+  assertHidden(priya, declined);
+  assert.equal(see(priya, declined).declined, 1);
+  assert.equal(payout(priya.intro, priya.vendor, declined, now), null);
+  assert.deepEqual(optionsFor(declined, now), []);
+  assert.ok(!decide(declined, "accepted", now).ok);
+});
+
+test("a vendor can only decide on a yes that doesn't match", () => {
+  const dana = getIntro("dana-marlow")!;
+  assert.ok(!decide(saved(sayYes(dana)), "declined", now).ok);
+  assert.ok(!decide({}, "accepted", now).ok);
+});
+
+test("a lead can back out while the vendor decides, and was never shown", () => {
+  const priya = getIntro("priya-marlow")!;
+  const yes = saved(sayYes(priya, { "no-employees": "Hired" }));
+  const passed = saved(choose(priya.lead, priya.vendor, yes, { kind: "not_for_me", reasonId: "no-need" }, now));
+  assert.equal(passed.nameWasShown, undefined);
+  assertHidden(priya, passed);
 });

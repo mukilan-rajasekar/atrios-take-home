@@ -49,6 +49,32 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         </p>
       </header>
 
+      {saved.answer?.kind === "yes" && status === "checking" && (
+        <section id="answer" className="result held" role="status">
+          <h2>Waiting for {vendor.name} to accept</h2>
+          <p>
+            Your yes doesn&apos;t match what you told us at sign-up, so they decide whether to take the call. They see
+            &quot;{lead.about}&quot; and this:
+          </p>
+          <Mismatches explained={saved.answer.explained} />
+          <p>
+            {hidden} {saved.nameWasShown ? "They'll see it again" : "They'll see that"} only if they accept.
+          </p>
+          <p>
+            If they accept and the call happens, you get {reward} and {intro.tastemaker} gets paid. If they decline, nobody
+            is paid. You can change your answer any time before the call.
+          </p>
+        </section>
+      )}
+
+      {status === "declined" && (
+        <section id="answer" className="result" role="status">
+          <h2>{vendor.name} turned this call down</h2>
+          <p>Your yes didn&apos;t match what you told us at sign-up. Nobody is paid, because there&apos;s no call.</p>
+          <p>{hidden}</p>
+        </section>
+      )}
+
       {saved.answer?.kind === "yes" && paid && (
         <section id="answer" className="result yes" role="status">
           <h2>You&apos;re taking the call</h2>
@@ -187,8 +213,8 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
 
       {options.length > 0 && (
         <section>
-          <h2>{{ open: "Your answer", held: "Ready to decide?", yes: "Need to change your answer?" }[status as string]}</h2>
-          {status !== "yes" && (
+          <h2>{status === "open" ? "Your answer" : status === "held" ? "Ready to decide?" : "Need to change your answer?"}</h2>
+          {(status === "open" || status === "held") && (
             <p>
               {reward} for a {vendor.callMinutes}-minute call, paid after it happens.
             </p>
@@ -196,7 +222,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
           <p>
             {status === "yes"
               ? `${vendor.name} can see your name now. If you change your answer we'll hide it again, but they may have already seen it.`
-              : `${vendor.name} sees your name, company and who introduced you only if you say yes. Until then they see "${lead.about}".`}
+              : `${vendor.name} sees your name, company and who introduced you only once a call is on. Until then they see "${lead.about}".`}
           </p>
           <Choices
             key={status} // Close any open form once an answer is saved.
@@ -208,6 +234,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
             options={options}
             holdRules={{ months: HOLD_MONTHS, daysAfter: DAYS_AFTER_DATE, maxMonths: MAX_HOLD_MONTHS }}
             vendorName={vendor.name}
+            canSwap={!intro.swappedFrom}
             privacy={
               status === "yes" || saved.nameWasShown
                 ? `${vendor.name} will see this. They may already know who you are from your yes.`

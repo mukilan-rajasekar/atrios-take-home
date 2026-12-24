@@ -17,6 +17,8 @@ type Props = {
   reasons: Option[];
   holdRules: { months: number; daysAfter: number; maxMonths: number };
   vendorName: string;
+  /** They haven't used their one swap yet. */
+  canSwap: boolean;
   /** Who sees what if they hold or pass. */
   privacy: string;
 };
@@ -30,7 +32,11 @@ export function Choices(props: Props) {
       detail: "Confirm a few facts first",
     },
     not_now: { title: "Not now", detail: "Hold the same reward until the time is right" },
-    not_for_me: { title: "Not for me", detail: "Say why. Passing isn't paid" },
+    not_for_me: {
+      title: "Not for me", detail: props.canSwap
+        ? "Say why. Passing isn't paid, but you might get another offer if a different vendor fits"
+        : "Say why. Passing isn't paid",
+    },
   };
 
   return (
@@ -128,6 +134,12 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
               {reason.label}
             </label>
           ))}
+          {props.canSwap && (
+            <p className="muted">
+              We&apos;ll check if another vendor fits you better. If one does, you get one new offer, for the same reward or
+              less. There might not be one.
+            </p>
+          )}
         </fieldset>
       )}
 
@@ -150,8 +162,9 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
       ))}
       {state.questions && (
         <p className="muted">
-          {props.vendorName} will see what you said at sign-up and your answer here. If what you said at sign-up is still
-          true, pick another answer instead.
+          Because this doesn&apos;t match, {props.vendorName} decides whether to take the call. They&apos;ll see what you
+          said at sign-up and your answer here, but not who you are unless they accept. So leave your name and company out
+          of it. If they decline, nobody is paid. If what you said at sign-up is still true, pick another answer instead.
         </p>
       )}
 

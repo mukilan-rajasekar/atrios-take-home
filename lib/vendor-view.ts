@@ -19,11 +19,14 @@ export function vendorView(rows: Row[], now: Date) {
       explained: Explained[];
       waitedFor?: string;
     }[],
+    /** Said yes, but it doesn't match sign-up. Only the mismatch and the reason, until the vendor accepts. */
+    toCheck: [] as { ref: string; about: string; explained: Explained[] }[],
     /** On hold or passed: no name, company or tastemaker. */
     parked: [] as { about: string; trigger: string; date?: string; until: string }[],
     passed: [] as { about: string; reason: string }[],
     deciding: 0,
     expired: 0,
+    declined: 0,
   };
 
   for (const { intro, lead, saved } of rows) {
@@ -31,7 +34,11 @@ export function vendorView(rows: Row[], now: Date) {
     const { answer, hold } = saved;
     const status = statusOf(saved, now);
 
-    if (answer?.kind === "yes") {
+    if (status === "declined") {
+      view.declined++;
+    } else if (answer?.kind === "yes" && status === "checking") {
+      view.toCheck.push({ ref: answer.check!.ref, about, explained: answer.explained ?? [] });
+    } else if (answer?.kind === "yes") {
       const { name, company } = lead;
       const { tastemaker } = intro;
       const { confirmed, explained = [] } = answer;

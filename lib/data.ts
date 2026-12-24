@@ -306,7 +306,7 @@ export const leads: Lead[] = [
     demo: {
       title: "Passes, and gets a good swap",
       tryThis:
-        "Choose Not for me, then \"We already use something we're happy with\". Or say yes: payroll isn't on Theo's list of needs, so we ask what it's for.",
+        "Choose Not for me, then \"We already use something we're happy with\". Or say yes: payroll isn't on Theo's list of needs, so we ask what it's for and Marlow can decline.",
     },
   },
   {
@@ -329,7 +329,7 @@ export const leads: Lead[] = [
     demo: {
       title: "Passes, and nothing fits",
       tryThis:
-        "Choose Not for me, then \"We have no US employees and no signed offer letter\". Or say yes anyway: it doesn't match sign-up, so we ask what changed.",
+        "Choose Not for me, then \"We have no US employees and no signed offer letter\". Or say yes anyway: it doesn't match sign-up, so we ask what changed and Marlow can decline.",
     },
   },
   {
@@ -350,7 +350,7 @@ export const leads: Lead[] = [
     demo: {
       title: "Payroll contract renews in about 14 months",
       tryThis:
-        "Choose Not now, pick the renewal and enter a date 14 months from today. It's too far away to hold. Or say yes: the contract doesn't match sign-up, so we ask what changed.",
+        "Choose Not now, pick the renewal and enter a date 14 months from today. It's too far away to hold. Or say yes: the contract doesn't match sign-up, so we ask what changed and Marlow can decline.",
     },
   },
   {
@@ -365,7 +365,7 @@ export const leads: Lead[] = [
     demo: {
       title: "Only here for the money, and says yes anyway",
       tryThis:
-        "Say yes. Every line is true, but Jules listed no needs at sign-up, so we ask what they'd use it for. The vendor sees the answer.",
+        "Say yes. Every line is true, but Jules listed no needs at sign-up, so we ask what they'd use it for. Marlow sees the answer, but not who it is, and can decline.",
     },
   },
 ];
