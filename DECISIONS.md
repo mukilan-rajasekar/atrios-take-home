@@ -59,3 +59,11 @@ The idea is wrong if any of these happen:
 If we miss one, we report it and leave the numbers alone. We'll also show cost per good call, the change in bounties, and which assumptions change the result most.
 
 The lead assumptions will be added here in their own commit, before the simulation is written.
+
+### 6. How the app is built (2026-12-23)
+
+- **Chose:** one Next.js app that saves answers to a JSON file on the server. A lead can answer on a phone and the vendor screen on a laptop reads the same answer, and it survives a refresh or a restart.
+- **Rejected:** saving in the browser, because the vendor's browser would never see the lead's answer. A real database is more than a one-computer demo needs.
+- **Chose:** `npm start` installs, builds and runs the app, so there's only one command.
+- **What broke:** after answering on a phone, the result appeared above the part of the page in view, so it looked like nothing happened.
+- **What we changed:** the page now jumps to the result.
