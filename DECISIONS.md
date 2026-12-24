@@ -67,3 +67,10 @@ The lead assumptions will be added here in their own commit, before the simulati
 - **Chose:** `npm start` installs, builds and runs the app, so there's only one command.
 - **What broke:** after answering on a phone, the result appeared above the part of the page in view, so it looked like nothing happened.
 - **What we changed:** the page now jumps to the result.
+
+### 7. Fixes after trying the lead page (2026-12-23)
+
+- **What broke:** a yes was final, so a lead whose plans changed had no honest way out before the call.
+- **What we changed:** a lead can switch from yes to "not now" or "not for me" any time before the call. If they already used their one hold, only "not for me" is left.
+- **What broke:** every hold ended after 6 months, so a lead whose contract renews in 9 months lost the offer before they could use it.
+- **What we changed:** for renewals, we ask for the date and hold until 30 days after it, 12 months at most. A renewal more than 12 months away can't be held, because the hold would end first. Everything else still expires after 6 months.
