@@ -41,3 +41,21 @@ What we chose, what we rejected and why, what broke, and what we changed. Newest
   - Having leads predict how likely they are to buy, and scoring them on it. It takes too many calls to work.
 - **Left out on purpose:** logins, payments, real messages, calendars, a tastemaker screen, a vendor editor, and automatic trigger detection.
 - **Known limit:** a reward-only lead can still click yes. The confirmation catches false facts, not fake interest.
+
+### 5. What would prove the idea wrong (2026-12-23)
+
+Written before any app or simulation code. The simulation will send the same made-up leads through today's rules and the new ones. "Today" includes a pre-call brief and an unpaid "Not for me".
+
+A **good call** is one both sides are glad they took. A **wasted call** is any other call that happens.
+
+The idea is wrong if any of these happen:
+
+1. Wasted calls fall by less than 25%.
+2. Good calls, including later ones, fall by more than 5%.
+3. Reward-only leads earn more than they do today.
+4. The benefit disappears when only half of leads read the page, or when only a third of triggers happen.
+5. The "don't take this call if" list alone gives at least 80% of the benefit. Then the swap and "not now" aren't worth building.
+
+If we miss one, we report it and leave the numbers alone. We'll also show cost per good call, the change in bounties, and which assumptions change the result most.
+
+The lead assumptions will be added here in their own commit, before the simulation is written.
