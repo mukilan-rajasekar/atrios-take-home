@@ -12,10 +12,11 @@ Work in progress.
 
 These still work today. For each one, here's what we'd do next.
 
-- **Say yes and make up an explanation.** A yes that doesn't match sign-up is shown to the vendor with the lead's reason, but the call still happens and the lead is still paid. Next: decide what a vendor can do with a mismatch before the call, such as asking Atrios to check it.
+- **Say yes and make up an explanation.** When a yes doesn't match sign-up, the vendor sees the reason and can decline, and then nobody is paid. But a believable story still gets through. Next: ask for something that backs it up, such as the date a new employee started.
 - **Lie at sign-up too.** Then the answers match and nothing is flagged. Next: check a few facts against something other than the lead's word, such as state business records, and hold the reward when they don't agree.
 - **Tastemakers send lots of intros, because they're paid on swaps too.** Next: track how many of each tastemaker's intros become calls both sides were glad they took, and limit new intros when that share is low.
 - **A vendor tells the lead to cancel and go direct.** Once a lead says yes, the vendor has their name, and [Atrios's vendor agreement](https://www.atrios.com/legal/msa) only clearly covers leads the vendor has already met with. Next: extend it to any lead whose name was shown, and ask leads who cancel after a yes whether the vendor contacted them.
 - **One person takes a lot of calls.** Nothing here counts them. Next: count paid calls per person across all vendors, show that number to the vendor, and set a limit once there's real data to base it on.
+- **A vendor declines, then works out who it was.** They only see the role, company size and explanation, but that can be enough in a small market. Next: track how often each vendor declines, and ask declined leads if they heard from the vendor anyway.
 - **Vendors dispute the facts to avoid paying.** The agreement lets a vendor dispute a lead who misrepresented themselves, and our list gives them more facts to argue about. Next: have Atrios decide using evidence, not the vendor's word, and track how often each vendor disputes.
 - **"How we checked the other vendors" teaches people what to say.** It shows exactly which answers rule a vendor out. We kept it so the demo is easy to follow. Next: show leads only why we picked their swap, and keep the full list for Atrios staff.

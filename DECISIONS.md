@@ -80,7 +80,7 @@ The lead assumptions will be added here in their own commit, before the simulati
 - **What broke:** the vendor saw the name and company of leads who were waiting or had passed. A vendor could email them directly when their contract ended, skip Atrios, and the tastemaker would never be paid.
 - **Chose:** the vendor sees a lead's name, company and tastemaker only after a yes. Before that they see a short description like "Founder, 4 people", plus what the lead is waiting for or why they passed. The lead page says so, which may also make people more honest.
 - **If a lead takes back a yes:** we hide the name again, but the vendor may already have seen it. The lead page says that instead of claiming it was never shown.
-- **How this differs from Atrios today:** the [vendor agreement](https://www.atrios.com/legal/msa) (section 2, last updated September 2026) has Atrios share the lead's intake survey, including the brand and operator, before a meeting is booked, so the vendor can turn the lead down. Here the vendor learns that only after the lead's yes. That can still happen before booking, but it's later than a vendor might get it now, and this demo has no way for the vendor to decline.
+- **How this differs from Atrios today:** the [vendor agreement](https://www.atrios.com/legal/msa) (section 2, last updated September 2026) has Atrios share the lead's intake survey, including the brand and operator, before a meeting is booked, so the vendor can turn the lead down. Here the vendor learns that only after the lead's yes. That can still happen before booking, but it's later than a vendor might get it now, and this demo has no way for the vendor to decline. (Entry 13 adds that for answers that don't match sign-up.)
 - **Rejected:** relying on the contract alone. Section 14 bars vendors from doing business outside Atrios with an "Introduced Party", during the agreement and for 12 months after. But section 1 defines that as a lead the vendor has already had a meeting with. So a lead who is on hold, has passed, or has said yes but not had the call yet may not be covered. It also names no set fee, and Atrios would have to notice first.
 - **Corrected:** this entry first said section 14 covered every introduced company. It's narrower than that, which makes hiding the name matter more.
 - **Known limit:** a small vendor could still guess who someone is from their role, company size and renewal date.
@@ -111,7 +111,7 @@ The lead assumptions will be added here in their own commit, before the simulati
   - If the vendor isn't something they said they need, we ask what they'd use it for.
   - They can still say yes. The vendor sees the earlier answer, the new one and the explanation.
 - **Rejected:** blocking a yes that doesn't match. Things really do change, like hiring a first employee, and blocking would punish the people who tell us.
-- **What this doesn't fix:** a lead can make up an explanation and still be paid, because the vendor can't decline here. A lead who lies at sign-up too has nothing to be compared with. The README lists these and other ways to game it.
+- **What this doesn't fix:** a lead can make up an explanation and still be paid, because the vendor can't decline here. (Entry 13 changes that.) A lead who lies at sign-up too has nothing to be compared with. The README lists these and other ways to game it.
 
 ### 12. What the simulation will assume (2026-12-23)
 
@@ -198,3 +198,12 @@ Entry 5 left some words open, so this settles them now:
 - **Which assumptions matter most:** we move each one to the low and high end of its range, one at a time, and rank them by how much wasted calls and cost per good call change. We'll mark any that flip a cutoff.
 
 **What it leaves out:** no-shows, vendor screening before the intro, tastemakers changing who they introduce, vendors going around Atrios, and people taking many calls. Almost every number is a guess, so a good result only shows the rules work under these assumptions.
+
+### 13. Let vendors decline a mismatch, and mention the swap (2026-12-23)
+
+- **What broke:** a lead could make up any explanation and still be paid, because the vendor saw the mismatch but couldn't act on it.
+- **What we changed:** when a yes doesn't match sign-up, the vendor accepts or declines it before the call. If they decline, nobody is paid. This covers both kinds of mismatch: a fact that changed, and a product the lead never said they needed.
+- **The name stays hidden until they accept.** They see only the lead's short description, the mismatch and the reason. Otherwise a vendor could decline for free and email the lead directly.
+- **Rejected:** letting vendors decline every yes. If a yes matches sign-up, there's nothing new to judge, and the lead has done what we asked.
+- **Also changed:** leads now hear about the swap before they pass. The page says they might get one other offer if a different vendor fits, and that there might not be one. Before, someone deciding whether to pass had no reason to think anything came after it.
+- **Known limits:** a believable made-up reason still gets through. A declined lead doesn't get a swap.
