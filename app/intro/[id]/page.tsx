@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getIntro, passReasons } from "@/lib/data";
@@ -149,6 +150,9 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
 
       <footer className="demo">
         <p>Demo with made-up people, companies and amounts.</p>
+        <Link href={`/vendor/${vendor.id}`} className="link">
+          See what {vendor.name} sees
+        </Link>
         {status !== "open" && (
           <form action={resetIntro.bind(null, id)}>
             <button className="link">Start over and try another answer</button>

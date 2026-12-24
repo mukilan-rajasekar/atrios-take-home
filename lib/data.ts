@@ -7,6 +7,8 @@ export type DealBreaker = {
   dontTakeIf: string;
   /** Where the lead can check it. */
   howToCheck: string;
+  /** The same fact in the lead's words, for when it's why they pass. */
+  passReason: string;
   /** What the lead confirms when they say yes. The vendor sees this text. */
   confirms: string;
 };
@@ -61,24 +63,28 @@ export const vendors: Vendor[] = [
         id: "not-us",
         dontTakeIf: "Your company isn't registered in the US",
         howToCheck: "Check your certificate of incorporation",
+        passReason: "We aren't registered in the US",
         confirms: "The company is registered in the US",
       },
       {
         id: "no-employees",
         dontTakeIf: "You have no US employees and no signed offer letter",
         howToCheck: "Check your payroll. Contractors don't count",
+        passReason: "We have no US employees and no signed offer letter",
         confirms: "There is at least one US employee or signed offer letter",
       },
       {
         id: "locked-in",
         dontTakeIf: "You're in a payroll contract you can't leave in the next 6 months",
         howToCheck: "Check the end date and notice period in your contract",
+        passReason: "We're in a payroll contract we can't leave in the next 6 months",
         confirms: "No payroll contract blocks a switch in the next 6 months",
       },
       {
         id: "cannot-sign",
         dontTakeIf: "Nobody who can sign contracts will be on the call",
         howToCheck: "Check who's joining. Founders and officers can usually sign",
+        passReason: "Nobody who can sign contracts would be on the call",
         confirms: "Someone who can sign contracts will be on the call",
       },
     ],
@@ -119,5 +125,5 @@ export function getIntro(id: string) {
 
 /** Everything a lead can pick as the reason they're passing. */
 export function passReasons(vendor: Vendor) {
-  return [...vendor.dealBreakers.map((d) => ({ id: d.id, label: d.dontTakeIf })), ...otherReasons];
+  return [...vendor.dealBreakers.map((d) => ({ id: d.id, label: d.passReason })), ...otherReasons];
 }
