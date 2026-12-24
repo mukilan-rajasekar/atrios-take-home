@@ -14,7 +14,7 @@ const pass: Choice = { kind: "not_for_me", reasonId: "happy" };
 
 function after(...choices: Choice[]): Saved {
   return choices.reduce<Saved>((saved, choice) => {
-    const result = choose(vendor, saved, choice, now);
+    const result = choose(lead, vendor, saved, choice, now);
     assert.ok(result.ok);
     return result.saved;
   }, {});

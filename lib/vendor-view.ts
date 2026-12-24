@@ -2,14 +2,23 @@
 // so a name that isn't in here can't end up on the page or in its source.
 
 import type { Intro, Lead } from "./data.ts";
-import { statusOf, type Saved } from "./rules.ts";
+import { statusOf, type Explained, type Saved } from "./rules.ts";
 
 export type Row = { intro: Intro; lead: Lead; saved: Saved };
 
 export function vendorView(rows: Row[], now: Date) {
   const view = {
     /** Said yes: name, company and tastemaker are shown. */
-    calls: [] as { name: string; company: string; tastemaker: string; about: string; confirmed: string[]; waitedFor?: string }[],
+    calls: [] as {
+      name: string;
+      company: string;
+      tastemaker: string;
+      about: string;
+      confirmed: string[];
+      /** What didn't match sign-up, and why. Empty if everything matched. */
+      explained: Explained[];
+      waitedFor?: string;
+    }[],
     /** On hold or passed: no name, company or tastemaker. */
     parked: [] as { about: string; trigger: string; date?: string; until: string }[],
     passed: [] as { about: string; reason: string }[],
@@ -25,7 +34,8 @@ export function vendorView(rows: Row[], now: Date) {
     if (answer?.kind === "yes") {
       const { name, company } = lead;
       const { tastemaker } = intro;
-      view.calls.push({ name, company, tastemaker, about, confirmed: answer.confirmed, waitedFor: hold?.trigger });
+      const { confirmed, explained = [] } = answer;
+      view.calls.push({ name, company, tastemaker, about, confirmed, explained, waitedFor: hold?.trigger });
     } else if (answer?.kind === "not_for_me") {
       view.passed.push({ about, reason: answer.reason });
     } else if (hold && status === "held") {

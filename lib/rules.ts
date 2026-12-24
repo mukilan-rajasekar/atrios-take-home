@@ -1,7 +1,8 @@
 // The rules for the three answers. No saving, no screens and no clock in here,
 // so each rule can be tested by passing in a date.
 
-import { passReasons, type Intro, type Vendor } from "./data.ts";
+import { passReasons, type Intro, type Lead, type Vendor } from "./data.ts";
+import { questionsFor, type Question } from "./signup-check.ts";
 
 /** How long a hold lasts when the event has no known date. */
 export const HOLD_MONTHS = 6;
@@ -16,20 +17,25 @@ export type Saved = {
   hold?: { trigger: string; date?: string; since: string; until: string };
   /** Yes or not for me. A yes can still change before the call. */
   answer?:
-    | { kind: "yes"; confirmed: string[]; at: string }
+    | { kind: "yes"; confirmed: string[]; explained?: Explained[]; at: string }
     | { kind: "not_for_me"; reasonId: string; reason: string; at: string };
   /** The lead took back a yes, so the vendor may already have seen their name. */
   nameWasShown?: true;
 };
 
+/** Something in a yes that didn't match sign-up, with the lead's explanation. */
+export type Explained = { id: string; said: string; now?: string; why: string };
+/** Long enough to explain, short enough for a vendor to read. */
+export const MAX_EXPLANATION = 300;
+
 export type Status = "open" | "held" | "expired" | "yes" | "not_for_me";
 
 export type Choice =
-  | { kind: "yes"; confirmedIds: string[] }
+  | { kind: "yes"; confirmedIds: string[]; explanations?: Record<string, string> }
   | { kind: "not_now"; triggerId: string; date?: string }
   | { kind: "not_for_me"; reasonId: string };
 
-export type Result = { ok: true; saved: Saved } | { ok: false; error: string };
+export type Result = { ok: true; saved: Saved } | { ok: false; error: string; questions?: Question[] };
 
 export function statusOf(saved: Saved, now: Date): Status {
   if (saved.answer) return saved.answer.kind;
@@ -67,7 +73,7 @@ export function addMonths(date: Date, months: number): Date {
 }
 
 /** Applies the lead's choice, or explains why it isn't allowed. */
-export function choose(vendor: Vendor, saved: Saved, choice: Choice, now: Date): Result {
+export function choose(lead: Lead, vendor: Vendor, saved: Saved, choice: Choice, now: Date): Result {
   const status = statusOf(saved, now);
   if (status === "expired") return no("This hold has expired, so the offer is closed.");
   if (status === "not_for_me") return no("You already passed on this intro.");
@@ -83,9 +89,20 @@ export function choose(vendor: Vendor, saved: Saved, choice: Choice, now: Date):
     if (!vendor.dealBreakers.every((d) => choice.confirmedIds.includes(d.id))) {
       return no("Confirm every line to take the call. If one isn't true, pick another answer.");
     }
+    // If it doesn't match what they said at sign-up, they have to say why.
+    const questions = questionsFor(lead, vendor);
+    const explained = questions.map(({ id, said, now }) => ({
+      id,
+      said,
+      now,
+      why: (choice.explanations?.[id] ?? "").trim().slice(0, MAX_EXPLANATION),
+    }));
+    if (explained.some((e) => !e.why)) {
+      return { ...no("This doesn't match what you told us when you signed up. Answer below to continue."), questions };
+    }
     // Save the wording itself, so the vendor always sees exactly what the lead agreed to.
     const confirmed = vendor.dealBreakers.map((d) => d.confirms);
-    return { ok: true, saved: { ...saved, answer: { kind: "yes", confirmed, at } } };
+    return { ok: true, saved: { ...saved, answer: { kind: "yes", confirmed, explained, at } } };
   }
 
   if (choice.kind === "not_now") {
@@ -131,6 +148,6 @@ function endOfDay(date: Date): Date {
   return end;
 }
 
-function no(error: string): Result {
-  return { ok: false, error };
+function no(error: string) {
+  return { ok: false as const, error };
 }

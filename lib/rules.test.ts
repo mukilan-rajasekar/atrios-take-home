@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { getIntro } from "./data.ts";
 import { choose, optionsFor, payout, statusOf, type Choice, type Saved } from "./rules.ts";
 
-const { intro, vendor } = getIntro("dana-marlow")!;
+const { intro, lead, vendor } = getIntro("dana-marlow")!;
 const now = new Date(2026, 11, 23, 12);
 const sayYes: Choice = { kind: "yes", confirmedIds: vendor.dealBreakers.map((d) => d.id) };
 const pass: Choice = { kind: "not_for_me", reasonId: "happy" };
@@ -14,12 +14,12 @@ const waitForRenewal = (date?: string): Choice => ({ kind: "not_now", triggerId:
 
 /** Makes a choice that should be allowed. */
 function pick(saved: Saved, choice: Choice, at = now): Saved {
-  const result = choose(vendor, saved, choice, at);
+  const result = choose(lead, vendor, saved, choice, at);
   assert.ok(result.ok, result.ok ? "" : result.error);
   return result.saved;
 }
 function assertRefused(saved: Saved, choice: Choice, message: RegExp, at = now) {
-  const result = choose(vendor, saved, choice, at);
+  const result = choose(lead, vendor, saved, choice, at);
   assert.ok(!result.ok, "should have been refused");
   assert.match(result.error, message);
 }

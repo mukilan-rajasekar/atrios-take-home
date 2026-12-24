@@ -11,7 +11,7 @@ const { intro, lead: theo, vendor: marlow } = getIntro("theo-marlow")!;
 const vendor = (id: string) => vendors.find((v) => v.id === id)!;
 
 function passOn(v: Vendor, reasonId: string): Saved {
-  const result = choose(v, {}, { kind: "not_for_me", reasonId }, now);
+  const result = choose(theo, v, {}, { kind: "not_for_me", reasonId }, now);
   assert.ok(result.ok);
   return result.saved;
 }
@@ -37,7 +37,7 @@ test("each demo lead gets the swap their card promises", () => {
 
 test("only a pass gets a swap", () => {
   assert.equal(findSwap(intro, theo, marlow, {}), null);
-  const held = choose(marlow, {}, { kind: "not_now", triggerId: "funding" }, now);
+  const held = choose(theo, marlow, {}, { kind: "not_now", triggerId: "funding" }, now);
   assert.ok(held.ok);
   assert.equal(findSwap(intro, theo, marlow, held.saved), null);
 });
@@ -116,7 +116,7 @@ test("a swap pays only if they take that call", () => {
   const swap = findIntro("theo-marlow-swap", { "theo-marlow": passOn(marlow, "happy") })!;
   assert.equal(payout(intro, marlow, passOn(marlow, "happy"), now), null);
   assert.equal(payout(swap.intro, swap.vendor, {}, now), null);
-  const yes = choose(swap.vendor, {}, { kind: "yes", confirmedIds: swap.vendor.dealBreakers.map((d) => d.id) }, now);
+  const yes = choose(swap.lead, swap.vendor, {}, { kind: "yes", confirmedIds: swap.vendor.dealBreakers.map((d) => d.id) }, now);
   assert.ok(yes.ok);
   assert.deepEqual(payout(swap.intro, swap.vendor, yes.saved, now), { leadGets: 175, paidForIntro: "Renee Castillo" });
 });

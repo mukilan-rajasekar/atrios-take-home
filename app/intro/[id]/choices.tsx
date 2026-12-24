@@ -3,7 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import { answerIntro } from "@/app/actions";
 import type { Trigger } from "@/lib/data";
-import type { Choice } from "@/lib/rules";
+import { MAX_EXPLANATION, type Choice } from "@/lib/rules";
 
 type Kind = Choice["kind"];
 type Option = { id: string; label: string };
@@ -103,7 +103,7 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
                 {trigger.label}
               </label>
               {trigger.hasDate && triggerId === trigger.id && (
-                <label className="date">
+                <label className="stacked">
                   When?
                   <input type="date" name="date" required />
                 </label>
@@ -129,6 +129,30 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
             </label>
           ))}
         </fieldset>
+      )}
+
+      {/* Only asked after a yes that doesn't match sign-up. */}
+      {state.questions?.map((q) => (
+        <div key={q.id} className="question">
+          <p>
+            <span className="muted">At sign-up you said:</span> &quot;{q.said}&quot;
+          </p>
+          {q.now && (
+            <p>
+              <span className="muted">Now you&apos;re confirming:</span> &quot;{q.now}&quot;
+            </p>
+          )}
+          <label className="stacked">
+            {q.ask}
+            <textarea name={`why-${q.id}`} required maxLength={MAX_EXPLANATION} rows={3} />
+          </label>
+        </div>
+      ))}
+      {state.questions && (
+        <p className="muted">
+          {props.vendorName} will see what you said at sign-up and your answer here. If what you said at sign-up is still
+          true, pick another answer instead.
+        </p>
       )}
 
       {state.error && (

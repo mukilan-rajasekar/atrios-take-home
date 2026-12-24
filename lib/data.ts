@@ -282,7 +282,7 @@ export const leads: Lead[] = [
     },
     demo: {
       title: "A real fit",
-      tryThis: "Say yes. Every line is true for Dana.",
+      tryThis: "Say yes. Every line is true for Dana, and it all matches what they said at sign-up.",
     },
   },
   {
@@ -305,7 +305,8 @@ export const leads: Lead[] = [
     },
     demo: {
       title: "Passes, and gets a good swap",
-      tryThis: "Choose Not for me, then \"We already use something we're happy with\".",
+      tryThis:
+        "Choose Not for me, then \"We already use something we're happy with\". Or say yes: payroll isn't on Theo's list of needs, so we ask what it's for.",
     },
   },
   {
@@ -327,7 +328,8 @@ export const leads: Lead[] = [
     },
     demo: {
       title: "Passes, and nothing fits",
-      tryThis: "Choose Not for me, then \"We have no US employees and no signed offer letter\".",
+      tryThis:
+        "Choose Not for me, then \"We have no US employees and no signed offer letter\". Or say yes anyway: it doesn't match sign-up, so we ask what changed.",
     },
   },
   {
@@ -347,7 +349,8 @@ export const leads: Lead[] = [
     },
     demo: {
       title: "Payroll contract renews in about 14 months",
-      tryThis: "Choose Not now, pick the renewal and enter a date 14 months from today. It's too far away to hold.",
+      tryThis:
+        "Choose Not now, pick the renewal and enter a date 14 months from today. It's too far away to hold. Or say yes: the contract doesn't match sign-up, so we ask what changed.",
     },
   },
   {
@@ -361,7 +364,8 @@ export const leads: Lead[] = [
     },
     demo: {
       title: "Only here for the money, and says yes anyway",
-      tryThis: "Say yes. Every line is true, so nothing stops it. Then look at the vendor's screen: Jules looks just like Dana.",
+      tryThis:
+        "Say yes. Every line is true, but Jules listed no needs at sign-up, so we ask what they'd use it for. The vendor sees the answer.",
     },
   },
 ];

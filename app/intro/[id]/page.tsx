@@ -6,6 +6,7 @@ import { DAYS_AFTER_DATE, HOLD_MONTHS, MAX_HOLD_MONTHS, optionsFor, payout, stat
 import { formatDate, lowerFirst } from "@/lib/format";
 import { loadAll } from "@/lib/store";
 import { checkVendors, findIntro, findSwap, rankOf, swapId } from "@/lib/swap";
+import { Mismatches } from "@/app/mismatches";
 import { resetIntro } from "@/app/actions";
 import { Choices } from "./choices";
 
@@ -64,6 +65,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
               <li key={fact}>{fact}</li>
             ))}
           </ul>
+          <Mismatches explained={saved.answer.explained} />
         </section>
       )}
 

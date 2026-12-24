@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { vendors } from "@/lib/data";
+import { Mismatches } from "@/app/mismatches";
 import { formatDate } from "@/lib/format";
 import { loadAll } from "@/lib/store";
 import { allIntros } from "@/lib/swap";
@@ -49,6 +50,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
                 <li key={fact}>{fact}</li>
               ))}
             </ul>
+            <Mismatches explained={call.explained} />
           </article>
         ))}
       </section>
