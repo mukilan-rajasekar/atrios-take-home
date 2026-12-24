@@ -228,3 +228,11 @@ Entry 5 left some words open, so this settles them now:
 - **What we did about it:** nothing. We kept the numbers, cutoffs and rules as they were. The results in `sim/results.json` are from the first run.
 - **Chose:** the simulation uses the app's own code for holds, swaps, vendor declines and payments, so the two can't drift apart. A test checks that the saved results still match the code.
 - **Rejected:** running it live on the page. It takes about a minute on 8 cores, and everyone should see the same numbers.
+
+### 15. Who the improvement comes from (2026-12-24)
+
+- **Added to the results page:** a split by kind of lead. Every number from the first run is the same as before.
+- **What it shows:** leads who would buy later make up 50% of the drop in wasted calls and 70% of the extra good calls. Reward-only leads don't change at all.
+- **The comparison isn't quite even:** our version of today's rules never gives anyone a second intro. Under the new rules, 64 good calls came after a hold or a swap. Good calls on the first try fell from 150 to 137, so the whole rise comes from giving people another shot.
+- **Chose:** leave cutoff 4 missed. We didn't change a rule or a number to fix it.
+- **Next:** stop reward-only leads, then ask both sides after real calls if they were glad they took them.
