@@ -4,9 +4,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { vendors, type Need } from "../lib/data.ts";
 import { assumptions, defaults, withValue, type Values } from "./assumptions.ts";
-import { oneRun } from "./measure.ts";
+import { average, manyRuns, measure, oneRun } from "./measure.ts";
 import { makePerson, randomFrom, type Kind, type Person } from "./people.ts";
 import { play } from "./play.ts";
+import saved from "./results.json" with { type: "json" };
 
 const marlow = vendors.find((v) => v.id === "marlow")!; // Pays $200.
 const allFalse = Object.fromEntries(vendors.flatMap((v) => v.dealBreakers.map((d) => [d.id, false])));
@@ -127,4 +128,9 @@ test("changing the share of liars doesn't change who the leads are", () => {
     assert.deepEqual(p.linesThatApply, lying[i].linesThatApply);
     assert.equal(p.hourly, lying[i].hourly);
   });
+});
+
+test("the saved results are what this code gives", () => {
+  // If this fails, the rules changed. Run: npm run simulate
+  assert.deepEqual(measure(average(manyRuns(defaults))), saved.headline.main);
 });

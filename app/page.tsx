@@ -68,6 +68,13 @@ export default async function Home() {
         </ul>
       </section>
 
+      <section>
+        <h2>Does it work?</h2>
+        <p>
+          We ran 1,000 made-up leads through today&apos;s rules and the new ones. <Link href="/results">See the results</Link>
+        </p>
+      </section>
+
       <footer className="demo">
         <p>Demo with made-up people, companies and amounts.</p>
         <form action={resetAll}>
