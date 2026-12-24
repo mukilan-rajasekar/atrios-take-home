@@ -1,0 +1,1641 @@
+{
+ "leads": 1000,
+ "runs": 200,
+ "headline": {
+  "main": {
+   "wastedChange": -0.25457025320632676,
+   "goodChange": 0.33695000998469027,
+   "rewardOnlyToday": 105.42510171678079,
+   "rewardOnlyNew": 105.42510171678079,
+   "costPerGood": {
+    "today": 2432.4015675963524,
+    "new": 1595.744647747075,
+    "listOnly": 2376.1252134891665
+   },
+   "bountiesChange": -0.12795564246865043,
+   "listShare": 0.06726335822014592
+  },
+  "halfRead": {
+   "wastedChange": -0.18019226961744061,
+   "goodChange": 0.20791453105238644,
+   "rewardOnlyToday": 105.42510171678079,
+   "rewardOnlyNew": 105.42510171678079,
+   "costPerGood": {
+    "today": 2432.4015675963524,
+    "new": 1827.0224285674924,
+    "listOnly": 2398.2925688318633
+   },
+   "bountiesChange": -0.09566014704694559,
+   "listShare": 0.056343201417885416
+  },
+  "fewEvents": {
+   "wastedChange": -0.2287546472490486,
+   "goodChange": 0.24592291819210566,
+   "rewardOnlyToday": 105.42510171678079,
+   "rewardOnlyNew": 105.42510171678079,
+   "costPerGood": {
+    "today": 2432.4015675963524,
+    "new": 1710.347602511019,
+    "listOnly": 2376.1252134891665
+   },
+   "bountiesChange": -0.12824686959281673,
+   "listShare": 0.07793926330774326
+  },
+  "missed": [
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  "totals": {
+   "today": {
+    "calls": 604.8,
+    "good": 150.23,
+    "wasted": 454.57,
+    "bounties": 274699.6875,
+    "cost": 365419.6875,
+    "rewards": 109879.875,
+    "rewardOnlyLeads": 201.54,
+    "rewardOnlyRewards": 21247.375,
+    "held": 0,
+    "callsAfterHold": 0,
+    "goodAfterHold": 0,
+    "offeredSwap": 0,
+    "callsAfterSwap": 0,
+    "goodAfterSwap": 0,
+    "declined": 182.07
+   },
+   "new": {
+    "calls": 539.7,
+    "good": 200.85,
+    "wasted": 338.85,
+    "bounties": 239550.3125,
+    "cost": 320505.3125,
+    "rewards": 95820.125,
+    "rewardOnlyLeads": 201.54,
+    "rewardOnlyRewards": 21247.375,
+    "held": 149.235,
+    "callsAfterHold": 73.32,
+    "goodAfterHold": 38.595,
+    "offeredSwap": 66.73,
+    "callsAfterSwap": 38.025,
+    "goodAfterSwap": 25.34,
+    "declined": 119.77
+   },
+   "listOnly": {
+    "calls": 585.17,
+    "good": 149.305,
+    "wasted": 435.865,
+    "bounties": 266991.875,
+    "cost": 354767.375,
+    "rewards": 106796.75,
+    "rewardOnlyLeads": 201.54,
+    "rewardOnlyRewards": 21247.375,
+    "held": 0,
+    "callsAfterHold": 0,
+    "goodAfterHold": 0,
+    "offeredSwap": 0,
+    "callsAfterSwap": 0,
+    "goodAfterSwap": 0,
+    "declined": 172.455
+   }
+  },
+  "spread": {
+   "wastedChange": [
+    -0.2924731182795699,
+    -0.2217484008528785
+   ],
+   "goodChange": [
+    0.24698795180722888,
+    0.44897959183673475
+   ],
+   "costToday": [
+    2162.212643678161,
+    2754.0697674418607
+   ],
+   "costNew": [
+    1450.6610576923076,
+    1746.985294117647
+   ],
+   "bountiesChange": [
+    -0.1592760180995475,
+    -0.09928422996998387
+   ]
+  }
+ },
+ "liars": {
+  "random": [
+   {
+    "share": 0,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2823290535940084,
+    "goodChange": 0.35080549832821095,
+    "costPerGood": {
+     "today": 2282.268060387045,
+     "new": 1465.821894689469,
+     "listOnly": 2231.6467142129395
+    }
+   },
+   {
+    "share": 0.05,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2750788344358299,
+    "goodChange": 0.3478904515173944,
+    "costPerGood": {
+     "today": 2318.6410739519547,
+     "new": 1496.8015201437772,
+     "listOnly": 2266.5772731887246
+    }
+   },
+   {
+    "share": 0.1,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.26777623670827555,
+    "goodChange": 0.34413864771546376,
+    "costPerGood": {
+     "today": 2356.1802319734506,
+     "new": 1529.635321844527,
+     "listOnly": 2302.98642724667
+    }
+   },
+   {
+    "share": 0.15000000000000002,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2613931043813561,
+    "goodChange": 0.3406677796327211,
+    "costPerGood": {
+     "today": 2393.248330550918,
+     "new": 1561.5025651881554,
+     "listOnly": 2338.4342772682994
+    }
+   },
+   {
+    "share": 0.2,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.25457025320632676,
+    "goodChange": 0.33695000998469027,
+    "costPerGood": {
+     "today": 2432.4015675963524,
+     "new": 1595.744647747075,
+     "listOnly": 2376.1252134891665
+    }
+   },
+   {
+    "share": 0.25,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2482168177716667,
+    "goodChange": 0.3332891378567404,
+    "costPerGood": {
+     "today": 2468.503264940833,
+     "new": 1628.0588081742244,
+     "listOnly": 2410.831860178113
+    }
+   },
+   {
+    "share": 0.30000000000000004,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.24168977979492356,
+    "goodChange": 0.3291954174782925,
+    "costPerGood": {
+     "today": 2503.0440093763414,
+     "new": 1660.7529185295577,
+     "listOnly": 2444.4110756654372
+    }
+   },
+   {
+    "share": 0.35000000000000003,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2361728559841476,
+    "goodChange": 0.32634730538922163,
+    "costPerGood": {
+     "today": 2540.415460288215,
+     "new": 1693.1179148165604,
+     "listOnly": 2480.1929127338963
+    }
+   },
+   {
+    "share": 0.4,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.23070197477513688,
+    "goodChange": 0.3222509744832782,
+    "costPerGood": {
+     "today": 2573.638180091061,
+     "new": 1724.6116877647582,
+     "listOnly": 2512.217239332586
+    }
+   },
+   {
+    "share": 0.45,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.22578042757494354,
+    "goodChange": 0.3178289516602517,
+    "costPerGood": {
+     "today": 2607.2199752103857,
+     "new": 1756.1822434532944,
+     "listOnly": 2544.6637979174193
+    }
+   },
+   {
+    "share": 0.5,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.22099612574931093,
+    "goodChange": 0.3151067910666103,
+    "costPerGood": {
+     "today": 2641.919150872858,
+     "new": 1787.1285904978492,
+     "listOnly": 2578.111391244556
+    }
+   },
+   {
+    "share": 0.55,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.21616747242785916,
+    "goodChange": 0.3101651019747491,
+    "costPerGood": {
+     "today": 2675.3451764325027,
+     "new": 1819.836734946011,
+     "listOnly": 2610.4738764594613
+    }
+   },
+   {
+    "share": 0.6000000000000001,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.21132937921590034,
+    "goodChange": 0.3065389823950473,
+    "costPerGood": {
+     "today": 2709.517879022377,
+     "new": 1852.30652007601,
+     "listOnly": 2643.678529660191
+    }
+   },
+   {
+    "share": 0.65,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2067447349310093,
+    "goodChange": 0.30269159118648425,
+    "costPerGood": {
+     "today": 2742.2825528361277,
+     "new": 1884.0151757976232,
+     "listOnly": 2675.7789233458498
+    }
+   },
+   {
+    "share": 0.7000000000000001,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2021936184029106,
+    "goodChange": 0.29911442181655423,
+    "costPerGood": {
+     "today": 2775.8987659452027,
+     "new": 1916.360280546327,
+     "listOnly": 2708.6755084281435
+    }
+   },
+   {
+    "share": 0.75,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.19769693797435228,
+    "goodChange": 0.2956579911439585,
+    "costPerGood": {
+     "today": 2810.700917460418,
+     "new": 1949.5691138867032,
+     "listOnly": 2742.3561151079134
+    }
+   },
+   {
+    "share": 0.8,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.19348213063124742,
+    "goodChange": 0.2920092701355599,
+    "costPerGood": {
+     "today": 2845.7288326613543,
+     "new": 1983.103484286311,
+     "listOnly": 2776.4890194320838
+    }
+   },
+   {
+    "share": 0.8500000000000001,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.18979077388454746,
+    "goodChange": 0.2885022932152461,
+    "costPerGood": {
+     "today": 2878.890558279298,
+     "new": 2014.9170880793401,
+     "listOnly": 2808.225677830941
+    }
+   },
+   {
+    "share": 0.9,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.18630842780589696,
+    "goodChange": 0.2849487785657998,
+    "costPerGood": {
+     "today": 2911.2064617809297,
+     "new": 2046.1452839445603,
+     "listOnly": 2839.5065015578302
+    }
+   },
+   {
+    "share": 0.9500000000000001,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.18288992202776488,
+    "goodChange": 0.2813393221723153,
+    "costPerGood": {
+     "today": 2943.9260922825642,
+     "new": 2077.7592905819483,
+     "listOnly": 2871.2940813028736
+    }
+   },
+   {
+    "share": 1,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.17950292234457366,
+    "goodChange": 0.2773380056944401,
+    "costPerGood": {
+     "today": 2975.7372266199427,
+     "new": 2109.839865278628,
+     "listOnly": 2901.769649621212
+    }
+   }
+  ],
+  "rewardOnlyFirst": [
+   {
+    "share": 0,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2823290535940084,
+    "goodChange": 0.35080549832821095,
+    "costPerGood": {
+     "today": 2282.268060387045,
+     "new": 1465.821894689469,
+     "listOnly": 2231.6467142129395
+    }
+   },
+   {
+    "share": 0.05,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.26688350496506075,
+    "goodChange": 0.34792657600321575,
+    "costPerGood": {
+     "today": 2362.1914148857772,
+     "new": 1530.0862304614695,
+     "listOnly": 2312.42926911418
+    }
+   },
+   {
+    "share": 0.1,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2531809806251839,
+    "goodChange": 0.3447394623299038,
+    "costPerGood": {
+     "today": 2437.671755725191,
+     "new": 1591.8845793123874,
+     "listOnly": 2388.781035173196
+    }
+   },
+   {
+    "share": 0.15000000000000002,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.24045769907838876,
+    "goodChange": 0.3417900625205661,
+    "costPerGood": {
+     "today": 2515.9777064823957,
+     "new": 1655.63675601442,
+     "listOnly": 2467.9324091841463
+    }
+   },
+   {
+    "share": 0.2,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2293364147235143,
+    "goodChange": 0.3389902418328381,
+    "costPerGood": {
+     "today": 2590.3886948859367,
+     "new": 1716.4725918884665,
+     "listOnly": 2543.1394986383175
+    }
+   },
+   {
+    "share": 0.25,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.22580550958824097,
+    "goodChange": 0.3360250065121124,
+    "costPerGood": {
+     "today": 2615.5610998958064,
+     "new": 1739.527990348996,
+     "listOnly": 2566.5309112937557
+    }
+   },
+   {
+    "share": 0.30000000000000004,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.22236080861964747,
+    "goodChange": 0.3324022346368716,
+    "costPerGood": {
+     "today": 2640.5965798363,
+     "new": 1763.1990151625955,
+     "listOnly": 2589.6806599150605
+    }
+   },
+   {
+    "share": 0.35000000000000003,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2187059746792357,
+    "goodChange": 0.32858299595141705,
+    "costPerGood": {
+     "today": 2665.6684210526314,
+     "new": 1787.7861409068748,
+     "listOnly": 2612.8404906975984
+    }
+   },
+   {
+    "share": 0.4,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.21527525457204877,
+    "goodChange": 0.3248158676831632,
+    "costPerGood": {
+     "today": 2691.6756848430027,
+     "new": 1812.6423398600375,
+     "listOnly": 2636.8430674726987
+    }
+   },
+   {
+    "share": 0.45,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.21153846153846145,
+    "goodChange": 0.3211408314534321,
+    "costPerGood": {
+     "today": 2715.7259104092814,
+     "new": 1837.1368459568241,
+     "listOnly": 2659.243748581066
+    }
+   },
+   {
+    "share": 0.5,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.20813958758214368,
+    "goodChange": 0.31769962710556787,
+    "costPerGood": {
+     "today": 2740.995483476919,
+     "new": 1861.9501841867725,
+     "listOnly": 2682.601433332255
+    }
+   },
+   {
+    "share": 0.55,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.20512568208247606,
+    "goodChange": 0.31325726008077437,
+    "costPerGood": {
+     "today": 2763.5950221168023,
+     "new": 1885.6981157404018,
+     "listOnly": 2703.355114553082
+    }
+   },
+   {
+    "share": 0.6000000000000001,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.2023954526999594,
+    "goodChange": 0.3099577897160397,
+    "costPerGood": {
+     "today": 2788.2170951650037,
+     "new": 1909.4727206151595,
+     "listOnly": 2726.495877882262
+    }
+   },
+   {
+    "share": 0.65,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.19930807306190745,
+    "goodChange": 0.3049993623262339,
+    "costPerGood": {
+     "today": 2810.5120520341793,
+     "new": 1934.2893354507696,
+     "listOnly": 2747.2631283121887
+    }
+   },
+   {
+    "share": 0.7000000000000001,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.1962032393748333,
+    "goodChange": 0.3009156228142684,
+    "costPerGood": {
+     "today": 2833.9487823488266,
+     "new": 1959.171472909895,
+     "listOnly": 2769.3632083026364
+    }
+   },
+   {
+    "share": 0.75,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.1929343442490723,
+    "goodChange": 0.2970780249730618,
+    "costPerGood": {
+     "today": 2856.8822494770866,
+     "new": 1983.9520010750587,
+     "listOnly": 2791.4005846085042
+    }
+   },
+   {
+    "share": 0.8,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.18993739156671952,
+    "goodChange": 0.2933126856709436,
+    "costPerGood": {
+     "today": 2880.420011377283,
+     "new": 2008.7582166507832,
+     "listOnly": 2813.1881830057027
+    }
+   },
+   {
+    "share": 0.8500000000000001,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.18712255331822158,
+    "goodChange": 0.28962386102090343,
+    "costPerGood": {
+     "today": 2905.5770564681397,
+     "new": 2034.5112216707823,
+     "listOnly": 2836.7437368856104
+    }
+   },
+   {
+    "share": 0.9,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.18460381922030378,
+    "goodChange": 0.28508096211287537,
+    "costPerGood": {
+     "today": 2928.4063040402452,
+     "new": 2059.6410745742805,
+     "listOnly": 2857.902476534754
+    }
+   },
+   {
+    "share": 0.9500000000000001,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.18188129682252652,
+    "goodChange": 0.2820448486749254,
+    "costPerGood": {
+     "today": 2951.57362396111,
+     "new": 2083.470937912814,
+     "listOnly": 2879.35884660403
+    }
+   },
+   {
+    "share": 1,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ],
+    "wastedChange": -0.17950292234457366,
+    "goodChange": 0.2773380056944401,
+    "costPerGood": {
+     "today": 2975.7372266199427,
+     "new": 2109.839865278628,
+     "listOnly": 2901.769649621212
+    }
+   }
+  ],
+  "breaksAt": {
+   "random": {
+    "any": 0,
+    "each": [
+     0.25,
+     null,
+     null,
+     0,
+     null
+    ]
+   },
+   "rewardOnlyFirst": {
+    "any": 0,
+    "each": [
+     0.15000000000000002,
+     null,
+     null,
+     0,
+     null
+    ]
+   }
+  }
+ },
+ "sensitivity": [
+  {
+   "key": "usefulValue",
+   "low": {
+    "wastedChange": -0.1565581703029486,
+    "costNew": 2114.3874542677513,
+    "costChange": -0.22174867327686731,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.34154766736194353,
+    "costNew": 1561.6200210144236,
+    "costChange": -0.40477408793767533,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "goodRight",
+   "low": {
+    "wastedChange": -0.1728977741137675,
+    "costNew": 2354.5752139865235,
+    "costChange": -0.27851868650202005,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.3464478658572945,
+    "costNew": 1220.86871595029,
+    "costChange": -0.3800933730452152,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "shareRewardOnly",
+   "low": {
+    "wastedChange": -0.3182507086249784,
+    "costNew": 1348.9232058804566,
+    "costChange": -0.36440190181653276,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.14545582174266214,
+    "costNew": 2441.656108846535,
+    "costChange": -0.2901998254093512,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "swapHope",
+   "low": {
+    "wastedChange": -0.14730404558153853,
+    "costNew": 1823.1189943398708,
+    "costChange": -0.2504860140583455,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.3053215126383175,
+    "costNew": 1542.657651800806,
+    "costChange": -0.36578825126920655,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "otherNeeds",
+   "low": {
+    "wastedChange": -0.15703851991992435,
+    "costNew": 1893.8889742443712,
+    "costChange": -0.22139131980749704,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.29272719273159253,
+    "costNew": 1441.4868784843404,
+    "costChange": -0.4073812080672242,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "reads",
+   "low": {
+    "wastedChange": -0.18019226961744061,
+    "costNew": 1827.0224285674924,
+    "costChange": -0.24888124851320614,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.30182370152011795,
+    "costNew": 1467.3321684860102,
+    "costChange": -0.3967557873529918,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "liars",
+   "low": {
+    "wastedChange": -0.2823290535940084,
+    "costNew": 1465.821894689469,
+    "costChange": -0.3577345623279312,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.17950292234457366,
+    "costNew": 2109.839865278628,
+    "costChange": -0.2909858281824378,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "reward",
+   "low": {
+    "wastedChange": -0.23692002393926992,
+    "costNew": 839.4736927891512,
+    "costChange": -0.3394695619746326,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.14814272675610052,
+    "costNew": 3883.285608083923,
+    "costChange": -0.1893699515887508,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "lineApplies",
+   "low": {
+    "wastedChange": -0.22858825228588253,
+    "costNew": 1471.6470443822982,
+    "costChange": -0.3170381424067741,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.3000510586522689,
+    "costNew": 1932.9662784634106,
+    "costChange": -0.38579239316428593,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "lieCaught",
+   "low": {
+    "wastedChange": -0.25457025320632676,
+    "costNew": 1595.744647747075,
+    "costChange": -0.34396332044632083,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.32572051287996473,
+    "costNew": 1449.8263022652432,
+    "costChange": -0.38331764162472115,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": []
+  },
+  {
+   "key": "callMinutes",
+   "low": {
+    "wastedChange": -0.26257515435288625,
+    "costNew": 1819.6735266135897,
+    "costChange": -0.3250857742228609,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.20022729023807684,
+    "costNew": 1670.3893659320672,
+    "costChange": -0.32184641538069747,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "eventHappens",
+   "low": {
+    "wastedChange": -0.2287546472490486,
+    "costNew": 1710.347602511019,
+    "costChange": -0.2968481745384056,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.2860395538640913,
+    "costNew": 1442.0249257436717,
+    "costChange": -0.40716000805383046,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "explainMinutes",
+   "low": {
+    "wastedChange": -0.24416481509998467,
+    "costNew": 1608.8165842260944,
+    "costChange": -0.33858923392493423,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.29854587852255976,
+    "costNew": 1542.6336269455983,
+    "costChange": -0.36579812827945346,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "shareLater",
+   "low": {
+    "wastedChange": -0.22697398344400987,
+    "costNew": 1554.6586737998705,
+    "costChange": -0.2712502723732727,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.2807137223134153,
+    "costNew": 1636.8744028096996,
+    "costChange": -0.41955169164399986,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "laterWorth",
+   "low": {
+    "wastedChange": -0.2201641111379985,
+    "costNew": 1676.0079145180737,
+    "costChange": -0.3109657809609664,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.2699694216512307,
+    "costNew": 1560.133399695227,
+    "costChange": -0.35860368597076775,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "goodEarly",
+   "low": {
+    "wastedChange": -0.255703846021889,
+    "costNew": 1563.3058829455022,
+    "costChange": -0.3855794841389265,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.22284378302783148,
+    "costNew": 1593.093815719535,
+    "costChange": -0.2346141779379527,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "shareNoNeed",
+   "low": {
+    "wastedChange": -0.2390566412165902,
+    "costNew": 1549.0386734851322,
+    "costChange": -0.3040907940078993,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.27155984645806674,
+    "costNew": 1652.3022187999088,
+    "costChange": -0.3910051754495504,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "hourly",
+   "low": {
+    "wastedChange": -0.22742426561888718,
+    "costNew": 1963.428302749962,
+    "costChange": -0.2862649171878181,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.19630947920569497,
+    "costNew": 1686.5685488972294,
+    "costChange": -0.3221593660456462,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "blank",
+   "low": {
+    "wastedChange": -0.23690233121676496,
+    "costNew": 1487.56690354645,
+    "costChange": -0.3807771308119221,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.2653426716556334,
+    "costNew": 1713.8301390201107,
+    "costChange": -0.3093018369702285,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "goodWrong",
+   "low": {
+    "wastedChange": -0.26254734077763664,
+    "costNew": 1651.3138059408018,
+    "costChange": -0.37912016568621143,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.23761417735359103,
+    "costNew": 1479.122242749349,
+    "costChange": -0.279506486481366,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "declines",
+   "low": {
+    "wastedChange": -0.2217792413864592,
+    "costNew": 2044.4540258204395,
+    "costChange": -0.3129588165475625,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.20231910781723728,
+    "costNew": 1275.0160363319135,
+    "costChange": -0.29642427329671683,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "comesBack",
+   "low": {
+    "wastedChange": -0.21872318894779685,
+    "costNew": 1793.0455652469416,
+    "costChange": -0.26284969178884754,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.23393536749015553,
+    "costNew": 1512.4916477348656,
+    "costChange": -0.37818998808265125,
+    "missed": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": [
+    0
+   ]
+  },
+  {
+   "key": "hourlyRewardOnly",
+   "low": {
+    "wastedChange": -0.25457025320632676,
+    "costNew": 1595.744647747075,
+    "costChange": -0.34396332044632083,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.2667970933482392,
+    "costNew": 1576.4495693421545,
+    "costChange": -0.34800373068010115,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": []
+  },
+  {
+   "key": "shareNow",
+   "low": {
+    "wastedChange": -0.2512060166532366,
+    "costNew": 2079.5401280950337,
+    "costChange": -0.49793772173813244,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.25696496650048506,
+    "costNew": 1338.733771200214,
+    "costChange": -0.2589705551245953,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": []
+  },
+  {
+   "key": "bounty",
+   "low": {
+    "wastedChange": -0.25457025320632676,
+    "costNew": 1118.671583271098,
+    "costChange": -0.3423411001570762,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.25457025320632676,
+    "costNew": 2788.4273089370176,
+    "costChange": -0.34558232263847943,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": []
+  },
+  {
+   "key": "vendorTime",
+   "low": {
+    "wastedChange": -0.25457025320632676,
+    "costNew": 1394.2136544685088,
+    "costChange": -0.34558232263847943,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "high": {
+    "wastedChange": -0.25457025320632676,
+    "costNew": 1998.8066343042071,
+    "costChange": -0.3416913088240737,
+    "missed": [
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flips": []
+  }
+ ]
+}
