@@ -84,7 +84,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
         </p>
         <p>Demo with made-up people, companies and amounts.</p>
         <Link href="/" className="link">
-          Back to the lead&apos;s side
+          Pick a lead
         </Link>
       </footer>
     </main>

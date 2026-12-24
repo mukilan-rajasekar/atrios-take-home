@@ -3,7 +3,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import type { Saved } from "./rules";
+import type { Saved } from "./rules.ts";
 
 const file = path.join(process.cwd(), "data", "answers.json");
 
@@ -30,4 +30,8 @@ export function save(introId: string, saved: Saved) {
 export function clear(introId: string) {
   const { [introId]: _, ...rest } = readAll();
   writeAll(rest);
+}
+
+export function clearAll() {
+  writeAll({});
 }

@@ -172,6 +172,9 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
 
       <footer className="demo">
         <p>Demo with made-up people, companies and amounts.</p>
+        <Link href="/" className="link">
+          Pick another lead
+        </Link>
         <Link href={`/vendor/${vendor.id}`} className="link">
           See what {vendor.name} sees
         </Link>

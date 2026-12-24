@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getIntro } from "@/lib/data";
 import { choose, type Choice } from "@/lib/rules";
-import { clear, load, save } from "@/lib/store";
+import { clear, clearAll, load, save } from "@/lib/store";
 
 export type FormState = { error?: string };
 
@@ -30,6 +30,13 @@ export async function resetIntro(introId: string) {
   clear(introId);
   revalidatePath("/", "layout");
   redirect(`/intro/${introId}`);
+}
+
+/** Demo only: forget every answer. */
+export async function resetAll() {
+  clearAll();
+  revalidatePath("/", "layout");
+  redirect("/");
 }
 
 function readChoice(form: FormData): Choice | null {

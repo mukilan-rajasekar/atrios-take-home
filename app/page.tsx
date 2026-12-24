@@ -1,7 +1,69 @@
-import { redirect } from "next/navigation";
-import { intros } from "@/lib/data";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { connection } from "next/server";
+import { getIntro, intros, vendors } from "@/lib/data";
+import { statusOf, type Status } from "@/lib/rules";
+import { load } from "@/lib/store";
+import { resetAll } from "./actions";
 
-// There's only one intro so far, so go straight to it.
-export default function Home() {
-  redirect(`/intro/${intros[0].id}`);
+export const metadata: Metadata = { title: "Pick a lead" };
+
+const statusText: Record<Status, string> = {
+  open: "No answer yet",
+  yes: "Said yes",
+  held: "On hold",
+  expired: "Hold expired",
+  not_for_me: "Passed",
+};
+
+/** For the demo only. In real life each lead would get a link to their own page. */
+export default async function Home() {
+  await connection();
+  const now = new Date();
+  const rows = intros.map((i) => ({ ...getIntro(i.id)!, status: statusOf(load(i.id), now) }));
+
+  return (
+    <main>
+      <header>
+        <h1>Pick a lead</h1>
+        <p>
+          Each person got a warm intro to a vendor. Open their page and answer as them, then check what the vendor sees.
+        </p>
+      </header>
+
+      <section>
+        <h2>Leads</h2>
+        {rows.map(({ intro, lead, vendor, status }) => (
+          <article key={intro.id} className="result">
+            <h3>{lead.demo.title}</h3>
+            <p className="muted">
+              {lead.name}, {lead.company}. Introduced to {vendor.name}. {statusText[status]}.
+            </p>
+            <p>{lead.demo.tryThis}</p>
+            <Link href={`/intro/${intro.id}`} className="link">
+              Open {lead.name}&apos;s page
+            </Link>
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2>What each vendor sees</h2>
+        <ul>
+          {vendors.map((v) => (
+            <li key={v.id}>
+              <Link href={`/vendor/${v.id}`}>{v.name}</Link>, ${v.reward} reward
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <footer className="demo">
+        <p>Demo with made-up people, companies and amounts.</p>
+        <form action={resetAll}>
+          <button className="link">Clear every answer</button>
+        </form>
+      </footer>
+    </main>
+  );
 }

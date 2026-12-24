@@ -1,6 +1,6 @@
 // Small text helpers shared by the lead and vendor pages.
 
-import { parseDay } from "./rules";
+import { parseDay } from "./rules.ts";
 
 /** Takes a full date and time, or just a day like 2027-09-23. */
 export function formatDate(text: string) {

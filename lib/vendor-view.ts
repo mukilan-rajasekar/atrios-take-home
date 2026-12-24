@@ -1,8 +1,8 @@
 // What a vendor is allowed to see. The vendor page gets only what this returns,
 // so a name that isn't in here can't end up on the page or in its source.
 
-import type { Intro, Lead } from "./data";
-import { statusOf, type Saved } from "./rules";
+import type { Intro, Lead } from "./data.ts";
+import { statusOf, type Saved } from "./rules.ts";
 
 export type Row = { intro: Intro; lead: Lead; saved: Saved };
 
