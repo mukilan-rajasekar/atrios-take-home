@@ -67,4 +67,4 @@ Logins, payments, real messages, calendars, a tastemaker screen, a vendor editor
 
 Every decision, including what broke, is in [DECISIONS.md](DECISIONS.md).
 
-Built with Claude Code.
+Built with Claude Code. Planned and tested with Aside.
