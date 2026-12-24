@@ -213,3 +213,18 @@ Entry 5 left some words open, so this settles them now:
 - **Rejected:** letting vendors decline every yes. If a yes matches sign-up, there's nothing new to judge, and the lead has done what we asked.
 - **Also changed:** leads now hear about the swap before they pass. The page says they might get one other offer if a different vendor fits, and that there might not be one. Before, someone deciding whether to pass had no reason to think anything came after it.
 - **Known limits:** a believable made-up reason still gets through. A declined lead doesn't get a swap.
+
+### 14. What the simulation found (2026-12-23)
+
+- **Result:** by the test we set in entry 5, the idea didn't pass. We missed one cutoff of five, and said any miss counts.
+- **Missed, cutoff 4:** wasted calls fell only 18.0% when half of leads read the page, and 22.9% when a third of events happened. Both needed 25%.
+- **Met, but only just, cutoff 1:** wasted calls fell 25.5%. In the middle 90% of runs, the fall was between 22% and 29%, so some runs missed it.
+- **Met, cutoff 2:** good calls rose 33.7%.
+- **Met, but nothing improved, cutoff 3:** reward-only leads earned the same $105 each. The new rules don't stop them.
+- **Met, cutoff 5:** the list alone got 7% of the benefit. Almost all of it came from waiting, swaps and the sign-up check.
+- **Money:** a good call cost vendors $1,596 instead of $2,432. Bounties fell 13%, which is income for Atrios and tastemakers.
+- **Liars:** cutoff 4 is missed with no liars at all, so by our definition it takes none. Cutoff 1 on its own is missed once 25% of leads lie at sign-up, or 15% if reward-only leads lie first.
+- **What the result depends on most:** how much a useful call is worth to a buyer, how often a well-matched call goes well, and the share of reward-only leads. Moving any one of 21 of the 26 guesses to the end of its range is enough to miss cutoff 1. Cutoff 4 is missed at both ends of every range.
+- **What we did about it:** nothing. We kept the numbers, cutoffs and rules as they were. The results in `sim/results.json` are from the first run.
+- **Chose:** the simulation uses the app's own code for holds, swaps, vendor declines and payments, so the two can't drift apart. A test checks that the saved results still match the code.
+- **Rejected:** running it live on the page. It takes about a minute on 8 cores, and everyone should see the same numbers.

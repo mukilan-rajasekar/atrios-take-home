@@ -2,6 +2,10 @@
 
 Work in progress.
 
+## Did it work?
+
+Not by the test we set before running it. In a simulation of 1,000 made-up leads, wasted calls fell 25.5% and good calls rose 33.7%. But the improvement is too small when only half of leads read the page, or when only a third of the events people wait for happen. That's one of our five cutoffs, and we said missing any of them counts. Almost every number behind it is a guess. The details are on the results page, `/results`, and in DECISIONS.md, entries 5, 12 and 14.
+
 ## Limits
 
 - A renewal more than 12 months away can't be held, because the hold would end before the renewal does.
