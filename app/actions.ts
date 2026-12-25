@@ -2,12 +2,26 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { choose, decide, type Choice } from "@/lib/rules";
+import { answerQuestions, choose, decide, type Choice } from "@/lib/rules";
 import type { Question } from "@/lib/signup-check";
 import { clear, clearAll, load, loadAll, save } from "@/lib/store";
 import { allIntros, findIntro } from "@/lib/swap";
 
 export type FormState = { error?: string; questions?: Question[] };
+
+/** Runs when the lead has answered all of the vendor's questions. */
+export async function sendAnswers(introId: string, _: FormState, form: FormData): Promise<FormState> {
+  const found = findIntro(introId, loadAll());
+  if (!found) return { error: "This intro doesn't exist." };
+
+  const answers = Object.fromEntries([...form].map(([id, answer]) => [id, String(answer)]));
+  const result = answerQuestions(found.vendor, load(introId), answers, new Date());
+  if (!result.ok) return { error: result.error };
+
+  save(introId, result.saved);
+  revalidatePath("/", "layout");
+  redirect(`/intro/${introId}#choose`);
+}
 
 /** Runs when the lead submits any of the three answers. */
 export async function answerIntro(introId: string, _: FormState, form: FormData): Promise<FormState> {
@@ -62,7 +76,6 @@ function readChoice(form: FormData): Choice | null {
     case "yes":
       return {
         kind: "yes",
-        confirmedIds: form.getAll("confirmed").map(String),
         explanations: Object.fromEntries(
           [...form].filter(([name]) => name.startsWith("why-")).map(([name, value]) => [name.slice(4), String(value)]),
         ),

@@ -2,18 +2,20 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { answersThatFit } from "./answers-that-fit.ts";
 import { getIntro } from "./data.ts";
 import { choose, type Choice, type Saved } from "./rules.ts";
 import { vendorView } from "./vendor-view.ts";
 
 const { intro, lead, vendor } = getIntro("dana-marlow")!;
 const now = new Date(2026, 11, 23, 12);
-const sayYes: Choice = { kind: "yes", confirmedIds: vendor.dealBreakers.map((d) => d.id) };
+const sayYes: Choice = { kind: "yes" };
 const wait: Choice = { kind: "not_now", triggerId: "renewal", date: "2027-06-01" };
 const pass: Choice = { kind: "not_for_me", reasonId: "happy" };
 
 function after(...choices: Choice[]): Saved {
   return choices.reduce<Saved>((saved, choice) => {
+    if (choice.kind === "yes") saved = { ...saved, answers: answersThatFit(vendor) };
     const result = choose(lead, vendor, saved, choice, now);
     assert.ok(result.ok);
     return result.saved;
@@ -29,12 +31,13 @@ function assertHidden(view: ReturnType<typeof see>) {
   }
 }
 
-test("a yes shows the name, company, tastemaker and confirmed facts", () => {
+test("a yes shows the name, company, tastemaker and answers", () => {
   const [call] = see(after(sayYes)).calls;
   assert.equal(call.name, "Dana Whitlock");
   assert.equal(call.company, "Fernlight");
   assert.equal(call.tastemaker, "Sam Ortega");
   assert.equal(call.confirmed.length, vendor.dealBreakers.length);
+  assert.equal(call.confirmed[1], "How many US employees do you have? 1 to 10");
 });
 
 test("a hold shows what they're waiting for, not who they are", () => {

@@ -71,7 +71,7 @@ export default async function Home() {
       <section>
         <h2>Does it work?</h2>
         <p>
-          We ran 1,000 made-up leads through today&apos;s rules and the new ones. <Link href="/results">See the results</Link>
+          We ran made-up leads through today&apos;s rules, our first version and this one. <Link href="/results">See the results</Link>
         </p>
       </section>
 

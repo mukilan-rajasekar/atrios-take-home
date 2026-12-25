@@ -1,0 +1,988 @@
+{
+ "chosen": "Neutral questions",
+ "next": "Credit + neutral questions",
+ "runs": 200,
+ "today": {
+  "good": 151.174999999935,
+  "wasted": 453.54999999966003,
+  "rewardOnlyWasted": 113.40999999996934,
+  "costPerGood": 2417.7174632059346,
+  "income": 164873.8125
+ },
+ "fairToday": {
+  "good": 189.1049999999005,
+  "wasted": 476.3599999996393,
+  "rewardOnlyWasted": 113.40999999996934,
+  "costPerGood": 2093.428915154059,
+  "income": 177634.875
+ },
+ "ideas": [
+  {
+   "name": "First version of the app",
+   "later": false,
+   "good": 201.56999999988918,
+   "wasted": 336.4599999997665,
+   "rewardOnlyWasted": 113.40999999996934,
+   "costPerGood": 1584.3261646086996,
+   "income": 143188.875,
+   "missed": [
+    4,
+    6
+   ]
+  },
+  {
+   "name": "Just pay less cash",
+   "later": false,
+   "good": 164.4849999999229,
+   "wasted": 157.73499999992904,
+   "rewardOnlyWasted": 69.35500000000941,
+   "costPerGood": 903.3321807463881,
+   "income": 85929.9375,
+   "missed": [
+    2,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Credit only",
+   "later": false,
+   "good": 191.57499999989827,
+   "wasted": 109.83999999997259,
+   "rewardOnlyWasted": 21.854999999999936,
+   "costPerGood": 831.1034190269213,
+   "income": 77920.3124999993,
+   "missed": [
+    4
+   ]
+  },
+  {
+   "name": "Cash or credit",
+   "later": false,
+   "good": 199.53499999989103,
+   "wasted": 241.30499999985304,
+   "rewardOnlyWasted": 106.5349999999756,
+   "costPerGood": 1164.1279725367413,
+   "income": 115749.18749999526,
+   "missed": [
+    4,
+    6
+   ]
+  },
+  {
+   "name": "Cash or credit, and the vendor sees which",
+   "later": false,
+   "good": 197.20499999989315,
+   "wasted": 207.76999999988354,
+   "rewardOnlyWasted": 88.42499999999207,
+   "costPerGood": 1082.940975127959,
+   "income": 105734.8124999963,
+   "missed": [
+    4,
+    6
+   ]
+  },
+  {
+   "name": "Most of the reward only if both were glad",
+   "later": false,
+   "good": 201.2199999998895,
+   "wasted": 242.38499999985206,
+   "rewardOnlyWasted": 106.44999999997567,
+   "costPerGood": 1168.4050728065258,
+   "income": 116241.9375,
+   "missed": [
+    4,
+    6
+   ]
+  },
+  {
+   "name": "Small payment for passing",
+   "later": false,
+   "good": 190.5499999998992,
+   "wasted": 293.5949999998055,
+   "rewardOnlyWasted": 109.0599999999733,
+   "costPerGood": 1567.9200013128211,
+   "income": 127369.5,
+   "missed": [
+    4,
+    6
+   ]
+  },
+  {
+   "name": "Same small payment for any answer",
+   "later": false,
+   "good": 128.03999999995605,
+   "wasted": 56.935000000010675,
+   "rewardOnlyWasted": 0,
+   "costPerGood": 924.6607505470215,
+   "income": 46906.3125,
+   "missed": [
+    2,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Hidden reward",
+   "later": false,
+   "good": 204.77999999988626,
+   "wasted": 336.65999999976634,
+   "rewardOnlyWasted": 113.40999999996934,
+   "costPerGood": 1531.5158340666774,
+   "income": 139444.6875,
+   "missed": [
+    4,
+    6
+   ]
+  },
+  {
+   "name": "Five-minute exit",
+   "later": false,
+   "good": 198.77999999989171,
+   "wasted": 361.07999999974413,
+   "rewardOnlyWasted": 113.82999999996896,
+   "costPerGood": 1055.8714407900143,
+   "income": 95995.875,
+   "missed": [
+    1,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "name": "Show a bill first",
+   "later": false,
+   "good": 141.69999999994363,
+   "wasted": 178.09499999991053,
+   "rewardOnlyWasted": 38.36000000000117,
+   "costPerGood": 1324.1015349334837,
+   "income": 83793.5625,
+   "missed": [
+    2,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Neutral questions",
+   "later": false,
+   "good": 211.38499999988025,
+   "wasted": 283.5149999998147,
+   "rewardOnlyWasted": 100.21499999998134,
+   "costPerGood": 1372.6228209199535,
+   "income": 129550.125,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "name": "Holds open only after the event",
+   "later": false,
+   "good": 197.8099999998926,
+   "wasted": 336.2799999997667,
+   "rewardOnlyWasted": 113.40999999996934,
+   "costPerGood": 1602.5308376733842,
+   "income": 142129.875,
+   "missed": [
+    4,
+    6
+   ]
+  },
+  {
+   "name": "Two needs at most",
+   "later": false,
+   "good": 184.36499999990482,
+   "wasted": 300.1099999997996,
+   "rewardOnlyWasted": 102.0249999999797,
+   "costPerGood": 1552.818118949626,
+   "income": 128168.4375,
+   "missed": [
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "A made-up product at sign-up",
+   "later": false,
+   "good": 191.3199999998985,
+   "wasted": 307.2499999997931,
+   "rewardOnlyWasted": 102.09999999997963,
+   "costPerGood": 1537.8645724448886,
+   "income": 131663.25,
+   "missed": [
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "Tastemakers paid only if both were glad",
+   "later": false,
+   "good": 188.60499999990097,
+   "wasted": 268.3249999998285,
+   "rewardOnlyWasted": 56.68500000001055,
+   "costPerGood": 1439.4574640128446,
+   "income": 121769.625,
+   "missed": [
+    4,
+    7
+   ]
+  },
+  {
+   "name": "Questions + event holds",
+   "later": false,
+   "good": 206.85999999988437,
+   "wasted": 283.3649999998148,
+   "rewardOnlyWasted": 100.21499999998134,
+   "costPerGood": 1389.2049574599278,
+   "income": 128302.3125,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "name": "Questions + event holds + less cash",
+   "later": false,
+   "good": 174.19999999991407,
+   "wasted": 140.39499999994482,
+   "rewardOnlyWasted": 60.22500000001236,
+   "costPerGood": 825.826815442428,
+   "income": 82859.8125,
+   "missed": [
+    2,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Questions + event holds + credit",
+   "later": false,
+   "good": 204.59499999988643,
+   "wasted": 107.06999999997511,
+   "rewardOnlyWasted": 18.945000000000515,
+   "costPerGood": 805.3118966743422,
+   "income": 79910.43749999927,
+   "missed": []
+  },
+  {
+   "name": "Questions + event holds + cash or credit, seen",
+   "later": false,
+   "good": 208.8149999998826,
+   "wasted": 184.57499999990463,
+   "rewardOnlyWasted": 77.65000000000187,
+   "costPerGood": 992.1221535814382,
+   "income": 101470.31249999517,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "name": "Questions + event holds + paid if glad",
+   "later": false,
+   "good": 211.73499999987993,
+   "wasted": 206.29999999988488,
+   "rewardOnlyWasted": 93.04499999998787,
+   "costPerGood": 1043.4818287015623,
+   "income": 107913.1875,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "name": "Questions + event holds + same for any answer",
+   "later": false,
+   "good": 137.18499999994773,
+   "wasted": 58.34000000001139,
+   "rewardOnlyWasted": 0,
+   "costPerGood": 892.1989466781837,
+   "income": 49326.5625,
+   "missed": [
+    2,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Questions + event holds + bill",
+   "later": false,
+   "good": 147.09999999993872,
+   "wasted": 153.07999999993328,
+   "rewardOnlyWasted": 34.454999999999174,
+   "costPerGood": 1180.8323419447474,
+   "income": 77204.0625,
+   "missed": [
+    2,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "Questions + event holds + two needs + made-up product",
+   "later": false,
+   "good": 183.7349999999054,
+   "wasted": 242.36499999985207,
+   "rewardOnlyWasted": 85.15499999999504,
+   "costPerGood": 1350.9521185409847,
+   "income": 110581.3125,
+   "missed": [
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "Credit + neutral questions",
+   "later": true,
+   "good": 204.75499999988628,
+   "wasted": 107.8449999999744,
+   "rewardOnlyWasted": 18.945000000000515,
+   "costPerGood": 807.0231496182615,
+   "income": 80195.06249999919,
+   "missed": []
+  },
+  {
+   "name": "Credit for any vendor + neutral questions",
+   "later": true,
+   "good": 196.44499999989384,
+   "wasted": 228.23499999986493,
+   "rewardOnlyWasted": 18.945000000000515,
+   "costPerGood": 1405.3176461612625,
+   "income": 112507.125,
+   "missed": []
+  },
+  {
+   "name": "Credit, or cash if both were glad + questions",
+   "later": true,
+   "good": 211.7849999998799,
+   "wasted": 161.22999999992587,
+   "rewardOnlyWasted": 61.11000000001281,
+   "costPerGood": 957.2562976608976,
+   "income": 96625.687499998,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "name": "Small payment for any answer + credit + questions",
+   "later": true,
+   "good": 204.75499999988628,
+   "wasted": 107.8449999999744,
+   "rewardOnlyWasted": 18.945000000000515,
+   "costPerGood": 1020.6491904964881,
+   "income": 80195.06249999448,
+   "missed": []
+  },
+  {
+   "name": "Today's rules + credit, without our app",
+   "later": true,
+   "good": 211.61999999988004,
+   "wasted": 191.46499999989837,
+   "rewardOnlyWasted": 28.309999999998652,
+   "costPerGood": 972.1052476141864,
+   "income": 104359.31249999831,
+   "missed": []
+  }
+ ],
+ "breaks": [
+  {
+   "guess": "creditFelt",
+   "at": 0.3,
+   "missed": [
+    2,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "guess": "creditFelt",
+   "at": 0.4,
+   "missed": [
+    2,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "guess": "creditFelt",
+   "at": 0.5,
+   "missed": [
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "guess": "creditFelt",
+   "at": 0.6,
+   "missed": [
+    7
+   ]
+  },
+  {
+   "guess": "creditFelt",
+   "at": 0.7,
+   "missed": []
+  },
+  {
+   "guess": "creditFelt",
+   "at": 0.8,
+   "missed": []
+  },
+  {
+   "guess": "creditFelt",
+   "at": 0.9,
+   "missed": []
+  },
+  {
+   "guess": "creditFelt",
+   "at": 1,
+   "missed": []
+  },
+  {
+   "guess": "creditResale",
+   "at": 0.05,
+   "missed": []
+  },
+  {
+   "guess": "creditResale",
+   "at": 0.1,
+   "missed": []
+  },
+  {
+   "guess": "creditResale",
+   "at": 0.15,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "creditResale",
+   "at": 0.2,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "creditResale",
+   "at": 0.3,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "creditResale",
+   "at": 0.5,
+   "missed": [
+    6
+   ]
+  }
+ ],
+ "singles": [
+  {
+   "guess": "shareNow",
+   "at": 0.1,
+   "wastedChange": -0.4056013067444362,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareNow",
+   "at": 0.4,
+   "wastedChange": -0.39824278285788584,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareLater",
+   "at": 0.15,
+   "wastedChange": -0.3630720634684801,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareLater",
+   "at": 0.45,
+   "wastedChange": -0.4370165377431109,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareNoNeed",
+   "at": 0.1,
+   "wastedChange": -0.38753027839507437,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareNoNeed",
+   "at": 0.4,
+   "wastedChange": -0.41749723145041595,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareRewardOnly",
+   "at": 0.05,
+   "wastedChange": -0.46589307016562953,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareRewardOnly",
+   "at": 0.5,
+   "wastedChange": -0.28111847042299765,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "reward",
+   "at": 0.5,
+   "wastedChange": -0.40211490346016454,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "reward",
+   "at": 2,
+   "wastedChange": -0.2902280871393629,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "callMinutes",
+   "at": 30,
+   "wastedChange": -0.40278187939259513,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "callMinutes",
+   "at": 90,
+   "wastedChange": -0.36126506024102323,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "hourly",
+   "at": 0.5,
+   "wastedChange": -0.3698992514209688,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "hourly",
+   "at": 2,
+   "wastedChange": -0.35493156317925556,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "hourlyRewardOnly",
+   "at": 0.5,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "hourlyRewardOnly",
+   "at": 2,
+   "wastedChange": -0.41502861408281433,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "usefulValue",
+   "at": 100,
+   "wastedChange": -0.303050793524284,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "usefulValue",
+   "at": 1000,
+   "wastedChange": -0.47315249629234646,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "reads",
+   "at": 0.5,
+   "wastedChange": -0.3875192604003487,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "reads",
+   "at": 1,
+   "wastedChange": -0.4123826866505066,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "lineApplies",
+   "at": 0.05,
+   "wastedChange": -0.3421910430836611,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "lineApplies",
+   "at": 0.2,
+   "wastedChange": -0.5007230409031672,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "otherNeeds",
+   "at": 0,
+   "wastedChange": -0.30631080069821326,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "otherNeeds",
+   "at": 0.4,
+   "wastedChange": -0.4399033482910364,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "eventHappens",
+   "at": 0.33,
+   "wastedChange": -0.366354148239617,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "eventHappens",
+   "at": 0.8,
+   "wastedChange": -0.4467726396914117,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "comesBack",
+   "at": 0.3,
+   "wastedChange": -0.34956540324854324,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "comesBack",
+   "at": 1,
+   "wastedChange": -0.38475354909994175,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "laterWorth",
+   "at": 0.7,
+   "wastedChange": -0.36339123126463213,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "laterWorth",
+   "at": 1,
+   "wastedChange": -0.41917635523153574,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "swapHope",
+   "at": 0,
+   "wastedChange": -0.3044894242889058,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "swapHope",
+   "at": 1,
+   "wastedChange": -0.4584675724888275,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodRight",
+   "at": 0.5,
+   "wastedChange": -0.3159813783896138,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodRight",
+   "at": 0.9,
+   "wastedChange": -0.4991679244550594,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodEarly",
+   "at": 0,
+   "wastedChange": -0.4170403587440996,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodEarly",
+   "at": 0.3,
+   "wastedChange": -0.3472270424097019,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodWrong",
+   "at": 0,
+   "wastedChange": -0.4070044554965625,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodWrong",
+   "at": 0.15,
+   "wastedChange": -0.39421024063659227,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "bounty",
+   "at": 1.5,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "bounty",
+   "at": 5,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "vendorTime",
+   "at": 75,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "vendorTime",
+   "at": 300,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "declines",
+   "at": 0,
+   "wastedChange": -0.3953309586652026,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "declines",
+   "at": 1,
+   "wastedChange": -0.34369706573405456,
+   "missed": [
+    6,
+    8
+   ]
+  },
+  {
+   "guess": "liars",
+   "at": 0,
+   "wastedChange": -0.43852285417200043,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "liars",
+   "at": 1,
+   "wastedChange": -0.3104261152533856,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "blank",
+   "at": 0,
+   "wastedChange": -0.38319766007655653,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "blank",
+   "at": 0.5,
+   "wastedChange": -0.4231415731875975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "explainMinutes",
+   "at": 1,
+   "wastedChange": -0.3951183639162421,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "explainMinutes",
+   "at": 15,
+   "wastedChange": -0.4352850539288211,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "lieCaught",
+   "at": 0,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "lieCaught",
+   "at": 0.5,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "skippersAnswer",
+   "at": 0,
+   "wastedChange": -0.36458187421182275,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "skippersAnswer",
+   "at": 1,
+   "wastedChange": -0.4123826866505066,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "guessRight",
+   "at": 0.2,
+   "wastedChange": -0.4422187981506962,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "guessRight",
+   "at": 1,
+   "wastedChange": -0.3281972265020846,
+   "missed": [
+    6
+   ]
+  }
+ ],
+ "worlds": {
+  "count": 400,
+  "ideas": [
+   {
+    "name": "First version of the app",
+    "wasted": 0.3625,
+    "good": 0.665,
+    "five": 0.035,
+    "cheaper": 0.9975,
+    "all": 0
+   },
+   {
+    "name": "Neutral questions",
+    "wasted": 0.7225,
+    "good": 0.695,
+    "five": 0.29,
+    "cheaper": 1,
+    "all": 0
+   },
+   {
+    "name": "Questions + event holds + less cash",
+    "wasted": 0.9975,
+    "good": 0.2925,
+    "five": 0.1975,
+    "cheaper": 0.9975,
+    "all": 0.0775
+   },
+   {
+    "name": "Credit + neutral questions",
+    "wasted": 0.9425,
+    "good": 0.4225,
+    "five": 0.2175,
+    "cheaper": 0.95,
+    "all": 0.07
+   },
+   {
+    "name": "Credit for any vendor + neutral questions",
+    "wasted": 0.8375,
+    "good": 0.5275,
+    "five": 0.26,
+    "cheaper": 0.8825,
+    "all": 0.11
+   }
+  ]
+ }
+}

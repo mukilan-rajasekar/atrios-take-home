@@ -32,12 +32,10 @@ li { margin-bottom: 0.4rem; }
 .lead { font-size: 1.15rem; }
 .muted { color: var(--muted); font-size: 0.9rem; }
 
-.crosses, .checks { list-style: none; padding: 0; }
-.crosses li, .checks li { position: relative; padding-left: 1.75rem; }
-.crosses li::before, .checks li::before { position: absolute; left: 0.2rem; font-weight: 700; }
-.crosses li::before { content: "✕"; color: var(--no); }
+.checks { list-style: none; padding: 0; }
+.checks li { position: relative; padding-left: 1.75rem; }
+.checks li::before { position: absolute; left: 0.2rem; font-weight: 700; }
 .checks li::before { content: "✓"; color: var(--yes); }
-.crosses .muted { display: block; }
 
 blockquote { margin: 0 0 0.75rem; }
 blockquote p { margin: 0; }
@@ -52,6 +50,12 @@ article h3 { margin-top: 0; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0; }
 dt { color: var(--muted); }
 dd { margin: 0; }
+
+.card { padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; }
+.block { display: block; }
+.target { scroll-margin-top: 1rem; }
+.target .result { margin-bottom: 1.5rem; }
+legend:focus { outline: 0; }
 
 .choices { display: grid; gap: 0.75rem; margin-top: 1rem; }
 .choice { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; }

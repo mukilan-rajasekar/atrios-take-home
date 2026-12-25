@@ -1,6 +1,8 @@
 // Plays one lead through one set of rules. Leads always pick what's worth the most to them.
 // Under the new rules, the app's own code decides what's allowed, who gets a swap and who is paid.
+// This is the first version of the new rules, with a list to confirm instead of questions. See sim/ideas for the second.
 
+import { answersThatFit } from "../lib/answers-that-fit.ts";
 import type { Intro, Vendor } from "../lib/data.ts";
 import { choose, decide, payout, statusOf, type Choice, type Saved } from "../lib/rules.ts";
 import { questionsFor } from "../lib/signup-check.ts";
@@ -99,7 +101,8 @@ export function play(p: Person, rules: Rules, v: Values, vendors: Vendor[]): Out
 
   const sayYes = (at: Date, eventHappened: boolean) => {
     const explanations = Object.fromEntries(mismatches.map((q) => [q.id, "x"]));
-    saved = pick({ kind: "yes", confirmedIds: vendor.dealBreakers.map((d) => d.id), explanations }, at);
+    // Saying yes meant confirming that nothing ruled you out, true or not.
+    saved = pick({ kind: "yes", explanations }, at, vendor, { ...saved, answers: answersThatFit(vendor) });
     if (statusOf(saved, at) === "checking") {
       const result = decide(saved, vendorDeclines ? "declined" : "accepted", at);
       if (!result.ok) throw new Error(result.error);
@@ -123,7 +126,7 @@ export function play(p: Person, rules: Rules, v: Values, vendors: Vendor[]): Out
     const falsely = lied(swap, true);
     const reward = swap.reward * (falsely ? 1 - v.lieCaught : 1);
     if (reward - callCost + chance * v.usefulValue <= 0) return;
-    const yes = pick({ kind: "yes", confirmedIds: swap.dealBreakers.map((d) => d.id) }, at, swap, {});
+    const yes = pick({ kind: "yes" }, at, swap, { answers: answersThatFit(swap) });
     takeCall(swap, payout(intro, swap, yes, at)!.leadGets, "swap", chance, falsely);
   };
 

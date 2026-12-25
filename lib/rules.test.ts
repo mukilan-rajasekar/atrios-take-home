@@ -2,18 +2,28 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getIntro } from "./data.ts";
-import { choose, optionsFor, payout, statusOf, type Choice, type Saved } from "./rules.ts";
+import { answersThatFit } from "./answers-that-fit.ts";
+import { getIntro, vendors } from "./data.ts";
+import { answerQuestions, choose, optionsFor, payout, statusOf, type Choice, type Saved } from "./rules.ts";
 
 const { intro, lead, vendor } = getIntro("dana-marlow")!;
 const now = new Date(2026, 11, 23, 12);
-const sayYes: Choice = { kind: "yes", confirmedIds: vendor.dealBreakers.map((d) => d.id) };
+const sayYes: Choice = { kind: "yes" };
+const fits = answersThatFit(vendor);
+const ruledOut = { ...fits, "no-employees": "None" };
 const pass: Choice = { kind: "not_for_me", reasonId: "happy" };
 const waitForFunding: Choice = { kind: "not_now", triggerId: "funding" };
 const waitForRenewal = (date?: string): Choice => ({ kind: "not_now", triggerId: "renewal", date });
 
+/** Answers the questions if they haven't been answered. */
+function answer(saved: Saved, answers = fits, at = now): Saved {
+  const result = answerQuestions(vendor, saved, answers, at);
+  assert.ok(result.ok, result.ok ? "" : result.error);
+  return result.saved;
+}
 /** Makes a choice that should be allowed. */
 function pick(saved: Saved, choice: Choice, at = now): Saved {
+  if (choice.kind === "yes" && !saved.answers) saved = answer(saved, fits, at);
   const result = choose(lead, vendor, saved, choice, at);
   assert.ok(result.ok, result.ok ? "" : result.error);
   return result.saved;
@@ -29,9 +39,51 @@ function lastDay(saved: Saved) {
   return [until.getFullYear(), until.getMonth() + 1, until.getDate()].join("-");
 }
 
-test("yes needs every fact confirmed", () => {
-  assertRefused({}, { kind: "yes", confirmedIds: sayYes.confirmedIds.slice(1) }, /Confirm every line/);
+test("yes needs every question answered", () => {
+  assert.deepEqual(optionsFor(vendor, {}, now), ["not_now", "not_for_me"]);
+  assertRefused({}, sayYes, /Answer the questions/);
+  const { "cannot-sign": _, ...missing } = fits;
+  assert.ok(!answerQuestions(vendor, {}, missing, now).ok);
+  assert.ok(!answerQuestions(vendor, {}, { ...fits, "cannot-sign": "Made up" }, now).ok);
   assert.equal(statusOf(pick({}, sayYes), now), "yes");
+});
+
+test("an answer that rules them out closes yes, and can't be changed", () => {
+  const out = answer({}, ruledOut);
+  assert.deepEqual(optionsFor(vendor, out, now), ["not_now", "not_for_me"]);
+  assertRefused(out, sayYes, /rule this call out/);
+  assert.ok(!answerQuestions(vendor, out, fits, now).ok);
+});
+
+test("no question gives away which answer rules them out", () => {
+  for (const v of vendors) {
+    for (const d of v.dealBreakers) {
+      assert.ok(d.ruledOutBy.length > 0 && d.ruledOutBy.length < d.options.length, d.id);
+      assert.ok(d.ruledOutBy.every((o) => d.options.includes(o)), d.id);
+    }
+  }
+  // It isn't always in the same place, or you could learn to avoid it.
+  const places = new Set(vendors.flatMap((v) => v.dealBreakers.map((d) => d.options.indexOf(d.ruledOutBy[0]))));
+  assert.ok(places.size > 1);
+});
+
+test("when an answer rules them out, that's the reason, whatever they pick", () => {
+  const passed = pick(answer({}, ruledOut), pass);
+  assert.ok(passed.answer?.kind === "not_for_me");
+  assert.equal(passed.answer.reasonId, "no-employees");
+});
+
+test("coming back from a hold means answering again, and a changed answer needs explaining", () => {
+  const held = pick(answer({}, ruledOut), waitForFunding);
+  assert.equal(held.answers, undefined);
+  assertRefused(held, sayYes, /Answer the questions/);
+  const changed = answer(held);
+  const result = choose(lead, vendor, changed, sayYes, now);
+  assert.ok(!result.ok);
+  assert.deepEqual(result.questions?.map((q) => [q.id, q.beforeHold]), [["no-employees", true]]);
+  const explained = choose(lead, vendor, changed, { kind: "yes", explanations: { "no-employees": "Hired" } }, now);
+  assert.ok(explained.ok);
+  assert.equal(statusOf(explained.saved, now), "checking"); // The vendor decides.
 });
 
 test("a hold with no date lasts 6 months, including the last day", () => {
@@ -72,20 +124,20 @@ test("an intro can only be held once, even after a yes", () => {
 test("nothing can be chosen after a hold expires", () => {
   const held = pick({}, waitForFunding);
   const later = new Date(2027, 6, 1);
-  assert.deepEqual(optionsFor(held, later), []);
+  assert.deepEqual(optionsFor(vendor, held, later), []);
   assertRefused(held, sayYes, /expired/, later);
 });
 
 test("a yes can change to not now or not for me", () => {
   const yes = pick({}, sayYes);
-  assert.deepEqual(optionsFor(yes, now), ["not_now", "not_for_me"]);
+  assert.deepEqual(optionsFor(vendor, yes, now), ["not_now", "not_for_me"]);
   assert.equal(statusOf(pick(yes, waitForFunding), now), "held");
   assert.equal(statusOf(pick(yes, pass), now), "not_for_me");
 });
 
 test("a pass is final", () => {
   const passed = pick({}, pass);
-  assert.deepEqual(optionsFor(passed, now), []);
+  assert.deepEqual(optionsFor(vendor, passed, now), []);
   assertRefused(passed, sayYes, /already passed/);
 });
 

@@ -45,7 +45,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
               {call.about}. Introduced by {call.tastemaker}.
             </p>
             {call.waitedFor && <p>Came back after waiting for: &quot;{call.waitedFor}&quot;</p>}
-            <p>{call.name} confirmed:</p>
+            <p>{call.name} answered:</p>
             <ul className="checks">
               {call.confirmed.map((fact) => (
                 <li key={fact}>{fact}</li>
@@ -58,7 +58,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
 
       {toCheck.length > 0 && (
         <section>
-          <h2>Yes, but it doesn&apos;t match sign-up ({toCheck.length})</h2>
+          <h2>Yes, but it doesn&apos;t match what they said before ({toCheck.length})</h2>
           <p>Accept to see who it is and take the call. If you decline, nobody is paid.</p>
           {toCheck.map((lead) => (
             <article key={lead.ref} className="result held">

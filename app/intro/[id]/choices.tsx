@@ -12,13 +12,14 @@ type Props = {
   introId: string;
   held: boolean;
   options: Kind[];
-  facts: Option[];
   triggers: Trigger[];
   reasons: Option[];
   holdRules: { months: number; daysAfter: number; maxMonths: number };
   vendorName: string;
   /** They haven't used their one swap yet. */
   canSwap: boolean;
+  /** An answer ruled them out, so we don't ask why they're passing. */
+  ruledOut: boolean;
   /** Who sees what if they hold or pass. */
   privacy: string;
 };
@@ -29,13 +30,14 @@ export function Choices(props: Props) {
   const text: Record<Kind, { title: string; detail: string }> = {
     yes: {
       title: props.held ? "I'm ready, take the call" : "Yes, take the call",
-      detail: "Confirm a few facts first",
+      detail: "Your answers fit. Take the call and get the reward",
     },
     not_now: { title: "Not now", detail: "Hold the same reward until the time is right" },
     not_for_me: {
-      title: "Not for me", detail: props.canSwap
-        ? "Say why. Passing isn't paid, but you might get another offer if a different vendor fits"
-        : "Say why. Passing isn't paid",
+      title: "Not for me",
+      detail: props.canSwap
+        ? "Passing isn't paid, but you might get another offer if a different vendor fits"
+        : "Passing isn't paid",
     },
   };
 
@@ -78,19 +80,7 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
       <input type="hidden" name="choice" value={kind} />
 
       {kind === "yes" && (
-        <fieldset>
-          <legend>Check each line that&apos;s true. {props.vendorName} will see these, plus your
-            name, company and who introduced you.</legend>
-          {props.facts.map((fact) => (
-            <label key={fact.id}>
-              <input type="checkbox" name="confirmed" value={fact.id} required />
-              {fact.label}
-            </label>
-          ))}
-          <p className="muted">
-            If one isn&apos;t true, pick another answer. You can lose the reward for confirming something false.
-          </p>
-        </fieldset>
+        <p>{props.vendorName} will see your answers, your name, your company and who introduced you.</p>
       )}
 
       {kind === "not_now" && (
@@ -120,15 +110,17 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
             {needsDate
               ? `We'll hold this until ${daysAfter} days after that date, up to ${maxMonths} months from today.`
               : `We'll hold this for ${months} months${props.triggers.some((t) => t.hasDate) ? ", or longer for a later renewal" : ""}.`}{" "}
-            Come back here when it happens. You can hold an intro once.
+            Come back here when it happens and we&apos;ll ask the questions again. You can hold an intro once.
           </p>
         </fieldset>
       )}
 
       {kind === "not_for_me" && (
         <fieldset>
-          <legend>What&apos;s the main reason? {props.privacy}</legend>
-          {props.reasons.map((reason) => (
+          <legend>
+            {props.ruledOut ? "We'll use your answers as the reason." : "What's the main reason?"} {props.privacy}
+          </legend>
+          {!props.ruledOut && props.reasons.map((reason) => (
             <label key={reason.id}>
               <input type="radio" name="reason" value={reason.id} required />
               {reason.label}
@@ -143,15 +135,15 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
         </fieldset>
       )}
 
-      {/* Only asked after a yes that doesn't match sign-up. */}
+      {/* Only asked after a yes that doesn't match what they said before. */}
       {state.questions?.map((q) => (
         <div key={q.id} className="question">
           <p>
-            <span className="muted">At sign-up you said:</span> &quot;{q.said}&quot;
+            <span className="muted">{q.beforeHold ? "Before the hold you said:" : "At sign-up you said:"}</span> &quot;{q.said}&quot;
           </p>
           {q.now && (
             <p>
-              <span className="muted">Now you&apos;re confirming:</span> &quot;{q.now}&quot;
+              <span className="muted">Now you&apos;re saying:</span> &quot;{q.now}&quot;
             </p>
           )}
           <label className="stacked">
@@ -163,8 +155,8 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
       {state.questions && (
         <p className="muted">
           Because this doesn&apos;t match, {props.vendorName} decides whether to take the call. They&apos;ll see what you
-          said at sign-up and your answer here, but not who you are unless they accept. So leave your name and company out
-          of it. If they decline, nobody is paid. If what you said at sign-up is still true, pick another answer instead.
+          said before and your answer here, but not who you are unless they accept. So leave your name and company out
+          of it. If they decline, nobody is paid. If what you said before is still true, pick another answer instead.
         </p>
       )}
 

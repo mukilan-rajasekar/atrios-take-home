@@ -3,6 +3,7 @@ import Link from "next/link";
 import { assumptions, type Key } from "@/sim/assumptions";
 import saved from "@/sim/results.json";
 import { LiarChart } from "./liar-chart";
+import { SecondRound } from "./second-round";
 
 export const metadata: Metadata = { title: "Simulation results" };
 
@@ -65,11 +66,22 @@ export default function ResultsPage() {
       <header>
         <h1>Did it work?</h1>
         <p className="lead">
-          <strong>{worked ? "Yes, by the test we set before running it." : "No, not by the test we set before running it."}</strong>{" "}
+          <strong>The first version: {worked ? "yes, by the test we set before running it." : "no, not by the test we set before running it."}</strong>{" "}
           Wasted calls fell {percent(main.wastedChange)} and good calls rose {percent(main.goodChange)}
-          {missed[3] && ", but that depends on enough people reading the page and enough events happening"}.
+          {missed[3] && ", but that depends on enough people reading the page and enough events happening"}. So we changed it, and
+          tested again.
         </p>
       </header>
+
+      <SecondRound />
+
+      <section>
+        <h2>The first version, in full</h2>
+        <p>
+          It paid cash and showed a list of reasons not to take the call. These are the original results, from before any of the
+          changes above. &quot;New rules&quot; here means that first version.
+        </p>
+      </section>
 
       <section className="answers">
         <article className="result">
