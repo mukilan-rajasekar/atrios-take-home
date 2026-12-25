@@ -1,11 +1,16 @@
-// Compares a yes with what the lead said when they signed up.
+// Compares a yes with what the lead said before: when they signed up, and before a hold.
 // A mismatch doesn't stop the yes. The lead has to explain it, and the vendor sees both.
 
 import { needs, type Lead, type Vendor } from "./data.ts";
 
+/** What the lead picked for each question. The key is the deal breaker's id. */
+export type Answers = Record<string, string>;
+
 export type Question = {
   id: string;
-  /** What the lead told us at sign-up, in their words. */
+  /** Set if it's from their answers before a hold. Otherwise it's from sign-up. */
+  beforeHold?: true;
+  /** What the lead told us then, in their words. */
   said: string;
   /** What they're confirming now, if it's the opposite. */
   now?: string;
@@ -15,11 +20,20 @@ export type Question = {
 /** The id of the question for a vendor that isn't on the lead's list of needs. */
 export const USE = "use";
 
-export function questionsFor(lead: Lead, vendor: Vendor): Question[] {
-  // A yes confirms every line, so any line that applied at sign-up is now a mismatch.
-  const questions: Question[] = vendor.dealBreakers
-    .filter((d) => lead.intake.applies[d.id] === true)
-    .map((d) => ({ id: d.id, said: d.passReason, now: d.confirms, ask: "What changed?" }));
+/** Which facts rule this lead out, going by their answers. */
+export function ruledOut(vendor: Vendor, answers: Answers = {}) {
+  return vendor.dealBreakers.filter((d) => d.ruledOutBy.includes(answers[d.id]));
+}
+
+export function questionsFor(lead: Lead, vendor: Vendor, beforeHold?: Answers): Question[] {
+  // Nothing rules out someone who can say yes, so anything that did at sign-up is now a mismatch.
+  const changed = ruledOut(vendor, beforeHold);
+  const questions = vendor.dealBreakers.flatMap((d): Question[] => {
+    const question = { id: d.id, said: d.passReason, now: d.confirms, ask: "What changed?" };
+    if (lead.intake.applies[d.id] === true) return [question];
+    // Otherwise a hold would be a way to try the questions again until they pass.
+    return changed.includes(d) ? [{ ...question, beforeHold: true }] : [];
+  });
 
   if (!lead.intake.needs.includes(vendor.covers)) {
     questions.push({

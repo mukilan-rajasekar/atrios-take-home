@@ -1,16 +1,20 @@
 // Demo data. Every person, company and dollar amount here is made up.
 
-/** A reason not to take the call. Each one is a fact the lead can look up, not an opinion. */
+/**
+ * A fact that rules a lead out. It's something they can look up, not an opinion.
+ * We ask about it as a neutral question and never say which answer rules them out.
+ */
 export type DealBreaker = {
   /** Vendors that ask about the same fact share its id, so one intake answer covers them all. */
   id: string;
-  /** Finishes the sentence "Don't take this call if..." */
-  dontTakeIf: string;
-  /** Where the lead can check it. */
-  howToCheck: string;
-  /** The same fact in the lead's words, for when it's why they pass. */
+  ask: string;
+  hint?: string;
+  options: string[];
+  /** Which options rule them out. Never send this to the lead's browser. */
+  ruledOutBy: string[];
+  /** The fact in the lead's words, for when it's why they pass. */
   passReason: string;
-  /** What the lead confirms when they say yes. The vendor sees this text. */
+  /** The opposite, shown if they said something else at sign-up. */
   confirms: string;
 };
 
@@ -41,7 +45,10 @@ export type Vendor = {
   whatYouGet: string[];
   price: string;
   callMinutes: number;
+  /** What a lead's call is worth in dollars. They get it as credit: see creditFor. */
   reward: number;
+  /** Finishes "$400 in credit..." */
+  creditToward: string;
   dealBreakers: DealBreaker[];
   triggers: Trigger[];
 };
@@ -77,15 +84,17 @@ export type Intro = {
 // Facts that more than one vendor asks about.
 const notUs: DealBreaker = {
   id: "not-us",
-  dontTakeIf: "Your company isn't registered in the US",
-  howToCheck: "Check your certificate of incorporation",
+  ask: "Where is your company registered?",
+  options: ["In the US", "In another country", "It isn't registered yet"],
+  ruledOutBy: ["In another country", "It isn't registered yet"],
   passReason: "We aren't registered in the US",
   confirms: "The company is registered in the US",
 };
 const cannotSign: DealBreaker = {
   id: "cannot-sign",
-  dontTakeIf: "Nobody who can sign contracts will be on the call",
-  howToCheck: "Check who's joining. Founders and officers can usually sign",
+  ask: "What can the person joining the call do?",
+  options: ["Recommend a vendor to someone else", "Sign contracts for the company", "Collect information"],
+  ruledOutBy: ["Recommend a vendor to someone else", "Collect information"],
   passReason: "Nobody who can sign contracts would be on the call",
   confirms: "Someone who can sign contracts will be on the call",
 };
@@ -105,19 +114,24 @@ export const vendors: Vendor[] = [
     price: "$45 a month, plus $8 per person",
     callMinutes: 30,
     reward: 200,
+    creditToward: "toward your Marlow bill",
     dealBreakers: [
       notUs,
       {
         id: "no-employees",
-        dontTakeIf: "You have no US employees and no signed offer letter",
-        howToCheck: "Check your payroll. Contractors don't count",
+        ask: "How many US employees do you have?",
+        hint: "Count signed offer letters. Don't count contractors.",
+        options: ["None", "1 to 10", "More than 10"],
+        ruledOutBy: ["None"],
         passReason: "We have no US employees and no signed offer letter",
         confirms: "There is at least one US employee or signed offer letter",
       },
       {
         id: "payroll-contract",
-        dontTakeIf: "You're in a payroll contract you can't leave in the next 6 months",
-        howToCheck: "Check the end date and notice period in your contract",
+        ask: "When could you leave the payroll provider you have now?",
+        hint: "Your contract has the end date and notice period.",
+        options: ["We don't have one", "In the next 6 months", "More than 6 months from now"],
+        ruledOutBy: ["More than 6 months from now"],
         passReason: "We're in a payroll contract we can't leave in the next 6 months",
         confirms: "No payroll contract blocks a switch in the next 6 months",
       },
@@ -142,19 +156,23 @@ export const vendors: Vendor[] = [
     price: "$190 a month",
     callMinutes: 30,
     reward: 150,
+    creditToward: "toward your Tallybird bill",
     dealBreakers: [
       notUs,
       {
         id: "few-transactions",
-        dontTakeIf: "Your company has fewer than 25 transactions a month",
-        howToCheck: "Count the lines on last month's bank and card statements",
+        ask: "How many transactions did your company have last month?",
+        hint: "Count the lines on your bank and card statements.",
+        options: ["Fewer than 25", "25 to 100", "More than 100"],
+        ruledOutBy: ["Fewer than 25"],
         passReason: "We have fewer than 25 transactions a month",
         confirms: "The company has at least 25 transactions a month",
       },
       {
         id: "has-bookkeeper",
-        dontTakeIf: "Someone outside the company already does your books every month",
-        howToCheck: "Check whether you got finished books last month",
+        ask: "Who does your books every month?",
+        options: ["Someone on our team", "Someone outside the company", "Nobody"],
+        ruledOutBy: ["Someone outside the company"],
         passReason: "Someone outside the company already does our books every month",
         confirms: "Nobody outside the company does the books every month",
       },
@@ -179,18 +197,22 @@ export const vendors: Vendor[] = [
     price: "$6,000 a year, plus the audit",
     callMinutes: 30,
     reward: 175,
+    creditToward: "toward your Palisade bill",
     dealBreakers: [
       {
         id: "nobody-asked-soc2",
-        dontTakeIf: "No customer has asked you for a SOC 2 report in writing",
-        howToCheck: "Search your email and sales contracts for \"SOC 2\"",
+        ask: "Has a customer asked you for a SOC 2 report?",
+        hint: "Searching your email for \"SOC 2\" is a quick way to check.",
+        options: ["Not yet", "Yes, in conversation", "Yes, in writing"],
+        ruledOutBy: ["Not yet", "Yes, in conversation"],
         passReason: "No customer has asked us for a SOC 2 report in writing",
         confirms: "A customer has asked for a SOC 2 report in writing",
       },
       {
         id: "has-soc2",
-        dontTakeIf: "You have a SOC 2 report from the last 12 months",
-        howToCheck: "Check the date on your latest report",
+        ask: "When did you last get a SOC 2 report?",
+        options: ["Never", "In the last 12 months", "More than 12 months ago"],
+        ruledOutBy: ["In the last 12 months"],
         passReason: "We have a SOC 2 report from the last 12 months",
         confirms: "There is no SOC 2 report from the last 12 months",
       },
@@ -215,12 +237,15 @@ export const vendors: Vendor[] = [
     price: "Free to you. Insurers pay Orrin a commission",
     callMinutes: 20,
     reward: 100,
+    creditToward: "toward your first policy",
     dealBreakers: [
       notUs,
       {
         id: "no-insurance-rule",
-        dontTakeIf: "No lease, contract or investor requires you to have insurance",
-        howToCheck: "Search your lease, customer contracts and investment documents for \"insurance\"",
+        ask: "Who requires you to have business insurance?",
+        hint: "Check your lease, customer contracts and investment documents.",
+        options: ["Nobody", "A landlord, customer or investor", "More than one of those"],
+        ruledOutBy: ["Nobody"],
         passReason: "No lease, contract or investor requires us to have insurance",
         confirms: "A lease, contract or investor requires the company to have insurance",
       },
@@ -245,18 +270,23 @@ export const vendors: Vendor[] = [
     price: "$25 a month per person",
     callMinutes: 30,
     reward: 250,
+    creditToward: "toward your Cedarline bill",
     dealBreakers: [
       {
         id: "few-tickets",
-        dontTakeIf: "You get fewer than 50 customer messages a week",
-        howToCheck: "Count last week's messages in your support inbox",
+        ask: "How many customer messages did you get last week?",
+        hint: "Your support inbox should show this.",
+        options: ["Fewer than 50", "50 to 200", "More than 200"],
+        ruledOutBy: ["Fewer than 50"],
         passReason: "We get fewer than 50 customer messages a week",
         confirms: "The company gets at least 50 customer messages a week",
       },
       {
         id: "support-contract",
-        dontTakeIf: "You're in a support software contract you can't leave in the next 6 months",
-        howToCheck: "Check the end date and notice period in your contract",
+        ask: "When could you leave the support software you have now?",
+        hint: "Your contract has the end date and notice period.",
+        options: ["We don't have any", "In the next 6 months", "More than 6 months from now"],
+        ruledOutBy: ["More than 6 months from now"],
         passReason: "We're in a support software contract we can't leave in the next 6 months",
         confirms: "No support software contract blocks a switch in the next 6 months",
       },
@@ -270,6 +300,10 @@ export const vendors: Vendor[] = [
   },
 ];
 
+/** Credit costs a vendor less than cash, because it's only spent by people who buy. So it can be bigger. */
+export const CREDIT_PER_DOLLAR = 2;
+export const creditFor = (vendor: Vendor) => vendor.reward * CREDIT_PER_DOLLAR;
+
 export const leads: Lead[] = [
   {
     id: "dana",
@@ -282,7 +316,7 @@ export const leads: Lead[] = [
     },
     demo: {
       title: "A real fit",
-      tryThis: "Say yes. Every line is true for Dana, and it all matches what they said at sign-up.",
+      tryThis: "Answer the questions, then say yes. Dana has 1 to 10 US employees, no payroll provider, and can sign contracts.",
     },
   },
   {
@@ -306,7 +340,7 @@ export const leads: Lead[] = [
     demo: {
       title: "Passes, and gets a good swap",
       tryThis:
-        "Choose Not for me, then \"We already use something we're happy with\". Or say yes: payroll isn't on Theo's list of needs, so we ask what it's for and Marlow can decline.",
+        "Choose Not for me, then \"We already use something we're happy with\". Or answer the questions and say yes: payroll isn't on Theo's list of needs, so we ask what it's for and Marlow can decline.",
     },
   },
   {
@@ -329,7 +363,7 @@ export const leads: Lead[] = [
     demo: {
       title: "Passes, and nothing fits",
       tryThis:
-        "Choose Not for me, then \"We have no US employees and no signed offer letter\". Or say yes anyway: it doesn't match sign-up, so we ask what changed and Marlow can decline.",
+        "Answer \"None\" for US employees, which is true, then choose Not for me. Or claim 1 to 10 and say yes: it doesn't match sign-up, so we ask what changed and Marlow can decline.",
     },
   },
   {
@@ -350,7 +384,7 @@ export const leads: Lead[] = [
     demo: {
       title: "Payroll contract renews in about 14 months",
       tryThis:
-        "Choose Not now, pick the renewal and enter a date 14 months from today. It's too far away to hold. Or say yes: the contract doesn't match sign-up, so we ask what changed and Marlow can decline.",
+        "Choose Not now, pick the renewal and enter a date 14 months from today. It's too far away to hold. Or say you could leave your provider sooner and choose yes: it doesn't match sign-up, so we ask what changed and Marlow can decline.",
     },
   },
   {
@@ -363,9 +397,9 @@ export const leads: Lead[] = [
       applies: { "not-us": false, "no-employees": false, "payroll-contract": false, "cannot-sign": false },
     },
     demo: {
-      title: "Only here for the money, and says yes anyway",
+      title: "Only here for the money",
       tryThis:
-        "Say yes. Every line is true, but Jules listed no needs at sign-up, so we ask what they'd use it for. Marlow sees the answer, but not who it is, and can decline.",
+        "Look at the reward first: it's credit with a vendor Jules has no use for, so there's little reason to come. If Jules says yes anyway, we ask what they'd use it for, and Marlow can decline without seeing who it is.",
     },
   },
 ];
@@ -412,6 +446,7 @@ export const intros: Intro[] = [
 export const otherReasons = [
   { id: "happy", label: "We already use something we're happy with" },
   { id: "no-need", label: "This isn't a problem we have" },
+  { id: "other", label: "It's not right for us for another reason" },
 ];
 
 export function getIntro(id: string) {
@@ -421,7 +456,7 @@ export function getIntro(id: string) {
   return intro && lead && vendor ? { intro, lead, vendor } : null;
 }
 
-/** Everything a lead can pick as the reason they're passing. */
+/** Every reason someone can pass. The lead only picks from otherReasons. The rest come from their answers. */
 export function passReasons(vendor: Vendor) {
   return [...vendor.dealBreakers.map((d) => ({ id: d.id, label: d.passReason })), ...otherReasons];
 }

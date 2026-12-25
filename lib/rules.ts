@@ -1,8 +1,8 @@
 // The rules for the three answers. No saving, no screens and no clock in here,
 // so each rule can be tested by passing in a date.
 
-import { passReasons, type Intro, type Lead, type Vendor } from "./data.ts";
-import { questionsFor, type Question } from "./signup-check.ts";
+import { creditFor, passReasons, type Intro, type Lead, type Vendor } from "./data.ts";
+import { questionsFor, ruledOut, type Answers, type Question } from "./signup-check.ts";
 
 /** How long a hold lasts when the event has no known date. */
 export const HOLD_MONTHS = 6;
@@ -13,6 +13,10 @@ export const MAX_HOLD_MONTHS = 12;
 
 /** What we save for one intro. Dates are ISO strings. */
 export type Saved = {
+  /** The lead's answers to the vendor's questions. They're final, except that a hold asks again. */
+  answers?: Answers;
+  /** Their answers before the hold, so we can see what changed. */
+  beforeHold?: Answers;
   /** Set when the lead says "not now", and kept if they answer later. "date" is a day, like 2027-09-23. */
   hold?: { trigger: string; date?: string; since: string; until: string };
   /** Yes or not for me. A yes can still change before the call. */
@@ -23,8 +27,8 @@ export type Saved = {
   nameWasShown?: true;
 };
 
-/** Something in a yes that didn't match sign-up, with the lead's explanation. */
-export type Explained = { id: string; said: string; now?: string; why: string };
+/** Something in a yes that didn't match what they said before, with the lead's explanation. */
+export type Explained = { id: string; beforeHold?: true; said: string; now?: string; why: string };
 /**
  * A yes that doesn't match sign-up waits here until the vendor accepts or declines it.
  * The ref is random, so the vendor's page can point to it without giving away who it is.
@@ -37,7 +41,7 @@ export const MAX_EXPLANATION = 300;
 export type Status = "open" | "held" | "expired" | "checking" | "yes" | "declined" | "not_for_me";
 
 export type Choice =
-  | { kind: "yes"; confirmedIds: string[]; explanations?: Record<string, string> }
+  | { kind: "yes"; explanations?: Record<string, string> }
   | { kind: "not_now"; triggerId: string; date?: string }
   | { kind: "not_for_me"; reasonId: string };
 
@@ -53,13 +57,14 @@ export function statusOf(saved: Saved, now: Date): Status {
   return now < new Date(saved.hold.until) ? "held" : "expired";
 }
 
-/** What the lead can pick right now. */
-export function optionsFor(saved: Saved, now: Date): Choice["kind"][] {
+/** What the lead can pick right now. They can't say yes until they've answered, or if an answer rules them out. */
+export function optionsFor(vendor: Vendor, saved: Saved, now: Date): Choice["kind"][] {
+  const yes: Choice["kind"][] = saved.answers && !ruledOut(vendor, saved.answers).length ? ["yes"] : [];
   switch (statusOf(saved, now)) {
     case "open":
-      return ["yes", "not_now", "not_for_me"];
+      return [...yes, "not_now", "not_for_me"];
     case "held":
-      return ["yes", "not_for_me"];
+      return [...yes, "not_for_me"];
     case "checking":
     case "yes":
       // Until the call happens they can back out, but each intro only gets one hold.
@@ -69,9 +74,9 @@ export function optionsFor(saved: Saved, now: Date): Choice["kind"][] {
   }
 }
 
-/** What gets paid once the call happens. No call, no pay, including when the vendor declines. */
+/** What gets paid once the call happens: credit for the lead, cash for the tastemaker. No call, no pay, including when the vendor declines. */
 export function payout(intro: Intro, vendor: Vendor, saved: Saved, now: Date) {
-  return statusOf(saved, now) === "yes" ? { leadGets: vendor.reward, paidForIntro: intro.tastemaker } : null;
+  return statusOf(saved, now) === "yes" ? { leadGets: creditFor(vendor), paidForIntro: intro.tastemaker } : null;
 }
 
 /** Same day of the month, or the last day if that month is shorter (Aug 31 becomes Feb 28). */
@@ -83,13 +88,27 @@ export function addMonths(date: Date, months: number): Date {
   return result;
 }
 
+/** Saves the lead's answers to the vendor's questions. */
+export function answerQuestions(vendor: Vendor, saved: Saved, answers: Answers, now: Date): Result {
+  if (!["open", "held"].includes(statusOf(saved, now))) return no("There's nothing to answer on this intro.");
+  // Otherwise people could keep trying until they find the answers that work.
+  if (saved.answers) return no("You already answered these.");
+  const picked = vendor.dealBreakers.map((d) => [d.id, answers[d.id]] as const);
+  if (!vendor.dealBreakers.every((d) => d.options.includes(answers[d.id]))) return no("Answer every question.");
+  return { ok: true, saved: { ...saved, answers: Object.fromEntries(picked) } };
+}
+
 /** Applies the lead's choice, or explains why it isn't allowed. */
 export function choose(lead: Lead, vendor: Vendor, saved: Saved, choice: Choice, now: Date): Result {
   const status = statusOf(saved, now);
   if (status === "expired") return no("This hold has expired, so the offer is closed.");
   if (status === "not_for_me") return no("You already passed on this intro.");
   if (status === "declined") return no("The vendor turned this call down, so the offer is closed.");
-  if (!optionsFor(saved, now).includes(choice.kind)) {
+  if (choice.kind === "yes" && (status === "open" || status === "held")) {
+    if (!saved.answers) return no("Answer the questions first.");
+    if (ruledOut(vendor, saved.answers).length) return no("Your answers rule this call out for now.");
+  }
+  if (!optionsFor(vendor, saved, now).includes(choice.kind)) {
     return no(choice.kind === "not_now" ? "You can only hold an intro once." : "You already said yes.");
   }
 
@@ -97,24 +116,21 @@ export function choose(lead: Lead, vendor: Vendor, saved: Saved, choice: Choice,
   const nameWasShown = saved.nameWasShown || status === "yes" ? { nameWasShown: true as const } : {};
 
   if (choice.kind === "yes") {
-    // A yes only counts if every fact is confirmed.
-    if (!vendor.dealBreakers.every((d) => choice.confirmedIds.includes(d.id))) {
-      return no("Confirm every line to take the call. If one isn't true, pick another answer.");
-    }
-    // If it doesn't match what they said at sign-up, they have to say why.
-    const questions = questionsFor(lead, vendor);
-    const explained = questions.map(({ id, said, now }) => ({
+    // If it doesn't match what they said before, they have to say why.
+    const questions = questionsFor(lead, vendor, saved.beforeHold);
+    const explained = questions.map(({ id, beforeHold, said, now }) => ({
       id,
+      ...(beforeHold && { beforeHold }),
       said,
       now,
       why: (choice.explanations?.[id] ?? "").trim().slice(0, MAX_EXPLANATION),
     }));
     if (explained.some((e) => !e.why)) {
-      return { ...no("This doesn't match what you told us when you signed up. Answer below to continue."), questions };
+      return { ...no("This doesn't match what you told us before. Answer below to continue."), questions };
     }
     const check = explained.length ? { ref: crypto.randomUUID() } : undefined;
-    // Save the wording itself, so the vendor always sees exactly what the lead agreed to.
-    const confirmed = vendor.dealBreakers.map((d) => d.confirms);
+    // Save the wording itself, so the vendor always sees exactly what the lead was asked.
+    const confirmed = vendor.dealBreakers.map((d) => `${d.ask} ${saved.answers![d.id]}`);
     return { ok: true, saved: { ...saved, answer: { kind: "yes", confirmed, explained, check, at } } };
   }
 
@@ -122,10 +138,12 @@ export function choose(lead: Lead, vendor: Vendor, saved: Saved, choice: Choice,
     const trigger = vendor.triggers.find((t) => t.id === choice.triggerId);
     if (!trigger) return no("Pick what you're waiting for.");
     const hold = { trigger: trigger.label, since: at };
-    // Saving only the hold drops an earlier yes, along with the facts it confirmed.
+    // Things change while they wait, so they answer again when they come back.
+    const beforeHold = saved.answers && { beforeHold: saved.answers };
+    // Leaving out the answer drops an earlier yes, along with what the vendor could see.
     if (!trigger.hasDate) {
       const until = endOfDay(addMonths(now, HOLD_MONTHS)).toISOString();
-      return { ok: true, saved: { hold: { ...hold, until }, ...nameWasShown } };
+      return { ok: true, saved: { hold: { ...hold, until }, ...beforeHold, ...nameWasShown } };
     }
 
     const date = parseDay(choice.date);
@@ -137,10 +155,12 @@ export function choose(lead: Lead, vendor: Vendor, saved: Saved, choice: Choice,
     const after = new Date(date);
     after.setDate(after.getDate() + DAYS_AFTER_DATE);
     const until = endOfDay(after) < latest ? endOfDay(after) : latest;
-    return { ok: true, saved: { hold: { ...hold, date: choice.date, until: until.toISOString() }, ...nameWasShown } };
+    return { ok: true, saved: { hold: { ...hold, date: choice.date, until: until.toISOString() }, ...beforeHold, ...nameWasShown } };
   }
 
-  const reason = passReasons(vendor).find((r) => r.id === choice.reasonId);
+  // If an answer ruled them out, that's the reason, and they don't have to pick one.
+  const reasonId = ruledOut(vendor, saved.answers)[0]?.id ?? choice.reasonId;
+  const reason = passReasons(vendor).find((r) => r.id === reasonId);
   if (!reason) return no("Pick a reason.");
   return { ok: true, saved: { ...saved, ...nameWasShown, answer: { kind: "not_for_me", reasonId: reason.id, reason: reason.label, at } } };
 }

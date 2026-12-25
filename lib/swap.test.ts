@@ -2,9 +2,10 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { answersThatFit } from "./answers-that-fit.ts";
 import { getIntro, vendors, type Lead, type Vendor } from "./data.ts";
 import { choose, payout, type Saved } from "./rules.ts";
-import { allIntros, checkVendors, findIntro, findSwap } from "./swap.ts";
+import { allIntros, findIntro, findSwap, vendorsThatFit } from "./swap.ts";
 
 const now = new Date(2026, 11, 23, 12);
 const { intro, lead: theo, vendor: marlow } = getIntro("theo-marlow")!;
@@ -61,6 +62,17 @@ test("the reason for passing beats what they said at intake", () => {
   assert.equal(swapFor(theo, "cannot-sign"), undefined);
 });
 
+test("their new answers count too, but can't clear what they said at sign-up", () => {
+  const fit = (lead: Lead, answers: Record<string, string>) =>
+    vendorsThatFit(lead, marlow, "happy", vendors, answers).map((v) => v.id);
+  const good = answersThatFit(marlow);
+  const { "cannot-sign": _, ...unknown } = theo.intake.applies;
+  assert.deepEqual(fit(withIntake(["security"], unknown), {}), []);
+  assert.deepEqual(fit(withIntake(["security"], unknown), good), ["palisade"]);
+  assert.deepEqual(fit(theo, { ...good, "cannot-sign": "Collect information" }), []);
+  assert.deepEqual(fit(withIntake(["security"], { ...theo.intake.applies, "cannot-sign": true }), good), []);
+});
+
 test("a swap never pays more than the original", () => {
   // Support is Theo's most urgent need, but Cedarline pays $250.
   assert.equal(theo.intake.needs[0], "support");
@@ -94,7 +106,7 @@ test("never the same vendor, or another of a kind they don't want", () => {
   const list = [marlow, otherPayroll];
   assert.equal(swapFor(lead, "happy", list), undefined);
   assert.equal(swapFor(lead, "no-need", list), undefined);
-  assert.ok(!checkVendors(lead, marlow, "happy", list).some((c) => c.vendor.id === "marlow"));
+  assert.ok(!vendorsThatFit(lead, marlow, "other", list).some((v) => v.id === "marlow"));
 });
 
 test("only one swap", () => {
@@ -116,7 +128,7 @@ test("a swap pays only if they take that call", () => {
   const swap = findIntro("theo-marlow-swap", { "theo-marlow": passOn(marlow, "happy") })!;
   assert.equal(payout(intro, marlow, passOn(marlow, "happy"), now), null);
   assert.equal(payout(swap.intro, swap.vendor, {}, now), null);
-  const yes = choose(swap.lead, swap.vendor, {}, { kind: "yes", confirmedIds: swap.vendor.dealBreakers.map((d) => d.id) }, now);
+  const yes = choose(swap.lead, swap.vendor, { answers: answersThatFit(swap.vendor) }, { kind: "yes" }, now);
   assert.ok(yes.ok);
-  assert.deepEqual(payout(swap.intro, swap.vendor, yes.saved, now), { leadGets: 175, paidForIntro: "Renee Castillo" });
+  assert.deepEqual(payout(swap.intro, swap.vendor, yes.saved, now), { leadGets: 350, paidForIntro: "Renee Castillo" });
 });

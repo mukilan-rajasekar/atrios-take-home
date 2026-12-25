@@ -2,6 +2,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { answersThatFit } from "./answers-that-fit.ts";
 import { getIntro } from "./data.ts";
 import { choose, decide, optionsFor, payout, statusOf, type Choice, type Saved } from "./rules.ts";
 import { questionsFor } from "./signup-check.ts";
@@ -11,10 +12,9 @@ import { vendorView } from "./vendor-view.ts";
 const now = new Date(2026, 11, 23, 12);
 type Found = NonNullable<ReturnType<typeof getIntro>>;
 
-/** Checks every box, like someone gaming it would. */
+/** Gives the answers that work, like someone gaming it would. */
 function sayYes({ lead, vendor }: Found, explanations?: Record<string, string>, saved: Saved = {}) {
-  const confirmedIds = vendor.dealBreakers.map((d) => d.id);
-  return choose(lead, vendor, saved, { kind: "yes", confirmedIds, explanations }, now);
+  return choose(lead, vendor, { ...saved, answers: answersThatFit(vendor) }, { kind: "yes", explanations }, now);
 }
 function assertAsked(found: Found, ids: string[]) {
   const result = sayYes(found);
@@ -141,7 +141,7 @@ test("accepting shows who it is, and the call gets paid", () => {
   const [call] = see(priya, accepted).calls;
   assert.equal(call.name, "Priya Raman");
   assert.equal(call.explained[0].why, "Hired");
-  assert.equal(payout(priya.intro, priya.vendor, accepted, now)?.leadGets, 200);
+  assert.equal(payout(priya.intro, priya.vendor, accepted, now)?.leadGets, 400);
 });
 
 test("declining pays nobody, never shows who it was, and is final", () => {
@@ -150,7 +150,7 @@ test("declining pays nobody, never shows who it was, and is final", () => {
   assertHidden(priya, declined);
   assert.equal(see(priya, declined).declined, 1);
   assert.equal(payout(priya.intro, priya.vendor, declined, now), null);
-  assert.deepEqual(optionsFor(declined, now), []);
+  assert.deepEqual(optionsFor(priya.vendor, declined, now), []);
   assert.ok(!decide(declined, "accepted", now).ok);
 });
 

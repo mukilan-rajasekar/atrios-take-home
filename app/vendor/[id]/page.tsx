@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { vendors } from "@/lib/data";
+import { creditFor, vendors } from "@/lib/data";
 import { decideYes } from "@/app/actions";
 import { Mismatches } from "@/app/mismatches";
 import { formatDate } from "@/lib/format";
@@ -31,6 +31,10 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
         <p className="muted">Intros for</p>
         <h1>{vendor.name}</h1>
         <p>You see a lead&apos;s name, company and who introduced them once a call is on.</p>
+        <p>
+          Each lead who takes a call gets ${creditFor(vendor)} in credit {vendor.creditToward}. The credit costs you
+          nothing unless they buy.
+        </p>
       </header>
 
       <section>
@@ -45,7 +49,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
               {call.about}. Introduced by {call.tastemaker}.
             </p>
             {call.waitedFor && <p>Came back after waiting for: &quot;{call.waitedFor}&quot;</p>}
-            <p>{call.name} confirmed:</p>
+            <p>{call.name} answered:</p>
             <ul className="checks">
               {call.confirmed.map((fact) => (
                 <li key={fact}>{fact}</li>
@@ -58,7 +62,7 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
 
       {toCheck.length > 0 && (
         <section>
-          <h2>Yes, but it doesn&apos;t match sign-up ({toCheck.length})</h2>
+          <h2>Yes, but it doesn&apos;t match what they said before ({toCheck.length})</h2>
           <p>Accept to see who it is and take the call. If you decline, nobody is paid.</p>
           {toCheck.map((lead) => (
             <article key={lead.ref} className="result held">

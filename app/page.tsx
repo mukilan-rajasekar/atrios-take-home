@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { intros, vendors } from "@/lib/data";
+import { creditFor, intros, vendors } from "@/lib/data";
 import { statusOf, type Status } from "@/lib/rules";
 import { loadAll } from "@/lib/store";
 import { findIntro, swapId } from "@/lib/swap";
@@ -62,7 +62,7 @@ export default async function Home() {
         <ul>
           {vendors.map((v) => (
             <li key={v.id}>
-              <Link href={`/vendor/${v.id}`}>{v.name}</Link>, ${v.reward} reward
+              <Link href={`/vendor/${v.id}`}>{v.name}</Link>, ${creditFor(v)} in credit for a call
             </li>
           ))}
         </ul>
@@ -71,7 +71,7 @@ export default async function Home() {
       <section>
         <h2>Does it work?</h2>
         <p>
-          We ran 1,000 made-up leads through today&apos;s rules and the new ones. <Link href="/results">See the results</Link>
+          We ran made-up leads through today&apos;s rules, our first version and this one. <Link href="/results">See the results</Link>
         </p>
       </section>
 

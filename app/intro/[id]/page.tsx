@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { needs, passReasons, type Lead, type Vendor } from "@/lib/data";
+import { creditFor, needs, otherReasons, type Lead, type Vendor } from "@/lib/data";
 import { DAYS_AFTER_DATE, HOLD_MONTHS, MAX_HOLD_MONTHS, optionsFor, payout, statusOf } from "@/lib/rules";
 import { formatDate, lowerFirst } from "@/lib/format";
+import { ruledOut } from "@/lib/signup-check";
 import { loadAll } from "@/lib/store";
-import { checkVendors, findIntro, findSwap, rankOf, swapId } from "@/lib/swap";
+import { findIntro, findSwap, rankOf, swapId } from "@/lib/swap";
 import { Mismatches } from "@/app/mismatches";
 import { resetIntro } from "@/app/actions";
 import { Choices } from "./choices";
+import { Questions } from "./questions";
 
 export default async function IntroPage({ params }: { params: Promise<{ id: string }> }) {
   await connection(); // Always read the latest saved answer.
@@ -21,8 +23,11 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
   const saved = answers[id] ?? {};
   const now = new Date();
   const status = statusOf(saved, now);
-  const options = optionsFor(saved, now);
-  const reward = `$${vendor.reward}`;
+  const options = optionsFor(vendor, saved, now);
+  const waiting = status === "open" || status === "held";
+  const needsAnswers = waiting && !saved.answers;
+  const blocked = ruledOut(vendor, saved.answers).length > 0;
+  const credit = `$${creditFor(vendor)} in credit`;
   const paid = payout(intro, vendor, saved, now);
   const swap = findSwap(intro, lead, vendor, saved);
   // Don't claim a vendor never saw a name that was shown during an earlier yes.
@@ -40,7 +45,11 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <p className="lead">{vendor.oneLiner}</p>
         <p>
           Atrios sets up calls between companies and vendors through people who know both. Vendors pay to meet companies
-          that might need them, so you get {reward} for your time, whether or not you buy.
+          that might need them. For taking the call, you get{" "}
+          <strong>
+            {credit} {vendor.creditToward}
+          </strong>
+          . It&apos;s yours whether or not you buy, but it only works there. You can&apos;t sell it or turn it into cash.
         </p>
         <p>
           {intro.swappedFrom
@@ -53,7 +62,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <section id="answer" className="result held" role="status">
           <h2>Waiting for {vendor.name} to accept</h2>
           <p>
-            Your yes doesn&apos;t match what you told us at sign-up, so they decide whether to take the call. They see
+            Your yes doesn&apos;t match what you told us before, so they decide whether to take the call. They see
             &quot;{lead.about}&quot; and this:
           </p>
           <Mismatches explained={saved.answer.explained} />
@@ -61,7 +70,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
             {hidden} {saved.nameWasShown ? "They'll see it again" : "They'll see that"} only if they accept.
           </p>
           <p>
-            If they accept and the call happens, you get {reward} and {intro.tastemaker} gets paid. If they decline, nobody
+            If they accept and the call happens, you get {credit} and {intro.tastemaker} gets paid. If they decline, nobody
             is paid. You can change your answer any time before the call.
           </p>
         </section>
@@ -70,7 +79,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
       {status === "declined" && (
         <section id="answer" className="result" role="status">
           <h2>{vendor.name} turned this call down</h2>
-          <p>Your yes didn&apos;t match what you told us at sign-up. Nobody is paid, because there&apos;s no call.</p>
+          <p>Your yes didn&apos;t match what you told us before. Nobody is paid, because there&apos;s no call.</p>
           <p>{hidden}</p>
         </section>
       )}
@@ -79,12 +88,12 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <section id="answer" className="result yes" role="status">
           <h2>You&apos;re taking the call</h2>
           <p>
-            After the call, you get ${paid.leadGets} and {paid.paidForIntro} gets paid for the intro. You can change your answer any
+            After the call, you get ${paid.leadGets} in credit {vendor.creditToward}, and {paid.paidForIntro} gets paid for the intro. You can change your answer any
             time before then.
           </p>
           <h3>What {vendor.name} sees</h3>
           <p>
-            Your name, your company, that {intro.tastemaker} introduced you, and that you confirmed:
+            Your name, your company, that {intro.tastemaker} introduced you, and your answers:
           </p>
           <ul className="checks">
             {saved.answer.confirmed.map((fact) => (
@@ -106,7 +115,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
             <li>
               {vendor.name} sees &quot;{lead.about}&quot; and what you&apos;re waiting for. {hidden}
             </li>
-            <li>Your {reward} is held. You get it after the call, not before.</li>
+            <li>Your {credit} is held. You get it after the call, not before.</li>
             <li>{intro.tastemaker} keeps credit while you wait, and gets paid if the call happens.</li>
             <li>
               If you don&apos;t come back by {formatDate(saved.hold.until)}, the offer and the credit both end.
@@ -119,7 +128,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <section id="answer" className="result" role="status">
           <h2>This hold expired on {formatDate(saved.hold.until)}</h2>
           <p>
-            The {reward} is no longer available, and {intro.tastemaker}&apos;s credit
+            The {credit} is no longer available, and {intro.tastemaker}&apos;s credit
             has ended.
           </p>
         </section>
@@ -128,9 +137,9 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
       {saved.answer?.kind === "not_for_me" && (
         <section id="answer" className="result" role="status">
           <h2>You passed on this one</h2>
-          <p>Your reason: {lowerFirst(saved.answer.reason)}.</p>
+          <p>{blocked ? "One of your answers ruled this out." : `Your reason: ${lowerFirst(saved.answer.reason)}.`}</p>
           <p>
-            {vendor.name} sees &quot;{lead.about}&quot; and that reason. {hidden}
+            {vendor.name} sees &quot;{lead.about}&quot; and {blocked ? "that answer" : "that reason"}. {hidden}
           </p>
           <p>
             Nobody is paid, because there was no call.
@@ -147,29 +156,15 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
           <h2>A better fit: {swap.name}</h2>
           <p>{swap.oneLiner}</p>
           <h3>Why we picked it</h3>
-          <Why lead={lead} vendor={swap} maxReward={vendor.reward} />
+          <Why lead={lead} vendor={swap} original={vendor} />
           <p>
-            You get ${swap.reward} only if you take their call, and {intro.tastemaker} still gets paid for it. You get one
+            You get ${creditFor(swap)} in credit {swap.creditToward} only if you take their call, and {intro.tastemaker} still gets paid for it. You get one
             swap.
           </p>
           <Link href={`/intro/${swapId(id)}`} className="submit">
             See the {swap.name} offer
           </Link>
         </section>
-      )}
-
-      {saved.answer?.kind === "not_for_me" && !intro.swappedFrom && (
-        <details>
-          <summary>How we checked the other vendors</summary>
-          <ul>
-            {checkVendors(lead, vendor, saved.answer.reasonId).map((c) => (
-              <li key={c.vendor.id}>
-                <strong>{c.vendor.name}:</strong> {c.why}
-                {c.fits && c.vendor.id !== swap?.id && " It's lower on your list than the one we picked."}
-              </li>
-            ))}
-          </ul>
-        </details>
       )}
 
       <section>
@@ -181,20 +176,6 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         </ul>
         <p>{vendor.price}</p>
       </section>
-
-      {options.length > 0 && (
-        <section>
-          <h2>Don&apos;t take this call if...</h2>
-          <ul className="crosses">
-            {vendor.dealBreakers.map((d) => (
-              <li key={d.id}>
-                {d.dontTakeIf}
-                <span className="muted">{d.howToCheck}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       <section>
         <h2>{intro.swappedFrom ? "Why we picked this one" : "Why you got this intro"}</h2>
@@ -211,12 +192,37 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         )}
       </section>
 
-      {options.length > 0 && (
+      {needsAnswers && (
         <section>
-          <h2>{status === "open" ? "Your answer" : status === "held" ? "Ready to decide?" : "Need to change your answer?"}</h2>
-          {(status === "open" || status === "held") && (
+          <h2>{status === "held" ? "Ready to take the call?" : "First, a few questions"}</h2>
+          <p>
+            {status === "held"
+              ? "Things may have changed while you waited, so answer these again to say yes."
+              : `They check that this call is worth your time. To take it, answer them first.`}
+          </p>
+          <Questions
+            introId={id}
+            vendorName={vendor.name}
+            questions={vendor.dealBreakers.map(({ id, ask, hint, options }) => ({ id, ask, hint, options }))}
+          />
+        </section>
+      )}
+
+      {options.length > 0 && (
+        <section id="choose" className="target">
+          {waiting && blocked && (
+            <div className="result held" role="status">
+              <h2>This call isn&apos;t a fit right now</h2>
+              <p>
+                Something in your answers rules it out, so you can&apos;t say yes. {status === "open" && "You can hold it if that's going to change. "}
+                We don&apos;t say which answer it was, so nobody can work out what to say.
+              </p>
+            </div>
+          )}
+          <h2>{needsAnswers ? "Already know it's not right?" : status === "open" ? "Your answer" : status === "held" ? "Ready to decide?" : "Need to change your answer?"}</h2>
+          {waiting && !needsAnswers && !blocked && (
             <p>
-              {reward} for a {vendor.callMinutes}-minute call, paid after it happens.
+              {credit} for a {vendor.callMinutes}-minute call, added after it happens.
             </p>
           )}
           <p>
@@ -225,12 +231,12 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
               : `${vendor.name} sees your name, company and who introduced you only once a call is on. Until then they see "${lead.about}".`}
           </p>
           <Choices
-            key={status} // Close any open form once an answer is saved.
+            key={`${status}${needsAnswers}`} // Close any open form once an answer is saved.
             introId={id}
             held={status === "held"}
-            facts={vendor.dealBreakers.map((d) => ({ id: d.id, label: d.confirms }))}
             triggers={vendor.triggers}
-            reasons={passReasons(vendor)}
+            reasons={otherReasons}
+            ruledOut={blocked}
             options={options}
             holdRules={{ months: HOLD_MONTHS, daysAfter: DAYS_AFTER_DATE, maxMonths: MAX_HOLD_MONTHS }}
             vendorName={vendor.name}
@@ -263,17 +269,17 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
 }
 
 /** Why this vendor was picked as the swap. */
-function Why({ lead, vendor, maxReward }: { lead: Lead; vendor: Vendor; maxReward?: number }) {
+function Why({ lead, vendor, original }: { lead: Lead; vendor: Vendor; original?: Vendor }) {
   return (
     <ul className="checks">
       <li>
         You told us you need {needs[vendor.covers]}. It&apos;s {rankOf(lead, vendor)} on your list
         {rankOf(lead, vendor) !== "first" && ", and we couldn't offer anything above it"}.
       </li>
-      <li>From what you told us, none of its &quot;don&apos;t take this call if&quot; lines apply to you.</li>
-      {maxReward && (
+      <li>Nothing you&apos;ve told us so far rules it out.</li>
+      {original && (
         <li>
-          Its reward is ${vendor.reward}. A swap never pays more than the original, which was ${maxReward}.
+          It pays ${creditFor(vendor)} in credit. A swap never pays more than the original, which was ${creditFor(original)}.
         </li>
       )}
     </ul>
