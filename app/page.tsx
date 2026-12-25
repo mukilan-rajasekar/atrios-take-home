@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { creditFor, intros, vendors } from "@/lib/data";
+import { intros, vendors } from "@/lib/data";
 import { statusOf, type Status } from "@/lib/rules";
 import { loadAll } from "@/lib/store";
 import { findIntro, swapId } from "@/lib/swap";
@@ -62,7 +62,7 @@ export default async function Home() {
         <ul>
           {vendors.map((v) => (
             <li key={v.id}>
-              <Link href={`/vendor/${v.id}`}>{v.name}</Link>, ${creditFor(v)} in credit for a call
+              <Link href={`/vendor/${v.id}`}>{v.name}</Link>, ${v.reward} reward
             </li>
           ))}
         </ul>

@@ -147,13 +147,13 @@ test("only a yes leads to a payment", () => {
   assert.equal(payout(intro, vendor, held, now), null);
   assert.equal(payout(intro, vendor, held, new Date(2027, 6, 1)), null);
   assert.equal(payout(intro, vendor, pick({}, pass), now), null);
-  assert.deepEqual(payout(intro, vendor, pick({}, sayYes), now), { leadGets: 400, paidForIntro: "Sam Ortega" });
+  assert.deepEqual(payout(intro, vendor, pick({}, sayYes), now), { leadGets: 200, paidForIntro: "Sam Ortega" });
 });
 
-test("waiting pays the same credit, to the same tastemaker", () => {
+test("waiting pays the same reward, to the same tastemaker", () => {
   const later = new Date(2027, 3, 1);
   const yes = pick(pick({}, waitForFunding), sayYes, later);
-  assert.deepEqual(payout(intro, vendor, yes, later), { leadGets: 400, paidForIntro: "Sam Ortega" });
+  assert.deepEqual(payout(intro, vendor, yes, later), { leadGets: 200, paidForIntro: "Sam Ortega" });
 });
 
 test("taking back a yes takes back the payment", () => {

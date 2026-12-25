@@ -130,5 +130,5 @@ test("a swap pays only if they take that call", () => {
   assert.equal(payout(swap.intro, swap.vendor, {}, now), null);
   const yes = choose(swap.lead, swap.vendor, { answers: answersThatFit(swap.vendor) }, { kind: "yes" }, now);
   assert.ok(yes.ok);
-  assert.deepEqual(payout(swap.intro, swap.vendor, yes.saved, now), { leadGets: 350, paidForIntro: "Renee Castillo" });
+  assert.deepEqual(payout(swap.intro, swap.vendor, yes.saved, now), { leadGets: 175, paidForIntro: "Renee Castillo" });
 });

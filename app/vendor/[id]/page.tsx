@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { creditFor, vendors } from "@/lib/data";
+import { vendors } from "@/lib/data";
 import { decideYes } from "@/app/actions";
 import { Mismatches } from "@/app/mismatches";
 import { formatDate } from "@/lib/format";
@@ -31,10 +31,6 @@ export default async function VendorPage({ params }: { params: Promise<{ id: str
         <p className="muted">Intros for</p>
         <h1>{vendor.name}</h1>
         <p>You see a lead&apos;s name, company and who introduced them once a call is on.</p>
-        <p>
-          Each lead who takes a call gets ${creditFor(vendor)} in credit {vendor.creditToward}. The credit costs you
-          nothing unless they buy.
-        </p>
       </header>
 
       <section>

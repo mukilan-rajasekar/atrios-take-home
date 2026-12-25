@@ -1,7 +1,7 @@
 // The rules for the three answers. No saving, no screens and no clock in here,
 // so each rule can be tested by passing in a date.
 
-import { creditFor, passReasons, type Intro, type Lead, type Vendor } from "./data.ts";
+import { passReasons, type Intro, type Lead, type Vendor } from "./data.ts";
 import { questionsFor, ruledOut, type Answers, type Question } from "./signup-check.ts";
 
 /** How long a hold lasts when the event has no known date. */
@@ -74,9 +74,9 @@ export function optionsFor(vendor: Vendor, saved: Saved, now: Date): Choice["kin
   }
 }
 
-/** What gets paid once the call happens: credit for the lead, cash for the tastemaker. No call, no pay, including when the vendor declines. */
+/** What gets paid once the call happens. No call, no pay, including when the vendor declines. */
 export function payout(intro: Intro, vendor: Vendor, saved: Saved, now: Date) {
-  return statusOf(saved, now) === "yes" ? { leadGets: creditFor(vendor), paidForIntro: intro.tastemaker } : null;
+  return statusOf(saved, now) === "yes" ? { leadGets: vendor.reward, paidForIntro: intro.tastemaker } : null;
 }
 
 /** Same day of the month, or the last day if that month is shorter (Aug 31 becomes Feb 28). */

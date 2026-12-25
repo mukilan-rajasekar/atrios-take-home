@@ -45,10 +45,7 @@ export type Vendor = {
   whatYouGet: string[];
   price: string;
   callMinutes: number;
-  /** What a lead's call is worth in dollars. They get it as credit: see creditFor. */
   reward: number;
-  /** Finishes "$400 in credit..." */
-  creditToward: string;
   dealBreakers: DealBreaker[];
   triggers: Trigger[];
 };
@@ -114,7 +111,6 @@ export const vendors: Vendor[] = [
     price: "$45 a month, plus $8 per person",
     callMinutes: 30,
     reward: 200,
-    creditToward: "toward your Marlow bill",
     dealBreakers: [
       notUs,
       {
@@ -156,7 +152,6 @@ export const vendors: Vendor[] = [
     price: "$190 a month",
     callMinutes: 30,
     reward: 150,
-    creditToward: "toward your Tallybird bill",
     dealBreakers: [
       notUs,
       {
@@ -197,7 +192,6 @@ export const vendors: Vendor[] = [
     price: "$6,000 a year, plus the audit",
     callMinutes: 30,
     reward: 175,
-    creditToward: "toward your Palisade bill",
     dealBreakers: [
       {
         id: "nobody-asked-soc2",
@@ -237,7 +231,6 @@ export const vendors: Vendor[] = [
     price: "Free to you. Insurers pay Orrin a commission",
     callMinutes: 20,
     reward: 100,
-    creditToward: "toward your first policy",
     dealBreakers: [
       notUs,
       {
@@ -270,7 +263,6 @@ export const vendors: Vendor[] = [
     price: "$25 a month per person",
     callMinutes: 30,
     reward: 250,
-    creditToward: "toward your Cedarline bill",
     dealBreakers: [
       {
         id: "few-tickets",
@@ -299,10 +291,6 @@ export const vendors: Vendor[] = [
     ],
   },
 ];
-
-/** Credit costs a vendor less than cash, because it's only spent by people who buy. So it can be bigger. */
-export const CREDIT_PER_DOLLAR = 2;
-export const creditFor = (vendor: Vendor) => vendor.reward * CREDIT_PER_DOLLAR;
 
 export const leads: Lead[] = [
   {
@@ -397,9 +385,9 @@ export const leads: Lead[] = [
       applies: { "not-us": false, "no-employees": false, "payroll-contract": false, "cannot-sign": false },
     },
     demo: {
-      title: "Only here for the money",
+      title: "Only here for the money, and says yes anyway",
       tryThis:
-        "Look at the reward first: it's credit with a vendor Jules has no use for, so there's little reason to come. If Jules says yes anyway, we ask what they'd use it for, and Marlow can decline without seeing who it is.",
+        "Pick 1 to 10 US employees, no payroll provider and can sign, then say yes. Nothing rules Jules out, but they listed no needs at sign-up, so we ask what they'd use it for. Marlow sees the answer, but not who it is, and can decline. A good enough story still gets paid.",
     },
   },
 ];

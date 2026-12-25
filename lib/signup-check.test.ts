@@ -141,7 +141,7 @@ test("accepting shows who it is, and the call gets paid", () => {
   const [call] = see(priya, accepted).calls;
   assert.equal(call.name, "Priya Raman");
   assert.equal(call.explained[0].why, "Hired");
-  assert.equal(payout(priya.intro, priya.vendor, accepted, now)?.leadGets, 400);
+  assert.equal(payout(priya.intro, priya.vendor, accepted, now)?.leadGets, 200);
 });
 
 test("declining pays nobody, never shows who it was, and is final", () => {

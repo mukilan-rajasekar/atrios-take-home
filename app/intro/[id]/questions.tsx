@@ -54,7 +54,7 @@ export function Questions({ introId, questions, vendorName }: { introId: string;
       </fieldset>
       {last && (
         <p className="muted">
-          You can&apos;t change these once you send them. {vendorName} sees them if you say yes, and you can lose the credit for
+          You can&apos;t change these once you send them. {vendorName} sees them if you say yes, and you can lose the reward for
           a false answer.
         </p>
       )}

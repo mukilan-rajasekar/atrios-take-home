@@ -30,9 +30,9 @@ export function Choices(props: Props) {
   const text: Record<Kind, { title: string; detail: string }> = {
     yes: {
       title: props.held ? "I'm ready, take the call" : "Yes, take the call",
-      detail: "Your answers fit. Take the call and get the credit",
+      detail: "Your answers fit. Take the call and get the reward",
     },
-    not_now: { title: "Not now", detail: "Hold the same credit until the time is right" },
+    not_now: { title: "Not now", detail: "Hold the same reward until the time is right" },
     not_for_me: {
       title: "Not for me",
       detail: props.canSwap
@@ -128,7 +128,7 @@ function ChoiceForm({ kind, ...props }: Props & { kind: Kind }) {
           ))}
           {props.canSwap && (
             <p className="muted">
-              We&apos;ll check if another vendor fits you better. If one does, you get one new offer, for the same credit or
+              We&apos;ll check if another vendor fits you better. If one does, you get one new offer, for the same reward or
               less. There might not be one.
             </p>
           )}

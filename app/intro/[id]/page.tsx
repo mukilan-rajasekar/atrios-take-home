@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { creditFor, needs, otherReasons, type Lead, type Vendor } from "@/lib/data";
+import { needs, otherReasons, type Lead, type Vendor } from "@/lib/data";
 import { DAYS_AFTER_DATE, HOLD_MONTHS, MAX_HOLD_MONTHS, optionsFor, payout, statusOf } from "@/lib/rules";
 import { formatDate, lowerFirst } from "@/lib/format";
 import { ruledOut } from "@/lib/signup-check";
@@ -27,7 +27,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
   const waiting = status === "open" || status === "held";
   const needsAnswers = waiting && !saved.answers;
   const blocked = ruledOut(vendor, saved.answers).length > 0;
-  const credit = `$${creditFor(vendor)} in credit`;
+  const reward = `$${vendor.reward}`;
   const paid = payout(intro, vendor, saved, now);
   const swap = findSwap(intro, lead, vendor, saved);
   // Don't claim a vendor never saw a name that was shown during an earlier yes.
@@ -45,11 +45,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <p className="lead">{vendor.oneLiner}</p>
         <p>
           Atrios sets up calls between companies and vendors through people who know both. Vendors pay to meet companies
-          that might need them. For taking the call, you get{" "}
-          <strong>
-            {credit} {vendor.creditToward}
-          </strong>
-          . It&apos;s yours whether or not you buy, but it only works there. You can&apos;t sell it or turn it into cash.
+          that might need them, so you get {reward} for your time, whether or not you buy.
         </p>
         <p>
           {intro.swappedFrom
@@ -70,7 +66,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
             {hidden} {saved.nameWasShown ? "They'll see it again" : "They'll see that"} only if they accept.
           </p>
           <p>
-            If they accept and the call happens, you get {credit} and {intro.tastemaker} gets paid. If they decline, nobody
+            If they accept and the call happens, you get {reward} and {intro.tastemaker} gets paid. If they decline, nobody
             is paid. You can change your answer any time before the call.
           </p>
         </section>
@@ -88,7 +84,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <section id="answer" className="result yes" role="status">
           <h2>You&apos;re taking the call</h2>
           <p>
-            After the call, you get ${paid.leadGets} in credit {vendor.creditToward}, and {paid.paidForIntro} gets paid for the intro. You can change your answer any
+            After the call, you get ${paid.leadGets} and {paid.paidForIntro} gets paid for the intro. You can change your answer any
             time before then.
           </p>
           <h3>What {vendor.name} sees</h3>
@@ -115,7 +111,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
             <li>
               {vendor.name} sees &quot;{lead.about}&quot; and what you&apos;re waiting for. {hidden}
             </li>
-            <li>Your {credit} is held. You get it after the call, not before.</li>
+            <li>Your {reward} is held. You get it after the call, not before.</li>
             <li>{intro.tastemaker} keeps credit while you wait, and gets paid if the call happens.</li>
             <li>
               If you don&apos;t come back by {formatDate(saved.hold.until)}, the offer and the credit both end.
@@ -128,7 +124,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <section id="answer" className="result" role="status">
           <h2>This hold expired on {formatDate(saved.hold.until)}</h2>
           <p>
-            The {credit} is no longer available, and {intro.tastemaker}&apos;s credit
+            The {reward} is no longer available, and {intro.tastemaker}&apos;s credit
             has ended.
           </p>
         </section>
@@ -158,7 +154,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
           <h3>Why we picked it</h3>
           <Why lead={lead} vendor={swap} original={vendor} />
           <p>
-            You get ${creditFor(swap)} in credit {swap.creditToward} only if you take their call, and {intro.tastemaker} still gets paid for it. You get one
+            You get ${swap.reward} only if you take their call, and {intro.tastemaker} still gets paid for it. You get one
             swap.
           </p>
           <Link href={`/intro/${swapId(id)}`} className="submit">
@@ -222,7 +218,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
           <h2>{needsAnswers ? "Already know it's not right?" : status === "open" ? "Your answer" : status === "held" ? "Ready to decide?" : "Need to change your answer?"}</h2>
           {waiting && !needsAnswers && !blocked && (
             <p>
-              {credit} for a {vendor.callMinutes}-minute call, added after it happens.
+              {reward} for a {vendor.callMinutes}-minute call, paid after it happens.
             </p>
           )}
           <p>
@@ -279,7 +275,7 @@ function Why({ lead, vendor, original }: { lead: Lead; vendor: Vendor; original?
       <li>Nothing you&apos;ve told us so far rules it out.</li>
       {original && (
         <li>
-          It pays ${creditFor(vendor)} in credit. A swap never pays more than the original, which was ${creditFor(original)}.
+          Its reward is ${vendor.reward}. A swap never pays more than the original, which was ${original.reward}.
         </li>
       )}
     </ul>
