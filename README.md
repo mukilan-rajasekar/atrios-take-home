@@ -8,13 +8,11 @@ It's for leads who get an intro at the wrong time or to the wrong vendor. Under 
 
 ## How it works
 
-The reward is credit with that vendor, not cash. It's worth a lot to someone who'd buy, and little to someone who only wants the money.
-
 Before the call, the lead sees what the vendor does and answers a few neutral questions, like "How many US employees do you have?" We never say which answer rules them out. Then they pick one:
 
 - **Yes:** only if nothing rules them out. If an answer doesn't match what they said at sign-up, they explain, and the vendor can decline without seeing who it is.
-- **Not now:** they pick what they're waiting for. The same credit is held for a later call, and they answer again when they come back.
-- **Not for me:** they say why, and may get one other vendor that fits, for the same credit or less.
+- **Not now:** they pick what they're waiting for. The same reward is held for a later call, and they answer again when they come back.
+- **Not for me:** they say why, and may get one other vendor that fits, for the same reward or less.
 
 Passing is never paid. The tastemaker who made the intro keeps credit if the lead waits or swaps. Vendors only see a name once a call is on.
 
@@ -34,22 +32,22 @@ We sent 1,000 made-up leads through each version. Almost every number behind thi
 
 **The first version didn't pass the test we set before running it.** It paid cash and showed a list of reasons not to take the call. It missed one of five cutoffs, and did nothing about people who only want the reward.
 
-**So we tested 29 versions and changed two things:** credit instead of cash, and questions instead of the list. It now passes all five cutoffs, plus three we added.
+**So we tested 29 versions and changed one thing:** neutral questions instead of the list. It now passes all five cutoffs, and the reward is still cash.
+
+**It still barely stops people who only want the reward.** That's the biggest thing left to fix.
 
 | For every 1,000 leads | Today, with a second intro | First version | Now |
 |---|---|---|---|
-| Good calls | 189 | 202 | 205 |
-| Wasted calls | 476 | 336 | 108 |
-| Wasted by reward-only leads | 113 | 113 | 19 |
-| Vendors' cost per good call | $2,093 | $1,584 | $807 |
+| Good calls | 189 | 202 | 211 |
+| Wasted calls | 476 | 336 | 284 |
+| Wasted by reward-only leads | 113 | 113 | 100 |
+| Vendors' cost per good call | $2,093 | $1,584 | $1,373 |
 
 **What could be wrong with it:**
 
-- **Credit does most of the work, not the app.** On today's rules, credit alone cuts wasted calls by 60%. With the app it's 77%.
-- **It needs founders to value credit.** We lose too many real buyers if they count it at 60% of its value or less.
-- **Atrios and tastemakers earn about 55% less** at today's fees, because there are far fewer calls.
-- **It may not fit Atrios's terms.** They say call rewards are never for purchasing. Credit is paid for the call, but only works if you buy.
-- **It rarely survives every guess being wrong at once.** All eight checks held in 7% of random versions of our guesses.
+- **It misses one of three marks we added:** cutting reward-only waste in half. It fell 12%.
+- **Atrios and tastemakers still earn 27% less** at today's fees, because there are fewer calls.
+- **Several wrong guesses at once can break it.** No single guess did, but all five cutoffs held in only 29% of random versions of our guesses.
 
 ## What we cut
 
@@ -59,7 +57,6 @@ Logins, payments, real messages, calendars, a tastemaker screen, a vendor editor
 
 - A renewal more than 12 months away can't be held.
 - Answers can't be changed, so an honest mistake closes the call until a hold.
-- Someone who gives up and leaves because there's no cash isn't in the simulation.
 - Nothing marks when a call happens, so "any time before the call" isn't enforced.
 - Vendors have to refresh to see changes, and aren't told when a lead takes back a yes.
 
@@ -67,7 +64,7 @@ Logins, payments, real messages, calendars, a tastemaker screen, a vendor editor
 
 | What they'd do | What we'd do next |
 |---|---|
-| Say yes for the credit and make up a believable reason | Ask for something that backs it up |
+| Say yes for the reward and make up a believable reason | Ask for something that backs it up |
 | Lie at sign-up too, so nothing looks wrong | Check a few facts against outside records |
 | Tastemakers send lots of intros, since swaps pay them too | Limit new intros when few of theirs lead to good calls |
 | A vendor gets the lead to cancel and go direct | Ask leads who cancel, and cover them in the vendor agreement |
@@ -75,12 +72,14 @@ Logins, payments, real messages, calendars, a tastemaker screen, a vendor editor
 | One person takes a lot of calls | Count paid calls per person, then set a limit |
 | Vendors dispute facts to avoid paying | Have Atrios decide on evidence, and track who disputes |
 | Friends compare notes on which answers work | Change the questions, and compare answers from the same tastemaker |
-| Sell the credit, or get a cut from the tastemaker | Tie credit to the company that took the call, and track who redeems it |
-| A vendor raises the quote to cancel out the credit | Show the lead the public price next to the credit |
 
 ## What I'd build next
 
-1. A small live test of cash against credit. Do real buyers still show up, and do they use it?
+1. **Test credit against cash with real leads.** Only versions that paid in vendor credit passed every check. With the questions, wasted calls from reward-only leads fell from 113 to 19 in the simulation. We built it, then went back to cash:
+   - Credit does most of the work even without this app. On today's rules it cuts wasted calls 60%.
+   - Atrios and tastemakers would earn 55% less at today's fees.
+   - It isn't that different from what [Atrios](https://www.atrios.com) already does. Leads who sign up with a vendor already get perks like credits, cash bonuses and months free.
+   - It only works if real buyers want the credit and other people can't use it. Only a real test can show that.
 2. Ask both sides after each call if they were glad they took it. That would show whether any of this is true.
 
 Every decision, including what broke, is in [DECISIONS.md](DECISIONS.md).

@@ -285,3 +285,27 @@ Entry 5 left some words open, so this settles them now:
   - In 400 random versions of our guesses, wasted calls fell by at least 25% in 94%. All eight marks held in 7%.
   - [Atrios's terms](https://www.atrios.com/terms) say call rewards are never for purchasing. Credit may be too close to that.
 - **Not in the simulation:** leads who leave because there's no cash, reselling, vendors raising their quotes, and the two minutes the questions take. It also doesn't cover answers that change after a hold.
+
+### 18. Back to cash, keeping the questions (2026-12-25)
+
+- **Changed my mind:** entry 17 paid leads in credit. The app now pays cash again and keeps the neutral questions. Credit was built but never merged.
+- **Why:**
+  - Credit does most of the work without our app. On today's rules it cuts wasted calls 60% on its own.
+  - Atrios and tastemakers would earn 55% less at today's fees. With questions and cash it's 27% less.
+  - [Atrios](https://www.atrios.com) already gives leads perks like credits, cash bonuses and months free when they sign up with a vendor. Paying for the call in credit isn't that different.
+  - Questions with cash already pass all five original cutoffs.
+- **Checked that last point:** it holds on the first set of leads and on fresh ones, and against both versions of "today". On fresh leads:
+
+| Cutoff | Against today, as first published | Against today with a second intro |
+|---|---|---|
+| 1. Wasted calls | Down 37.5% | Down 40.5% |
+| 2. Good calls | Up 39.8% | Up 11.8% |
+| 3. A reward-only lead earns | $92, from $105 | $92, from $105 |
+| 4. Wasted calls if half read, or a third of events happen | Down 35.9%, 34.3% | Down 39.0%, 36.9% |
+| 5. The list alone gets under 80% of the benefit | Met | Met |
+
+- **What we give up:** it still barely stops people who only want the reward. Their wasted calls fall from 113 to 100 per 1,000 leads, so it misses mark 6 from entry 16. With credit it was 19. Overall, wasted calls fall 40% instead of 77%.
+- **How sturdy it is:** against today with a second intro, moving any one guess to the end of its range never breaks an original cutoff. Against today as first published, 4 of 56 such changes miss cutoff 4: half of leads being reward-only, nobody needing another product, nobody hoping for a swap, and vendors declining every mismatch. With every guess drawn at random together, all five hold in 29% of 400 tries.
+- **Be careful with this:** we picked it after seeing the results. It was one of the ideas written down before the first run, and nothing about it was tuned.
+- **What stays from entry 17:** everything about how the questions work.
+- **Next:** test credit against cash with real leads, to see if buyers still show up and who uses the credit.
