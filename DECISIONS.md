@@ -236,3 +236,52 @@ Entry 5 left some words open, so this settles them now:
 - **The comparison isn't quite even:** our version of today's rules never gives anyone a second intro. Under the new rules, 64 good calls came after a hold or a swap. Good calls on the first try fell from 150 to 137, so the whole rise comes from giving people another shot.
 - **Chose:** leave cutoff 4 missed. We didn't change a rule or a number to fix it.
 - **Next:** stop reward-only leads, then ask both sides after real calls if they were glad they took them.
+
+### 16. Testing ways to fix what the first version missed (2026-12-25)
+
+- **Why:** the first version missed cutoff 4 and did nothing about reward-only leads (entry 14). Entry 15 said we'd leave that alone. We came back to it as a new version, tested separately. The first results haven't changed.
+- **What we tested:** 15 ideas on top of the first version, one at a time, then 8 combinations. After seeing those results we added 5 more. The results page lists all of them, and marks the ones added later.
+- **Written before the first run:** the ideas, their settings, the new guesses and the pass marks. The later ideas and one more guess, how much of a credit's value founders count, were written down before they were run.
+- **A fairer "today":** a lead who has no call gets one more chance, because entry 15 found our version of today's rules never gave one. The first version still beats it, with 29% fewer wasted calls, but still misses cutoff 4.
+- **Pass marks:** the five cutoffs from entry 5, now against the fairer "today", plus three:
+  6. Wasted calls from reward-only leads fall by at least half.
+  7. Good calls from people buying now don't fall by more than 5%.
+  8. Cutoffs 1 and 2 still hold when every reward-only lead lies at sign-up.
+- **Guarding against luck:** with this many ideas, one could win by chance. So we ran them all again on fresh leads, and those are the numbers we report.
+
+**New guesses that matter most** (the rest are in `sim/ideas/play.ts`)
+
+| Assumption | Value | Range to test | Source |
+|---|---|---|---|
+| Credit, compared with the cash reward | 2 times | 1-4 | Made up |
+| Good calls where the lead then buys | 50% | 20-80% | Guess |
+| What the credit is worth to someone who won't buy | 5% of it | 0-50% | Guess |
+| How much of a credit's value founders count | 100% | 28-100% | Guess. The low end is what [Medicaid patients](https://www3.nd.edu/~elieber/research/IK_vs_Cash.pdf) valued care at, which is a weak comparison |
+| People who'd skip a page but answer questions properly | 80% | 0-100% | Guess |
+| Lies that happen to pick the right answer | 50% | 20-100% | Guess. In [one study](https://gwern.net/doc/statistics/bias/2017-chandler.pdf), 45% claimed to qualify when they could see what was wanted, and 4% when they couldn't. A second study found a much smaller gap |
+
+**What we found**
+
+- **Won:** credit instead of cash, plus neutral questions. It passed all eight marks. Wasted calls fell 77% and good calls rose 8%.
+- **Didn't stop reward-only leads:** paying in full only if both sides were glad, because people can bluff. Letting leads choose cash or credit, because they choose cash.
+- **Lost real buyers:** asking for a bill first, the same small payment for any answer, and just paying less cash.
+- **Made little difference:** opening a hold only once the event has happened, and hiding the reward.
+- **Didn't pass, but useful:** a five-minute exit doesn't stop bad calls, but takes up far less time.
+
+### 17. Paying in credit, and asking instead of telling (2026-12-25)
+
+- **Chose:** the reward is credit with the vendor, worth twice the cash. The lead gets it for the call, whether or not they buy, but can't sell it or turn it into cash.
+- **Chose:** neutral questions, one at a time, instead of the "don't take this call if" list. We never say which answer rules someone out. That also means nobody can say yes without answering.
+- **How the questions work:**
+  - Answers are final. Otherwise people could try until they found the ones that work.
+  - An answer that rules them out closes "yes". They can still hold or pass, and the vendor sees that answer as the reason.
+  - After a hold they answer again. If an answer that ruled them out has changed, they explain it and the vendor decides, so a hold isn't a free second try.
+- **Removed:** "How we checked the other vendors", because it told people which facts matter.
+- **Rejected:** credit that works at any vendor. It keeps real buyers better, but cuts wasted calls by 52% instead of 77%, and Atrios would have to work out which vendor pays. It's the backup if founders don't value credit.
+- **What's still weak:**
+  - Credit does most of the work. On today's rules, without our app, it cuts wasted calls 60% and passes all eight marks.
+  - It misses mark 7 if founders count credit at 60% of its value or less, and mark 6 if reward-only leads can get 15% of its value.
+  - Atrios and tastemakers earn 55% less at today's fees. If vendors paid enough extra to make that up, a good call would still cost them about $1,290, against $2,093.
+  - In 400 random versions of our guesses, wasted calls fell by at least 25% in 94%. All eight marks held in 7%.
+  - [Atrios's terms](https://www.atrios.com/terms) say call rewards are never for purchasing. Credit may be too close to that.
+- **Not in the simulation:** leads who leave because there's no cash, reselling, vendors raising their quotes, and the two minutes the questions take. It also doesn't cover answers that change after a hold.
