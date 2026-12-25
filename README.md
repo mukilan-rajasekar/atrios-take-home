@@ -14,7 +14,7 @@ Before the call, the lead sees what the vendor does and answers a few neutral qu
 - **Not now:** they pick what they're waiting for. The same reward is held for a later call, and they answer again when they come back.
 - **Not for me:** they say why, and may get one other vendor that fits, for the same reward or less.
 
-Passing is never paid. The tastemaker who made the intro keeps credit if the lead waits or swaps. Vendors only see a name once a call is on.
+Passing is never paid. If the lead waits or swaps, the tastemaker still gets paid for the intro when that later call happens. Vendors only see a name once a call is on.
 
 ## Run it
 

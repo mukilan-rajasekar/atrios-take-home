@@ -112,9 +112,9 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
               {vendor.name} sees &quot;{lead.about}&quot; and what you&apos;re waiting for. {hidden}
             </li>
             <li>Your {reward} is held. You get it after the call, not before.</li>
-            <li>{intro.tastemaker} keeps credit while you wait, and gets paid if the call happens.</li>
+            <li>{intro.tastemaker} still gets paid for the intro if you take the call later.</li>
             <li>
-              If you don&apos;t come back by {formatDate(saved.hold.until)}, the offer and the credit both end.
+              If you don&apos;t come back by {formatDate(saved.hold.until)}, the offer ends and neither of you gets paid.
             </li>
           </ul>
         </section>
@@ -124,8 +124,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
         <section id="answer" className="result" role="status">
           <h2>This hold expired on {formatDate(saved.hold.until)}</h2>
           <p>
-            The {reward} is no longer available, and {intro.tastemaker}&apos;s credit
-            has ended.
+            The offer has ended, so you won&apos;t get the {reward}, and {intro.tastemaker} won&apos;t get paid for the intro.
           </p>
         </section>
       )}
@@ -184,7 +183,7 @@ export default async function IntroPage({ params }: { params: Promise<{ id: stri
           </blockquote>
         )}
         {status === "open" && !intro.swappedFrom && (
-          <p>{intro.tastemaker} keeps credit if you wait or swap, and gets paid if that later call happens.</p>
+          <p>If you wait or swap, {intro.tastemaker} still gets paid for the intro when that later call happens.</p>
         )}
       </section>
 
