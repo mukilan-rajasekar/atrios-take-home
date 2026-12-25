@@ -8,6 +8,7 @@
     "dev": "next dev",
     "test": "node --test",
     "simulate": "node sim/run.ts",
+    "simulate:ideas": "node sim/ideas/run.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
