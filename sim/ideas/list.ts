@@ -7,7 +7,9 @@ const app = { base: "new" } as const;
 const both = { ...app, questions: true, wake: true } as const;
 
 /** What the app does now. */
-export const CHOSEN = "Credit + neutral questions";
+export const CHOSEN = "Neutral questions";
+/** What we'd test next with real leads. */
+export const NEXT = "Credit + neutral questions";
 
 export const ideas: Entry[] = [
   { name: "First version of the app", ...app },
@@ -22,7 +24,7 @@ export const ideas: Entry[] = [
   { name: "Hidden reward", ...app, pay: "hidden" },
   { name: "Five-minute exit", ...app, exit5: true },
   { name: "Show a bill first", ...app, bill: true },
-  { name: "Neutral questions", ...app, questions: true },
+  { name: CHOSEN, ...app, questions: true },
   { name: "Holds open only after the event", ...app, wake: true },
   { name: "Two needs at most", ...app, two: true },
   { name: "A made-up product at sign-up", ...app, decoy: true },
@@ -37,7 +39,7 @@ export const ideas: Entry[] = [
   { name: "Questions + event holds + bill", ...both, bill: true },
   { name: "Questions + event holds + two needs + made-up product", ...both, two: true, decoy: true },
   // Added later.
-  { name: CHOSEN, ...app, questions: true, pay: "credit", later: true },
+  { name: NEXT, ...app, questions: true, pay: "credit", later: true },
   { name: "Credit for any vendor + neutral questions", ...app, questions: true, pay: "wallet", later: true },
   { name: "Credit, or cash if both were glad + questions", ...app, questions: true, pay: "gladCash", later: true },
   { name: "Small payment for any answer + credit + questions", ...app, questions: true, pay: "credit", flatToo: true, later: true },

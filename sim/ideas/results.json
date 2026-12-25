@@ -1,5 +1,6 @@
 {
- "chosen": "Credit + neutral questions",
+ "chosen": "Neutral questions",
+ "next": "Credit + neutral questions",
  "runs": 200,
  "today": {
   "good": 151.174999999935,
@@ -488,6 +489,457 @@
    ]
   }
  ],
+ "singles": [
+  {
+   "guess": "shareNow",
+   "at": 0.1,
+   "wastedChange": -0.4056013067444362,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareNow",
+   "at": 0.4,
+   "wastedChange": -0.39824278285788584,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareLater",
+   "at": 0.15,
+   "wastedChange": -0.3630720634684801,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareLater",
+   "at": 0.45,
+   "wastedChange": -0.4370165377431109,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareNoNeed",
+   "at": 0.1,
+   "wastedChange": -0.38753027839507437,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareNoNeed",
+   "at": 0.4,
+   "wastedChange": -0.41749723145041595,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareRewardOnly",
+   "at": 0.05,
+   "wastedChange": -0.46589307016562953,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "shareRewardOnly",
+   "at": 0.5,
+   "wastedChange": -0.28111847042299765,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "reward",
+   "at": 0.5,
+   "wastedChange": -0.40211490346016454,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "reward",
+   "at": 2,
+   "wastedChange": -0.2902280871393629,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "callMinutes",
+   "at": 30,
+   "wastedChange": -0.40278187939259513,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "callMinutes",
+   "at": 90,
+   "wastedChange": -0.36126506024102323,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "hourly",
+   "at": 0.5,
+   "wastedChange": -0.3698992514209688,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "hourly",
+   "at": 2,
+   "wastedChange": -0.35493156317925556,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "hourlyRewardOnly",
+   "at": 0.5,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "hourlyRewardOnly",
+   "at": 2,
+   "wastedChange": -0.41502861408281433,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "usefulValue",
+   "at": 100,
+   "wastedChange": -0.303050793524284,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "usefulValue",
+   "at": 1000,
+   "wastedChange": -0.47315249629234646,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "reads",
+   "at": 0.5,
+   "wastedChange": -0.3875192604003487,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "reads",
+   "at": 1,
+   "wastedChange": -0.4123826866505066,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "lineApplies",
+   "at": 0.05,
+   "wastedChange": -0.3421910430836611,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "lineApplies",
+   "at": 0.2,
+   "wastedChange": -0.5007230409031672,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "otherNeeds",
+   "at": 0,
+   "wastedChange": -0.30631080069821326,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "otherNeeds",
+   "at": 0.4,
+   "wastedChange": -0.4399033482910364,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "eventHappens",
+   "at": 0.33,
+   "wastedChange": -0.366354148239617,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "eventHappens",
+   "at": 0.8,
+   "wastedChange": -0.4467726396914117,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "comesBack",
+   "at": 0.3,
+   "wastedChange": -0.34956540324854324,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "comesBack",
+   "at": 1,
+   "wastedChange": -0.38475354909994175,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "laterWorth",
+   "at": 0.7,
+   "wastedChange": -0.36339123126463213,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "laterWorth",
+   "at": 1,
+   "wastedChange": -0.41917635523153574,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "swapHope",
+   "at": 0,
+   "wastedChange": -0.3044894242889058,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "swapHope",
+   "at": 1,
+   "wastedChange": -0.4584675724888275,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodRight",
+   "at": 0.5,
+   "wastedChange": -0.3159813783896138,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodRight",
+   "at": 0.9,
+   "wastedChange": -0.4991679244550594,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodEarly",
+   "at": 0,
+   "wastedChange": -0.4170403587440996,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodEarly",
+   "at": 0.3,
+   "wastedChange": -0.3472270424097019,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodWrong",
+   "at": 0,
+   "wastedChange": -0.4070044554965625,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "goodWrong",
+   "at": 0.15,
+   "wastedChange": -0.39421024063659227,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "bounty",
+   "at": 1.5,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "bounty",
+   "at": 5,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "vendorTime",
+   "at": 75,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "vendorTime",
+   "at": 300,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "declines",
+   "at": 0,
+   "wastedChange": -0.3953309586652026,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "declines",
+   "at": 1,
+   "wastedChange": -0.34369706573405456,
+   "missed": [
+    6,
+    8
+   ]
+  },
+  {
+   "guess": "liars",
+   "at": 0,
+   "wastedChange": -0.43852285417200043,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "liars",
+   "at": 1,
+   "wastedChange": -0.3104261152533856,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "blank",
+   "at": 0,
+   "wastedChange": -0.38319766007655653,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "blank",
+   "at": 0.5,
+   "wastedChange": -0.4231415731875975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "explainMinutes",
+   "at": 1,
+   "wastedChange": -0.3951183639162421,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "explainMinutes",
+   "at": 15,
+   "wastedChange": -0.4352850539288211,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "lieCaught",
+   "at": 0,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "lieCaught",
+   "at": 0.5,
+   "wastedChange": -0.4022972405095975,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "skippersAnswer",
+   "at": 0,
+   "wastedChange": -0.36458187421182275,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "skippersAnswer",
+   "at": 1,
+   "wastedChange": -0.4123826866505066,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "guessRight",
+   "at": 0.2,
+   "wastedChange": -0.4422187981506962,
+   "missed": [
+    6
+   ]
+  },
+  {
+   "guess": "guessRight",
+   "at": 1,
+   "wastedChange": -0.3281972265020846,
+   "missed": [
+    6
+   ]
+  }
+ ],
  "worlds": {
   "count": 400,
   "ideas": [
@@ -495,6 +947,7 @@
     "name": "First version of the app",
     "wasted": 0.3625,
     "good": 0.665,
+    "five": 0.035,
     "cheaper": 0.9975,
     "all": 0
    },
@@ -502,6 +955,7 @@
     "name": "Neutral questions",
     "wasted": 0.7225,
     "good": 0.695,
+    "five": 0.29,
     "cheaper": 1,
     "all": 0
    },
@@ -509,6 +963,7 @@
     "name": "Questions + event holds + less cash",
     "wasted": 0.9975,
     "good": 0.2925,
+    "five": 0.1975,
     "cheaper": 0.9975,
     "all": 0.0775
    },
@@ -516,6 +971,7 @@
     "name": "Credit + neutral questions",
     "wasted": 0.9425,
     "good": 0.4225,
+    "five": 0.2175,
     "cheaper": 0.95,
     "all": 0.07
    },
@@ -523,6 +979,7 @@
     "name": "Credit for any vendor + neutral questions",
     "wasted": 0.8375,
     "good": 0.5275,
+    "five": 0.26,
     "cheaper": 0.8825,
     "all": 0.11
    }

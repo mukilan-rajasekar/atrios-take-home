@@ -6,7 +6,7 @@ import { vendors } from "../../lib/data.ts";
 import { defaults, withValue } from "../assumptions.ts";
 import { makePerson, randomFrom, type Person } from "../people.ts";
 import { play } from "../play.ts";
-import { CHOSEN, find, ideas } from "./list.ts";
+import { CHOSEN, find, ideas, NEXT } from "./list.ts";
 import { drawExtra, g0, playIdea, type Extra, type Idea } from "./play.ts";
 import saved from "./results.json" with { type: "json" };
 import { runIdea } from "./run.ts";
@@ -51,6 +51,10 @@ test("credit costs the vendor its full value only if the lead buys", () => {
 test("the saved results are what this code gives", () => {
   // If this fails, the rules changed. Run: npm run simulate:ideas
   assert.deepEqual(saved.ideas.map((i) => i.name), ideas.map((i) => i.name));
-  assert.equal(find(CHOSEN).questions && find(CHOSEN).pay, "credit");
-  assert.deepEqual(runIdea(CHOSEN), saved.ideas.find((i) => i.name === CHOSEN));
+  for (const name of [CHOSEN, NEXT]) assert.deepEqual(runIdea(name), saved.ideas.find((i) => i.name === name));
+});
+
+test("the app's version pays cash, and misses only the mark about reward-only leads", () => {
+  assert.equal(find(CHOSEN).pay, undefined);
+  assert.deepEqual(saved.ideas.find((i) => i.name === CHOSEN)!.missed, [6]);
 });

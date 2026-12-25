@@ -5,9 +5,9 @@ import fs from "node:fs";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
-import { assumptions, defaults, type Key, type Values } from "../assumptions.ts";
+import { assumptions, defaults, withValue, type Key, type Values } from "../assumptions.ts";
 import { randomFrom } from "../people.ts";
-import { CHOSEN, find, ideas } from "./list.ts";
+import { CHOSEN, find, ideas, NEXT } from "./list.ts";
 import { judge } from "./measure.ts";
 import { g0, guesses, type G } from "./play.ts";
 
@@ -16,11 +16,12 @@ export const FIRST_SEED = 100001;
 export const RUNS = 200;
 const WORLDS = 400;
 const ANY_VENDOR = "Credit for any vendor + neutral questions";
-const inWorlds = ["First version of the app", "Neutral questions", "Questions + event holds + less cash", CHOSEN, ANY_VENDOR];
+const inWorlds = ["First version of the app", CHOSEN, "Questions + event holds + less cash", NEXT, ANY_VENDOR];
 
 type Job =
   | { kind: "idea"; name: string }
   | { kind: "break"; guess: "creditFelt" | "creditResale"; at: number }
+  | { kind: "single"; guess: string; at: number; v: Values; g: G }
   | { kind: "worlds"; from: number; to: number };
 
 /** The numbers of the marks an idea missed, against today with a second chance. */
@@ -60,7 +61,11 @@ function world(w: number) {
 function work(job: Job) {
   if (job.kind === "idea") return runIdea(job.name);
   if (job.kind === "worlds") return Array.from({ length: job.to - job.from }, (_, i) => world(job.from + i));
-  const r = judge([find(CHOSEN)], defaults, { ...g0, [job.guess]: job.at }, { from: FIRST_SEED, runs: 60 });
+  if (job.kind === "single") {
+    const [idea] = judge([find(CHOSEN)], job.v, job.g, { from: FIRST_SEED, runs: 60 }).ideas;
+    return { guess: job.guess, at: job.at, wastedChange: idea.vsFair.w, missed: missed(idea.vsFair.marks) };
+  }
+  const r = judge([find(NEXT)], defaults, { ...g0, [job.guess]: job.at }, { from: FIRST_SEED, runs: 60 });
   return { guess: job.guess, at: job.at, missed: missed(r.ideas[0].vsFair.marks) };
 }
 
@@ -88,11 +93,22 @@ async function runAll(jobs: Job[]) {
 
 async function main() {
   const steps = { creditFelt: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], creditResale: [0.05, 0.1, 0.15, 0.2, 0.3, 0.5] };
+  // Each guess the app depends on, at each end of its range, one at a time.
+  const ends = ["low", "high"] as const;
+  const singles: Job[] = [
+    ...(Object.keys(assumptions) as Key[]).flatMap((k) =>
+      ends.map((e) => ({ kind: "single" as const, guess: k, at: assumptions[k][e], v: withValue(k, assumptions[k][e]), g: g0 })),
+    ),
+    ...(["skippersAnswer", "guessRight"] as const).flatMap((k) =>
+      ends.map((e) => ({ kind: "single" as const, guess: k, at: guesses[k][e], v: defaults, g: { ...g0, [k]: guesses[k][e] } })),
+    ),
+  ];
   const jobs: Job[] = [
     ...ideas.map((i) => ({ kind: "idea" as const, name: i.name })),
     ...(["creditFelt", "creditResale"] as const).flatMap((guess) =>
       steps[guess].map((at) => ({ kind: "break" as const, guess, at })),
     ),
+    ...singles,
     ...Array.from({ length: WORLDS / 10 }, (_, i) => ({ kind: "worlds" as const, from: i * 10, to: i * 10 + 10 })),
   ];
   const done = await runAll(jobs);
@@ -104,17 +120,21 @@ async function main() {
   const { today, fair } = judge([], defaults, g0, { from: FIRST_SEED, runs: RUNS, quick: true });
   const output = {
     chosen: CHOSEN,
+    next: NEXT,
     runs: RUNS,
     today: short(today),
     fairToday: short(fair),
     ideas: pick("idea"),
+    /** How wrong a guess about credit can be before it misses a mark. */
     breaks: pick("break"),
+    singles: pick("single"),
     worlds: {
       count: WORLDS,
       ideas: inWorlds.map((name, i) => ({
         name,
         wasted: share(i, (x) => x.marks[0]),
         good: share(i, (x) => x.marks[1]),
+        five: share(i, (x) => x.marks.slice(0, 5).every(Boolean)),
         cheaper: share(i, (x) => x.cheaper),
         all: share(i, (x) => x.marks.every(Boolean)),
       })),
